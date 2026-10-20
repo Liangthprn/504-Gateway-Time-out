@@ -43,6 +43,11 @@ After the module, a learner can explain in their own words what a program is, ho
 - We teach: strengths and limits of symbolic AI, and the link to Connectionist AI.
 - We leave out: teaching neural networks (another module).
 
+**8. Real-life uses**
+
+- We teach: where symbolic AI is used today (expert systems, automated planning, language processing), at overview level.
+- We leave out: how these systems are built in detail.
+
 Rule: if a topic needs more than one chapter to explain to a beginner, it is out of scope for V1.0.
 
 ## 3. Chapter list
@@ -103,11 +108,20 @@ For each chapter: the learning objectives (what a learner can do after reading),
 - Owner: _TBD_
 - Status: Not started
 
+**Chapter 7: Symbolic AI in Real Life**
+
+- A learner can:
+  1. Name three real uses of symbolic AI (for example expert systems, automated planning, language processing).
+  2. Explain in simple words how rules and knowledge help in one of these uses.
+  3. Decide whether a simple problem suits a rule-based approach, and say why.
+- Owner: _TBD_
+- Status: Not started
+
 Status values: Not started · Drafting · Needs review · Reviewed.
 
 ## 4. How the chapters connect
 
-Chapters 1-2 give the software ideas. Chapter 3 introduces symbols and knowledge. Chapter 4 shows how rules produce conclusions, using the same decision idea as Chapter 2. Chapter 5 puts rules into a system. Chapter 6 shows the limits and points to the next module.
+Chapters 1-2 give the software ideas. Chapter 3 introduces symbols and knowledge. Chapter 4 shows how rules produce conclusions, using the same decision idea as Chapter 2. Chapter 5 puts rules into a system. Chapter 6 shows the limits and points to the next module. Chapter 7 shows where symbolic AI is used in real life, at overview level.
 
 Terms must be used the same way in every chapter (see the glossary in each chapter).
 
