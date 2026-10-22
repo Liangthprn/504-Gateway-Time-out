@@ -1,6 +1,30 @@
+# **PLEASE CHOOSE YOUR CHAPTER NOW**
+
+## **Write your name and GitHub username in the "Owner" column next to the chapter you want. One chapter per person. First come, first served.**
+
+| Chapter | Owner (name + @GitHub username) | Status | Last updated |
+| --- | --- | --- | --- |
+| Chapter 1: What Is Software? | | Not started | |
+| Chapter 2: Programs, Algorithms and Decisions | | Not started | |
+| Chapter 3: What Is Symbolic AI? | | Not started | |
+| Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Needs review | 2026-10-23 |
+| Chapter 5: Expert Systems and Search | | Not started | |
+| Chapter 6: Strengths, Limits and What Comes Next | | Not started | |
+| Chapter 7: Symbolic AI in Real Life | | Not started | |
+
+## **How to update your status (please write it in the same style as the Chapter 4 row)**
+
+1. Edit **only your own row**. Do not change other people's rows.
+2. Use exactly one of these status words: `Not started`, `Drafting`, `Needs review`, `Reviewed`.
+3. Write the date in the "Last updated" column as `YYYY-MM-DD`, for example `2026-10-23`.
+4. Write your owner entry as `Name (@username)`, for example `Li Wei (@liwei123)`.
+5. Use a clear commit message, for example `Update README: Chapter 5 status to Drafting`.
+6. When you change a status, also change the same status in the header table at the top of your chapter file.
+
 ## Current progress
 
 **Remaining work for the module:** Chapters 1, 2, 3, 5, 6 and 7 are not yet drafted.
+
 
 
 | Chapter | Owner | Status |
