@@ -1,6 +1,6 @@
 # **PLEASE CHOOSE YOUR CHAPTER NOW**
 
-## **Write your name and GitHub username in the "Owner" column next to the chapter you want. One chapter per person. First come, first served.**
+## **Write your name and GitHub username in the "Owner" column next to the chapter you want. One chapter per person.**
 
 | Chapter | Owner (name + @GitHub username) | Status | Last updated |
 | --- | --- | --- | --- |
