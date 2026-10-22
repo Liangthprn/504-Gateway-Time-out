@@ -8,3 +8,14 @@ i dont want to e a leader, but i can be Repistory Lead(CIO) or Quality Lead, Sul
 Liang: I created 2 branches in GitHub."Demo" is for us to upload unfinalize files while "Final" is for us to upload finalized files and ready to submit to prof.
 Liang: I created a new markdown for all the link that will be needed for us to upload our file.PLS have a LOOK AT IT!
 Odilbek: Everyone dont forget to do peronal logs, we need at least 21 in total(3 logs per person) until the deadline 24th october
+
+
+(Meiji): Now who need to do what it left
+
+- Odilbek (CEO): Project Log + Personal Log
+- Liang (CIO): Project Plan + Personal Log
+- Meiji (Content Lead): develop one topic fully on GitHub(chap 4) + Personal Log
+- Jun (Visual Design Lead): PPT plan + Personal Log
+- Sultanmurat (Video Lead): Video plan + Personal Log
+- Elvina (Quality Lead): check that everything is in order, that the information is consistent, and that nothing is wrong + Personal Log
+- Arna (Visual Design Lead / support): PPT plan + Personal Log
