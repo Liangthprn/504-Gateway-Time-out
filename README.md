@@ -19,3 +19,135 @@ Odilbek: Everyone dont forget to do peronal logs, we need at least 21 in total(3
 - Sultanmurat (Video Lead): Video plan + Personal Log
 - Elvina (Quality Lead): check that everything is in order, that the information is consistent, and that nothing is wrong + Personal Log
 - Arna (Visual Design Lead / support): PPT plan + Personal Log
+
+
+
+(Meiji write)
+
+# 504 Gateway Time: Software & Symbolic AI
+
+Team project for **Foundations of CS & AI** (BIT).
+**Module:** Software & Symbolic AI
+
+> **Stage 1 deadline: 24 October 2026, 23:59 (Beijing time).** The submission system closes at 23:54, so we aim to finish early.
+
+---
+
+# **PLEASE CHOOSE YOUR CHAPTER NOW**
+
+## **Write your name and GitHub username in the "Owner" column next to the chapter you want. One chapter per person. First come, first served.**
+
+| Chapter | Owner (name + @GitHub username) | Status | Last updated |
+| --- | --- | --- | --- |
+| Chapter 1: What Is Software? | | Not started | |
+| Chapter 2: Programs, Algorithms and Decisions | | Not started | |
+| Chapter 3: What Is Symbolic AI? | | Not started | |
+| Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Needs review | 2026-10-23 |
+| Chapter 5: Expert Systems and Search | | Not started | |
+| Chapter 6: Strengths, Limits and What Comes Next | | Not started | |
+| Chapter 7: Symbolic AI in Real Life | | Not started | |
+
+### **How to update your status (please write it in the same style as the Chapter 4 row)**
+
+1. Edit **only your own row**. Do not change other people's rows.
+2. Use exactly one of these status words: `Not started`, `Drafting`, `Needs review`, `Reviewed`.
+3. Write the date in the "Last updated" column as `YYYY-MM-DD`, for example `2026-10-23`.
+4. Write the owner as `Name (@username)`, for example `Li Wei (@liwei123)`.
+5. Use a clear commit message, for example `Update README: Chapter 5 status to Drafting`.
+6. When you change a status, also change it in the header table at the top of your chapter file.
+
+---
+
+## 1. About this project
+
+**Purpose.** We are making beginner-friendly learning materials about **Software & Symbolic AI**. The content is written once in Markdown (in this repository). It then becomes a Study Guide, PPT slides and video tutorials. We also prepare a live mini lecture.
+
+**Who it is for.** A complete beginner with no programming or AI background.
+
+**After using our materials, a learner can:**
+- explain in their own words what a program is, and how it differs from an algorithm;
+- explain how a rule-based AI reaches a conclusion from facts and if-then rules.
+
+The full plan for the module is in [`module_outline.md`](module_outline.md).
+
+---
+
+## 2. Team
+
+| Member | Role | GitHub username |
+| --- | --- | --- |
+| Odilbek | Coordinator (CEO) | @Odil000 |
+| Liang | Repository Lead (CIO) | @Liangthprn |
+| Meiji | Content Lead | @MeijiKJ |
+| Jun | Visual Design Lead | @junhoong |
+| Sultanmurat | Video Lead | @<username> |
+| Elvina | Quality Lead | @<username> |
+| Arna | Visual Design Lead / support | @<username> |
+
+### Who does what in Stage 1
+
+| Member | Main tasks (everyone also writes their own Personal Log) |
+| --- | --- |
+| Odilbek | Project Log |
+| Liang | Project Plan |
+| Meiji | Develop one topic fully on GitHub (Chapter 4) |
+| Jun | PPT plan |
+| Sultanmurat | Video plan |
+| Elvina | Check that everything is in order, consistent and correct |
+| Arna | PPT plan |
+
+Everyone also writes a chapter (see the table at the top), commits from their **own** GitHub account, and reviews a teammate's work.
+
+---
+
+## 3. Where to find things (folder structure)
+
+```
+.
+├── README.md                  This page
+├── module_outline.md          Plan for the whole module: chapters, goals, scope, status
+├── chapters/                  One Markdown file per chapter
+│   ├── ch01-what-is-software.md
+│   ├── ch02-programs-algorithms-and-decisions.md
+│   ├── ch03-what-is-symbolic-ai.md
+│   ├── ch04-if-then-rules-and-reasoning.md
+│   ├── ch05-expert-systems-and-search.md
+│   ├── ch06-strengths-limits-and-what-comes-next.md
+│   └── ch07-symbolic-ai-in-real-life.md
+├── assets/                    Images and diagrams (PNG), used by the chapters
+└── <links file>.md            Links for uploading and sharing our files
+```
+
+**Project plan and task list:
+
+### Branches
+
+| Branch | Use it for |
+| --- | --- |
+| `Demo` | Work that is **not finished yet** (drafts) |
+| `Final` | Work that is **finished and ready to submit** to the teacher |
+
+---
+
+## 4. How we work
+
+- **One person, one chapter file.** Only edit your own chapter.
+- **Commit from your own account** with a clear message, for example `Add ch05 draft: key terms and expert system example`.
+- **Ask for a review** when your chapter is ready: set the status to `Needs review` and tell the team.
+- **Personal logs and private information are NOT stored in this repository.** Each member keeps their own log and gives it to the submission lead.
+
+---
+
+## 5. Progress and remaining work (updated 2026-10-23)
+
+**Done so far**
+- Module chosen: Software & Symbolic AI.
+- Module outline written ([`module_outline.md`](module_outline.md)).
+- Chapter 4: full draft (explanation, key terms, worked example, diagrams, exercises with answers, tested code, references). Waiting for review.
+
+**Remaining work**
+- Review of Chapter 4 by a teammate.
+- Chapters 1, 2, 3, 5, 6 and 7: write the first draft (key terms, explanation, one example, one question with answer, references).
+- Project Plan, Project Log and Personal Logs.
+- Rendered PDF copy of the content, and the final ZIP package.
+- Stage 2 (7 November): first versions of the Study Guide, PPT slides and video tutorials.
