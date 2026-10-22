@@ -3,9 +3,13 @@
 | Field | Value |
 | --- | --- |
 | Module | Software & Symbolic AI |
-| Owner | _Content lead_ |
-| Status | Drafting (example chapter for the team) |
-| Last reviewed by | _not yet reviewed_ |
+| Owner | Content lead |
+| Status | Needs review |
+| Last reviewed by | _not yet reviewed (see the review record in the team notes)_ |
+
+## Who this chapter is for
+
+A complete beginner. You do not need to know how to program. It helps if you have seen the idea of "if this is true, then do that" (Chapter 2), but everything you need is explained here. Chapter 3 explains what a symbol is in more detail. A short version is in the key terms below.
 
 ## Learning objectives
 
@@ -19,14 +23,17 @@ After this chapter, a learner can:
 
 | Term | Plain-language definition |
 | --- | --- |
-| Fact | A statement we know is true, for example "it is cloudy" |
-| Rule | A statement of the form IF conditions THEN conclusion |
-| Condition | A fact that must be true for a rule to apply |
-| Conclusion | The new fact a rule adds when it applies |
-| Knowledge base | The collection of facts and rules the system holds |
-| Inference | Working out new facts from known facts and rules |
-| Forward chaining | Starting from known facts, applying rules to get new facts, and repeating until nothing new appears |
-| To "fire" a rule | To apply a rule: all its conditions are true, so its conclusion is added |
+| Symbol | A piece of text that stands for an idea, such as "has feathers". People can read it. The computer only matches it, it does not understand it. |
+| Symbolic AI | AI that stores knowledge as symbols and rules, and reasons by following the rules. |
+| Fact | A statement we know is true, for example "it is cloudy". |
+| Rule | A statement of the form IF conditions THEN conclusion. |
+| Condition | A fact that must be true for a rule to apply. |
+| Conclusion | The new fact a rule adds when it applies. |
+| Knowledge base | The collection of facts and rules the system holds. |
+| Inference | Working out new facts from known facts and rules. |
+| Forward chaining | Starting from known facts, applying rules to get new facts, and repeating until nothing new appears. |
+| To "fire" a rule | To apply a rule: all its conditions are true, so its conclusion is added. |
+| Round | One pass in which we check every rule once, using the facts known at the start of that pass. |
 
 ## Explanation
 
@@ -42,12 +49,16 @@ The part after IF is the **condition**. The part after THEN is the **conclusion*
 IF it is a bird AND it cannot fly AND it swims THEN it is a penguin
 ```
 
-A system keeps a list of **facts** and a list of **rules**. To reason, it uses **forward chaining**:
+A system keeps a list of **facts** and a list of **rules**. Together they are its **knowledge base**. To work out new facts, it uses **forward chaining**. "Forward" means we start from what we know and move forward to what follows:
 
 1. Look at all the rules. Find every rule whose conditions are all in the known facts and whose conclusion is not yet known.
-2. Fire those rules: add their conclusions to the facts.
-3. Repeat from step 1.
-4. Stop when no rule adds a new fact.
+2. **Fire** those rules: add their conclusions to the facts.
+3. Repeat from step 1. This is the next round.
+4. Stop when no rule can add a new fact.
+
+![Flowchart of the forward chaining loop: start with facts, check for a rule that can fire, fire it and repeat, or stop when none can.](../assets/ch04-forward-chaining.png)
+
+_Figure 4.1. The forward chaining loop. Read it from the top. The loop on the left is what "repeat" means._
 
 In this chapter, one round checks every rule against the facts known at the **start** of that round. New facts are used from the next round.
 
@@ -73,17 +84,38 @@ Final facts: has feathers, cannot fly, swims, is a bird, is a penguin, lays eggs
 
 Why R2 did not fire in round 1: "is a bird" was not yet known at the start of round 1. It became known only after R1 fired. This is the "chain" in forward chaining: one conclusion becomes the condition of the next rule.
 
-## Diagram
+![Diagram of the penguin example: the facts on the left feed rules R1, R2 and R3, which produce is a bird in round 1, then is a penguin and lays eggs in round 2.](../assets/ch04-penguin-chain.png)
 
-```mermaid
-flowchart TD
-    A[Start with known facts] --> B{Is there a rule whose conditions are all true<br/>and whose conclusion is new?}
-    B -- Yes --> C[Fire the rule: add its conclusion to the facts]
-    C --> B
-    B -- No --> D[Stop: the facts now hold everything we can conclude]
+_Figure 4.2. The same example as a chain. Blue boxes are the starting facts, yellow circles are rules, green boxes are new facts. Notice that "is a bird" is a new fact first, and then becomes an input to R2 and R3._
+
+## Rule engine vs ordinary if / else code
+
+Both look like "if this, then that". The difference is who is in charge of the order.
+
+**Ordinary if / else code.** The programmer writes the checks in a fixed order inside the program:
+
+```python
+# Ordinary if / else code. The programmer decides the order of the checks.
+def identify(has_feathers, cannot_fly, swims):
+    if has_feathers:                      # check 1
+        if cannot_fly and swims:          # check 2, only reached if check 1 is true
+            return "penguin"
+        return "bird"
+    return "unknown"
+
+print(identify(True, True, True))         # prints: penguin
+print(identify(True, False, False))       # prints: bird
+print(identify(False, False, False))      # prints: unknown
 ```
 
-_Caption: the forward chaining loop. Save a PNG copy of this diagram in `assets/ch04-forward-chaining.png` so it shows in the submitted ZIP._
+**Rule engine.** The rules are stored as data (the `rules` list in the program below). A small, general engine decides which rules to fire. To add knowledge such as "birds lay eggs", you add one line to the list. You do not change the engine.
+
+| | Ordinary if / else code | Rule engine |
+| --- | --- | --- |
+| Where is the knowledge? | Inside the program logic | In a separate list of rules |
+| Who decides the order of checks? | The programmer | The engine, by repeating rounds |
+| Adding new knowledge | Edit the program logic | Add a rule to the list |
+| Can one conclusion feed another rule? | Only if the programmer nests the checks | Yes, automatically (chaining) |
 
 ## Try it yourself (activity)
 
@@ -99,15 +131,19 @@ Facts: cloudy, humid, windy. Use forward chaining. Write the facts known and the
 
 **Exercise 3.** Write three if-then rules for choosing a drink (for example using "is hot", "is tired", "wants sugar"). Give a small set of facts and trace forward chaining on them.
 
-**Exercise 4 (run the code).** Run the Python program below. Then add a fourth rule: `({"is a bird", "can fly"}, "can migrate")`, and the fact `"can fly"` replacing `"cannot fly"`. Predict the output before you run it.
+**Exercise 4 (run the code).** Run the Python program below (see "How to run it"). Then add a fourth rule: `({"is a bird", "can fly"}, "can migrate")`, and change the starting fact `"cannot fly"` to `"can fly"`. Predict the output before you run it.
+
+**Exercise 5 (think, then run).** In the program, put the three rules in the opposite order (R3 first, R1 last). Predict: will the final facts change? Will a fact appear in a different round? Then run it to check.
+
+### The program
 
 ```python
 # A tiny forward-chaining rule engine for beginners.
 
-# Facts: things we already know. A set keeps each fact only once.
+# Facts: the things we already know. A set keeps each fact only once.
 facts = {"has feathers", "cannot fly", "swims"}
 
-# Rules: each rule is (set of conditions, conclusion).
+# Rules: each rule is a pair: (set of conditions, conclusion).
 rules = [
     ({"has feathers"}, "is a bird"),                          # R1
     ({"is a bird", "cannot fly", "swims"}, "is a penguin"),   # R2
@@ -115,29 +151,48 @@ rules = [
 ]
 
 round_number = 0
-while True:                                # repeat until we say stop
-    round_number += 1                      # count the rounds
-    new_facts = set()                      # facts found in this round
+while True:                                  # repeat until we say stop
+    round_number += 1                        # count the rounds
+    new_facts = set()                        # facts found in this round
     for number, (conditions, conclusion) in enumerate(rules, start=1):
         # fire only if ALL conditions are known and the conclusion is new
         if conditions <= facts and conclusion not in facts:
             new_facts.add(conclusion)
             print(f"Round {round_number}: R{number} fires -> {conclusion}")
-    if not new_facts:                      # nothing new, so stop
+    if not new_facts:                        # nothing new, so stop
         print(f"Round {round_number}: no rule fires. Stop.")
         break
-    facts = facts | new_facts              # add new facts for the next round
+    facts = facts | new_facts                # add the new facts for the next round
 
 print("Final facts:", sorted(facts))
 ```
 
-What each important line does:
+### How to run it
 
-- `facts = {...}`: a set of the facts we know at the start.
-- `rules = [...]`: a list; each rule is a pair of (conditions, conclusion).
-- `conditions <= facts`: true when every condition is inside the facts.
-- `conclusion not in facts`: stops us adding something we already know.
-- `facts = facts | new_facts`: joins the old facts with the new ones.
+Save the code in a file called `engine.py`, then run `python engine.py` in a terminal. Or paste it into any online Python 3 editor. The code needs Python 3.6 or newer, because it uses `f"..."` strings.
+
+### What every line does
+
+Python uses **indentation** (spaces at the start of a line) to show which lines belong inside a `while`, `for` or `if`. Keep the spaces exactly as shown.
+
+| Line of code | What it does, in plain words |
+| --- | --- |
+| `facts = {"has feathers", "cannot fly", "swims"}` | Creates a **set** (curly braces) holding the three starting facts. A set never keeps the same item twice. |
+| `rules = [ ... ]` | Creates a **list** (square brackets) of rules. |
+| `({"has feathers"}, "is a bird")` | One rule, written as a pair in round brackets: the set of conditions, then the conclusion. |
+| `round_number = 0` | A counter. We start at 0 and add 1 each round. |
+| `while True:` | Repeat the indented lines below again and again. They only stop when the program reaches `break`. |
+| `round_number += 1` | Add 1 to the counter. This is the same as `round_number = round_number + 1`. |
+| `new_facts = set()` | Makes an empty set to collect this round's new facts. (We write `set()` because `{}` would make something else.) |
+| `for number, (conditions, conclusion) in enumerate(rules, start=1):` | Go through the rules one at a time. `enumerate` counts them for us, starting at 1. On each turn, `number` is the rule number, `conditions` is the set of conditions, and `conclusion` is the conclusion. |
+| `if conditions <= facts and conclusion not in facts:` | Fire the rule only if both are true: `conditions <= facts` means "every condition is inside the facts", and `conclusion not in facts` means "we do not know the conclusion yet". |
+| `new_facts.add(conclusion)` | Remember the conclusion as a new fact. We do not add it to `facts` yet, so this round still uses the facts from the start of the round. |
+| `print(f"Round {round_number}: R{number} fires -> {conclusion}")` | Show a message. In an `f"..."` string, the parts in `{ }` are replaced by the values of those names. |
+| `if not new_facts:` | True when `new_facts` is empty, so no rule could add anything. |
+| `print(f"Round {round_number}: no rule fires. Stop.")` | Show that we are stopping. |
+| `break` | Leave the `while True` loop. |
+| `facts = facts \| new_facts` | Join the old facts and the new facts (the `\|` sign means "union"). Now the next round can use them. |
+| `print("Final facts:", sorted(facts))` | After the loop ends, show all facts in alphabetical order. |
 
 Expected output:
 
@@ -161,9 +216,27 @@ Final facts: ['cannot fly', 'has feathers', 'is a bird', 'is a penguin', 'lays e
 
 **Exercise 2.** The system concludes nothing new. R1 needs "humid", which is not known. R2 and R3 need "rain is likely", which is never added. A rule-based system can only conclude what its rules and facts allow. It does not guess.
 
-**Exercise 3.** Answers vary. A good answer has: rules where one conclusion can feed another rule, a clear starting fact set, and a trace table like the one above. Example: R1 IF is hot THEN wants a cold drink; R2 IF is tired AND wants a cold drink THEN choose iced coffee; R3 IF wants sugar AND wants a cold drink THEN choose iced tea. With facts "is hot, is tired": round 1 R1 fires (wants a cold drink); round 2 R2 fires (choose iced coffee); round 3 nothing new.
+**Exercise 3.** Answers vary. A good answer has: rules where one conclusion can feed another rule, a clear starting fact set, and a trace table like the one above. Example: R1 IF is hot THEN wants a cold drink; R2 IF is tired AND wants a cold drink THEN choose iced coffee; R3 IF wants sugar AND wants a cold drink THEN choose iced tea. With facts "is hot, is tired": round 1 R1 fires (wants a cold drink); round 2 R2 fires (choose iced coffee); round 3 nothing new. (R3 does not fire because "wants sugar" is not a fact.)
 
-**Exercise 4.** With "can fly" instead of "cannot fly": round 1 R1 fires (is a bird). Round 2 R3 fires (lays eggs) and R4 fires (can migrate); R2 does not fire because "cannot fly" is not a fact. Round 3 nothing. Final facts: ['can fly', 'can migrate', 'has feathers', 'is a bird', 'lays eggs', 'swims'].
+**Exercise 4.** With "can fly" instead of "cannot fly": round 1 R1 fires (is a bird). Round 2 R3 fires (lays eggs) and R4 fires (can migrate); R2 does not fire because "cannot fly" is not a fact. Round 3 nothing. Output:
+
+```
+Round 1: R1 fires -> is a bird
+Round 2: R3 fires -> lays eggs
+Round 2: R4 fires -> can migrate
+Round 3: no rule fires. Stop.
+Final facts: ['can fly', 'can migrate', 'has feathers', 'is a bird', 'lays eggs', 'swims']
+```
+
+**Exercise 5.** The final facts do not change, and each fact still appears in the same round ("is a bird" in round 1, "is a penguin" and "lays eggs" in round 2). The reason is that each round uses only the facts known at the start of that round, so the order of the rules inside a round does not matter here. What does change is the printout: the rule numbers follow the position in the list, so the line for "is a bird" now says `R3 fires`. Output with the reversed list:
+
+```
+Round 1: R3 fires -> is a bird
+Round 2: R1 fires -> lays eggs
+Round 2: R2 fires -> is a penguin
+Round 3: no rule fires. Stop.
+Final facts: ['cannot fly', 'has feathers', 'is a bird', 'is a penguin', 'lays eggs', 'swims']
+```
 
 ## Check your understanding
 
@@ -176,7 +249,7 @@ Final facts: ['cannot fly', 'has feathers', 'is a bird', 'is a penguin', 'lays e
 ## Common beginner questions
 
 **Is this the same as if / else in code?**
-It looks similar, but the idea is different. In ordinary code, the programmer decides the order of the checks and writes them into the program. In a rule-based system, the rules are stored as knowledge, separate from the engine that applies them. The engine decides which rules to fire. You can add a rule without changing the engine.
+It looks similar, but the idea is different. See the section "Rule engine vs ordinary if / else code" above. In short: in a rule-based system the rules are stored as knowledge, separate from the engine that applies them, and you can add a rule without changing the engine.
 
 **How is a rule different from a fact?**
 A fact is something known to be true. A rule tells the system how to get new facts from known ones.
@@ -194,3 +267,14 @@ No. It matches symbols (text) to rules. It knows nothing about birds beyond the 
 - Forward chaining repeats: find rules that apply, fire them, add new facts, until nothing new appears.
 - One conclusion can become the condition of another rule.
 - The system can only conclude what its rules cover.
+- A rule engine keeps knowledge (the rules) separate from the program that uses it. Ordinary if / else code mixes them.
+
+## References
+
+1. Russell, S. and Norvig, P. *Artificial Intelligence: A Modern Approach*, 4th edition, Pearson. Companion website: <https://aima.cs.berkeley.edu/>. Used for: the idea of facts and rules, and forward chaining as repeated rule application. Look for "forward chaining" in the book's index.
+2. "Forward chaining", Wikipedia. <https://en.wikipedia.org/wiki/Forward_chaining>. Used to cross-check the definition (starting from known data and applying rules to derive new information). Our wording and examples are our own.
+3. Python Software Foundation. *The Python Tutorial*, section "Sets". <https://docs.python.org/3/tutorial/datastructures.html#sets>. Used for: sets keep no duplicates, and `|` joins sets.
+4. Python Software Foundation. *The Python Standard Library*, "Built-in Types", section "Set Types". <https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset>. Used for: the `<=` test (every element of one set is in the other).
+5. Previous team's example project for this module (a few pages shown as screenshots). Used only to see how a chapter plan can be organised. No text or content was copied.
+
+The animal, weather and drink examples, the exercises and the code were written for this chapter. The code was run with Python 3 and the outputs above are the real outputs.
