@@ -87,7 +87,7 @@ For each chapter: the learning objectives (what a learner can do after reading),
   1. Read and write simple if-then rules.
   2. Trace forward chaining step by step.
   3. Explain why a rule engine differs from if / else code.
-- Owner: Content lead
+- Owner: Content lead (Meiji)
 - Status: Example chapter drafted
 
 **Chapter 5: Expert Systems and Search**
