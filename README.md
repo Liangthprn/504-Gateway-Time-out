@@ -90,7 +90,7 @@ The full plan for the module is in [`module_outline.md`](module_outline.md).
 | --- | --- |
 | Odilbek | Project Log |
 | Liang | Project Plan |
-| Meiji | Develop one topic fully on GitHub (Chapter 4) |
+| Meiji | Module Outline + Develop one topic fully on GitHub (Chapter 4) |
 | Jun | PPT plan |
 | Sultanmurat | Video plan |
 | Elvina | Check that everything is in order, consistent, and correct |
