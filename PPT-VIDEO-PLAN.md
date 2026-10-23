@@ -118,3 +118,138 @@ This document maps the Markdown content of Chapter 4 into a visual presentation.
 *   [ ] Content Lead: Review to ensure accuracy matches `ch04-if-then-rules-and-reasoning.md`.
 *   [ ] Visual Lead: Begin designing the PPT based on this structure.
 *   [ ] Video Lead: Review the Speaker Notes to prepare the recording script.
+
+# Video Plan: Chapter 4 — If-Then Rules and Reasoning
+
+| Field | Value |
+| --- | --- |
+| **Module** | Software & Symbolic AI |
+| **Based on** | `PPT-VIDEO-PLAN.md` (Presentation Slide Plan) |
+| **Format** | Slide recording with on-screen text and animations (no voiceover) |
+| **Language** | English |
+| **Owner** | Video Lead (Sultanmurat) |
+| **Status** | Draft |
+
+---
+
+## 1. Video Overview
+
+The video walks a complete beginner through Chapter 4 using the 12-slide presentation as the visual base. Because there is no voiceover, every explanation appears as **on-screen text or animated captions** timed to match the slide transitions. The viewer should be able to follow the full logic of if-then rules and forward chaining by reading the screen alone.
+
+---
+
+## 2. Structure and Timing
+
+| Section | Slides | Est. Duration | Purpose |
+| --- | --- | --- | --- |
+| **Intro** | 1 | ~15 sec | Title, topic, module |
+| **Core Concepts** | 2–4 | ~1.5 min | Symbolic AI, if-then rules, AND conditions |
+| **Mechanism** | 5–7 | ~2 min | Forward chaining, rule engine vs code, knowledge base |
+| **Worked Example** | 8–9 | ~2 min | Penguin example step-by-step |
+| **Active Learning** | 10–11 | ~2 min | Two exercises with pause and reveal |
+| **Summary** | 12 | ~30 sec | Three key takeaways |
+| | **Total** | **~8 min** | |
+
+---
+
+## 3. Scene-by-Scene Breakdown
+
+### Scene 1 — Title (Slide 1)
+- **On screen:** Chapter title, module name, team name.
+- **Text caption:** "How does Symbolic AI think? It uses rules, not guesses."
+- **Animation:** Fade in title → fade in caption → hold 3 sec.
+- **Transition:** Fade to next.
+
+### Scene 2 — What is Symbolic AI? (Slide 2)
+- **On screen:** Human brain icon vs. computer text box with `"has feathers"`.
+- **Text captions (sequential):**
+  1. "Computers don't understand what a bird is."
+  2. "They match text symbols. We call these symbols 'facts.'"
+- **Animation:** Show comparison graphic → caption 1 appears (3 sec) → caption 2 appears (3 sec).
+
+### Scene 3 — The If-Then Rule (Slide 3)
+- **On screen:** IF (blue) → THEN (green) structure with bird example.
+- **Text captions:**
+  1. "The IF part is the condition."
+  2. "The THEN part is the conclusion."
+- **Animation:** IF block slides in → THEN block slides in → example appears below.
+
+### Scene 4 — Multiple Conditions / AND (Slide 4)
+- **On screen:** Three checkboxes → conclusion arrow → penguin.
+- **Text caption:** "Every condition must be true for the rule to fire."
+- **Animation:** Checkboxes appear one by one with checkmarks → arrow → conclusion.
+
+### Scene 5 — Forward Chaining (Slide 5)
+- **On screen:** Flowchart (Start → Is there a rule? → Fire → Repeat/Stop).
+- **Text captions:**
+  1. "Start with known facts."
+  2. "Apply rules to get new facts."
+  3. "Repeat until nothing new appears."
+- **Animation:** Flowchart builds step by step, captions appear alongside each step.
+
+### Scene 6 — Rule Engine vs. Ordinary Code (Slide 6)
+- **On screen:** Two-column comparison table.
+- **Text caption:** "In a rule engine, rules are stored as data. You can add a new rule without rewriting the program."
+- **Animation:** Left column appears → right column appears → caption.
+
+### Scene 7 — Knowledge Base (Slide 7)
+- **On screen:** Facts (blue) + Rules (yellow) → Knowledge Base (database icon).
+- **Text caption:** "Facts + Rules = Knowledge Base."
+- **Animation:** Two blocks merge into one.
+
+### Scene 8 — Penguin Example Setup (Slide 8)
+- **On screen:** Rules R1, R2, R3 listed on the left. Starting facts on the right.
+- **Text caption:** "Which rule can fire first? Think before the next slide."
+- **Animation:** Rules appear → facts appear → caption with pause (3 sec).
+
+### Scene 9 — Penguin Chain: Rounds 1 & 2 (Slide 9)
+- **On screen:** Chain diagram showing rounds.
+- **Text captions:**
+  1. "Round 1: R1 fires → adds 'is a bird.'"
+  2. "Round 2: R2 and R3 fire → adds 'is a penguin' and 'lays eggs.'"
+- **Animation:** Round 1 highlights and resolves → pause → Round 2 highlights and resolves.
+
+### Scene 10 — Exercise 1 (Slide 10)
+- **On screen:** Rules R1 (cloudy+humid→rain), R2 (rain→umbrella), R3 (rain+windy→raincoat). Facts: cloudy, humid, windy.
+- **Text caption:** "Pause and try this yourself."
+- **Animation:** Rules and facts appear → "PAUSE" icon holds for 5 sec → answer reveals:
+  - "Round 1: R1 fires → rain."
+  - "Round 2: R2 and R3 fire → umbrella, raincoat."
+
+### Scene 11 — Exercise 2: The Trick (Slide 11)
+- **On screen:** Same rules. Facts: ONLY cloudy and windy.
+- **Text caption:** "What happens now? Pause and think."
+- **Animation:** "PAUSE" icon holds 5 sec → answer reveals:
+  - "Nothing fires. R1 needs 'humid.' The system does not guess."
+
+### Scene 12 — Summary (Slide 12)
+- **On screen:** Three key points with icons.
+- **Text captions:**
+  1. "If-then rules: IF conditions are met, THEN add a conclusion."
+  2. "Forward chaining fires rules in rounds until nothing new appears."
+  3. "The system only concludes what facts and rules allow."
+- **Animation:** Points appear one by one → hold final slide 5 sec.
+
+---
+
+## 4. Production Notes
+
+| Item | Detail |
+| --- | --- |
+| **Recording method** | Screen-record the finished PPT slideshow with animations |
+| **Caption style** | White or light text on semi-transparent dark bar at the bottom of each slide |
+| **Font** | Same font family as the PPT for consistency |
+| **Transitions** | Simple fades between slides; avoid distracting effects |
+| **Pause screens** | Exercises (Slides 10–11): show a countdown or "PAUSE" graphic for 5 seconds |
+| **Export format** | MP4, 1080p |
+| **Suggested tools** | PowerPoint (record slideshow) or OBS Studio (screen capture) |
+
+---
+
+## 5. Dependencies and Next Steps
+
+- [ ] Wait for the finished PPT from Visual Design Lead.
+- [ ] Review that all speaker notes are converted to on-screen captions.
+- [ ] Do a test recording of 2–3 slides to check caption readability and timing.
+- [ ] Record full video.
+- [ ] Review with the team before final export.
