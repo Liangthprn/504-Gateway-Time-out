@@ -45,7 +45,7 @@ Team project for **Foundations of CS & AI** (BIT).
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Needs review | 2026-10-23 |
 | Chapter 5: Expert Systems and Search | | Not started | |
 | Chapter 6: Strengths, Limits and What Comes Next | | Not started | |
-| Chapter 7: Symbolic AI in Real Life | | Not started | |
+| Chapter 7: Symbolic AI in Real Life | @bnelvina-ai | Drafting | |
 
 ### **How to update your status (please write it in the same style as the Chapter 4 row)**
 
@@ -60,7 +60,7 @@ Team project for **Foundations of CS & AI** (BIT).
 
 ## 1. About this project
 
-**Purpose.** We are making beginner-friendly learning materials about **Software & Symbolic AI**. The content is written once in Markdown (in this repository). It then becomes a Study Guide, PPT slides and video tutorials. We also prepare a live mini lecture.
+**Purpose.** We are making beginner-friendly learning materials about **Software & Symbolic AI**. The content is written once in Markdown (in this repository). It then becomes a Study Guide, PPT slides, and video tutorials. We also prepare a live mini lecture.
 
 **Who it is for.** A complete beginner with no programming or AI background.
 
@@ -81,7 +81,7 @@ The full plan for the module is in [`module_outline.md`](module_outline.md).
 | Meiji | Content Lead | @MeijiKJ |
 | Jun | Visual Design Lead | @junhoong |
 | Sultanmurat | Video Lead | @sabdrakhmanov |
-| Elvina | Quality Lead | @<username> |
+| Elvina | Quality Lead | @bnelvina-ai |
 | Arna | Visual Design Lead / support | @<username> |
 
 ### Who does what in Stage 1
@@ -93,7 +93,7 @@ The full plan for the module is in [`module_outline.md`](module_outline.md).
 | Meiji | Develop one topic fully on GitHub (Chapter 4) |
 | Jun | PPT plan |
 | Sultanmurat | Video plan |
-| Elvina | Check that everything is in order, consistent and correct |
+| Elvina | Check that everything is in order, consistent, and correct |
 | Arna | PPT plan |
 
 Everyone also writes a chapter (see the table at the top), commits from their **own** GitHub account, and reviews a teammate's work.
