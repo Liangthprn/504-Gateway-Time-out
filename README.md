@@ -80,7 +80,7 @@ The full plan for the module is in [`module_outline.md`](module_outline.md).
 | Liang | Repository Lead (CIO) | @Liangthprn |
 | Meiji | Content Lead | @MeijiKJ |
 | Jun | Visual Design Lead | @junhoong |
-| Sultanmurat | Video Lead | @<username> |
+| Sultanmurat | Video Lead | @sabdrakhmanov |
 | Elvina | Quality Lead | @<username> |
 | Arna | Visual Design Lead / support | @<username> |
 
