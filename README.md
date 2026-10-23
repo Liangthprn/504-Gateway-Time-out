@@ -7,7 +7,7 @@ i think we should choose "Software & sth about Ai", my friend from another grouo
 i dont want to e a leader, but i can be Repistory Lead(CIO) or Quality Lead, Sultanmurat will be Video Lead. After deciding roles lets start a meeting as soon as possible, even if not everyone will be in it at least. we also should start to write our PERSONAL log, and our grade will be affected by it individualy. 
 Liang: I created 2 branches in GitHub."Demo" is for us to upload unfinalize files while "Final" is for us to upload finalized files and ready to submit to prof.
 Liang: I created a new markdown for all the link that will be needed for us to upload our file.PLS have a LOOK AT IT!
-Odilbek: Everyone dont forget to do peronal logs, we need at least 21 in total(3 logs per person) until the deadline 24th october
+Odilbek: Everyone dont forget to do peronal logs, we need at least 14 in total(2 logs per person) until the deadline 24th october
 
 
 (Meiji): Now who need to do what it left
