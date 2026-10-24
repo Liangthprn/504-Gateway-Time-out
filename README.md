@@ -41,11 +41,11 @@ Team project for **Foundations of CS & AI** (BIT).
 | --- | --- | --- | --- |
 | Chapter 1: What Is Software? | hi(@junhoong) | Not started | |
 | Chapter 2: Programs, Algorithms and Decisions | Liang(@Liangthprn) | Not started | |
-| Chapter 3: What Is Symbolic AI? | Odilbek(Odil000) | Drafting | |
+| Chapter 3: What Is Symbolic AI? | Odilbek(@Odil000) | Drafting | |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Reviewed | 2026-10-24 |
-| Chapter 5: Expert Systems and Search | | Not started | |
-| Chapter 6: Strengths, Limits and What Comes Next | | Not started | |
-| Chapter 7: Symbolic AI in Real Life | @bnelvina-ai | Drafting | |
+| Chapter 5: Expert Systems and Search | Sultanmurat(@sabdrakhmanov)| Not started | |
+ Chapter 6: Strengths, Limits and What Comes Next | Arna(@arnabukenova) | Not started | |
+| Chapter 7: Symbolic AI in Real Life | Elvina(@bnelvina-ai) | Drafting | |
 
 ### **How to update your status (please write it in the same style as the Chapter 4 row)**
 
@@ -82,14 +82,14 @@ The full plan for the module is in [`module_outline.md`](module_outline.md).
 | Jun | Visual Design Lead | @junhoong |
 | Sultanmurat | Video Lead | @sabdrakhmanov |
 | Elvina | Quality Lead | @bnelvina-ai |
-| Arna | Visual Design Lead / support | @<username> |
+| Arna | Visual Design Lead / support | @arnabukenova |
 
 ### Who does what in Stage 1
 
 | Member | Main tasks (everyone also writes their own Personal Log) |
 | --- | --- |
 | Odilbek | Project Log |
-| Liang | Project Plan |
+| Liang | Project Plan,Submission Report |
 | Meiji | Module Outline + Develop one topic fully on GitHub (Chapter 4) |
 | Jun | PPT plan |
 | Sultanmurat | Video plan |
@@ -146,7 +146,6 @@ Everyone also writes a chapter (see the table at the top), commits from their **
 - Chapter 4: full draft (explanation, key terms, worked example, diagrams, exercises with answers, tested code, references). Waiting for review.
 
 **Remaining work**
-- Review of Chapter 4 by a teammate.
 - Chapters 1, 2, 3, 5, 6 and 7: write the first draft (key terms, explanation, one example, one question with answer, references).
 - Project Plan, Project Log and Personal Logs.
 - Rendered PDF copy of the content, and the final ZIP package.
