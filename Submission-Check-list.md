@@ -1,7 +1,7 @@
 # Submission Check-list
 
 ## Stage1 Due 24th Oct
-[] Project plan & Task List
+[✔️] Project plan & Task List
 [] GitHub Repository & Markdown Content V1.0
 [] Project Log & Meeting Summaries
 [] Personal log
