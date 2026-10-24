@@ -1,0 +1,118 @@
+TEAM PROJECT LOG
+Rule: Update this document every working day. Attach evidence (screenshots of real work like code diffs or docs, NOT photos of people talking).
+
+--- ENTRY 1 ---
+Date: 2026-10-21
+Time: 17:30-21:30
+Place: WeChat and Google Meeting
+Participants: Odilbek(CEO), Liang(CIO), Meiji(Content Lead), Arna(Content Lead), Jun(Visual Design Lead), Sultanmurat(Video Lead), Elvina(Quality Lead). 
+
+About: 
+Held the Stage 1 kickoff meeting. Chose "Software & Symbolic AI" module. Assigned roles. Created this Project Plan template and GitHub repository
+
+Lessons Learned: 
+We learned that Word files should not be managed in GitHub due to binary merge conflicts. We will use Tencent Docs for collaboration and GitHub only for Markdown.
+
+Issues to be resolved:
+Two team member needs help setting up the GitHub desktop client. CIO will help them tomorrow.
+
+Future plans: 
+We will invite remaining three participants to GitHub repo and all members will make their first Personal Log entry. CEO will finalize Project Plan. Team will have a meeting tomorrow(22.10) at 1:20 p.m. in B1 of International Student Apartment.
+
+Who made this entry: Odilbek(CEO)
+Evidence: 
+
+AI Record: 
+- Prompt: "Generate templates for project plan, project log and personal log based on Stage 1 guidelines".
+- Output: Qwen3.7 created structuctures
+- Verification: Checked against "Team Guide Stage 1.pdf" Sections A-F to ensure all requirements were met.
+- Decision: Accepted with minor changes for our module.
+
+
+--- MEETING SUMMARY 1 ---
+Date: 2026-10-21
+Time: 17:30-18:30
+Place: Wechat and Google Meeting
+Participants: Present: Odilbek(CEO), Liang(CIO), Meiji(Content Lead), Jun(Visual Design Lead). Absent without a reason: Arna(Content Lead), Sultanmurat(Video Lead), Elvina(Quality Lead)
+
+Agenda: 
+1. Choose module. 2. Assign roles. 3. Discuss workflow for the next 48 hours.
+
+Outcome: 
+Module chosen: Software & Symbolic AI. Roles assigned. Templates for Project Plan, Project Log and Personal Log were created.
+
+Future Plans: 
+Everyone reads Chapter 0 PPT by tomorrow morning. CIO sets up GitHub branches.
+
+
+--- ENTRY 2 ---
+Date: 2026-10-22
+Time: 09:00 - 22:00
+Place: Online via WeChat + B1 International Student Apartment
+Participants: Odilbek (CEO), Liang (CIO), Meiji (Content Lead), Jun (Visual Design Lead), Sultanmurat (Video Lead), Elvina (Quality Lead), Arna (Visual Design Lead / Support)
+
+About:
+Sent personalized task assignments to all 6 team members in the morning via WeChat private messages. Each member received specific responsibilities based on their role and started working on their tasks. Held the second team meeting to clarify Stage 1 requirements and deadlines. Discussed what exactly must be submitted by October 24 at 23:59. Decided to create Project Plan and Project Log in Canva and then export as PDF (as allowed by the guidelines). Distributed 7 subtopics from Software & Symbolic AI module among all team members so everyone can understand and explain their part. This ensures all 7 members will be able to explain the core concepts of Symbolic AI. Created two branches in GitHub: (1) "demo" branch for work-in-progress files and experiments, (2) "final" branch for final submission-ready content. Arna's role changed from Content Lead to Visual Design Lead / Support, to help with PPTs of Project Plan and Log.
+
+Lessons Learned:
+We learned that dividing the module into 7 subtopics ensures everyone truly understands the material, not just writes content. This matches the teacher's requirement that "everyone must contribute for real and be able to explain the team's content." We also learned that using separate Git branches (draft vs main) prevents conflicts and keeps the final submission clean. Each person will work on their subtopic in the draft branch, then merge to main after review. We learned that Canva can be used to create professional-looking documents and export as PDF, which is acceptable for submission.
+
+Issues to be resolved:
+1. Some team members are still unfamiliar with Git branch operations. Solution: CIO will create a simple guide with screenshots on how to switch branches, commit, and push by tomorrow morning.
+2. Need to ensure all 7 subtopics connect logically into one coherent module. Solution: Content Lead will create a Module_Outline.md showing how each subtopic relates to the others.
+3. Team needs to coordinate Canva design so all documents have consistent formatting. Solution: Visual Design Lead will create a Canva template with consistent fonts, colors, and layout by Oct 23, 10:00.
+
+Future plans:
+1. Each member will research and draft their assigned subtopic in Markdown format by Oct 23, 18:00.
+2. CIO will set up the branch structure and invite all members to the repository by Oct 22, 23:00.
+3. Content Lead will review all subtopic drafts for consistency and completeness by Oct 23, 20:00.
+4. Team will have a final check-in meeting on Oct 23, 21:00 to verify all files are ready for submission.
+5. Quality Lead will test-extract the ZIP file before submission to ensure it opens completely.
+6. Visual Design Lead will finalize Canva templates for Project Plan and Project Log by Oct 23, 14:00.
+
+Who made this entry: Odilbek (CEO)
+Evidence:
+
+Label: E3
+AI Record: 
+- Prompt: "Generate templates for project log based on Stage 1 guidelines".
+- Output: Qwen3.7 a created structucture
+- Verification: Checked against "Team Guide Stage 1.pdf" Sections A-F to ensure all requirements were met.
+- Decision: Accepted with minor changes for our module.
+
+
+
+
+--- MEETING SUMMARY 2 ---
+Date: 2026-10-22
+Time: 1:20- 2:30 p.m.
+Place: B1 International Student Apartment
+Participants: Odilbek (CEO), Liang (CIO), Meiji (Content Lead)
+Absent without a reason: Sultanmurat (Video Lead), Elvina (Quality Lead), Arna (Visual Design Lead / Support)
+Absent with reason: Jun (Visual Design Lead)
+
+Agenda:
+1. Clarify Stage 1 deliverables and exact deadline (Oct 24, 23:59)
+2. Discuss format for Project Plan and Project Log (Canva → PDF)
+3. Distribute 7 subtopics from Software & Symbolic AI among all team members
+4. Discuss GitHub branch strategy for collaboration
+5. Confirm individual task assignments from morning messages
+
+Outcome:
+1. Team confirmed understanding of 4 required files: (1) Project Plan (PDF from Canva), (2) GitHub+Markdown ZIP, (3) Project Log (PDF from Canva, no zip), (4) Personal Logs (one file, no zip).
+2. Distributed 7 subtopics
+3. Created GitHub branch strategy: "demo" branch for work-in-progress, "final" branch for final submission.
+4. Decided to use Canva for Project Plan and Project Log design, then export as PDF for submission.
+5. All members confirmed they received and understood their individual tasks.
+
+Future Plans:
+1. Each member researches and writes their subtopic in Markdown by Oct 23, 18:00.
+2. CIO ensures all members can successfully commit to the draft branch.
+3. Content Lead creates Module_Outline.md with status labels.
+4. Visual Design Lead creates Canva template with consistent design.
+5. Final team review and ZIP compilation on Oct 23, 21:00-23:00.
+6. Submit all 4 files before Oct 24, 00:00.
+
+Who made this entry: Odilbek (CEO)
+Evidence:
+Label: E4
