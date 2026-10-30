@@ -5,7 +5,7 @@
 | Chapter | Owner (name + @GitHub username) | Status | Last updated |
 | --- | --- | --- | --- |
 | Chapter 1: What Is Software? | | Not started | |
-| Chapter 2: Programs, Algorithms and Decisions | | Not started | |
+| Chapter 2: Programs, Algorithms and Decisions |Liang(@Liangthprn0 | Needs review | 2026-10-30 |
 | Chapter 3: What Is Symbolic AI? | Sultanmurat (@sabdrakhmanov) | Not started | 2026-10-23 |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Reviewed | 2026-10-24 |
 | Chapter 5: Expert Systems and Search | | Not started | |
