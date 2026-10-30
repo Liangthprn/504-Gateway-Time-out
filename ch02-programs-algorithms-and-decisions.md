@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Module | Software & Symbolic AI |
-| Owner | Content lead |
+| Owner | Repository Lead (Liang) |
 | Status | Needs review |
 | Last reviewed by | _not yet reviewed (see the review record in the team notes)_ |
 
