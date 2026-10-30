@@ -97,6 +97,8 @@ if (age < 18) {
 
 Python uses a colon and indentation to mark the paths. C++ uses curly braces and ends each statement with a semicolon `;`. (C++ programmers also indent, to make the code readable, but the computer relies on the braces.)
 
+assets/ch02-if-else.png
+
 Python and C++ compare values with the same signs:
 
 | Sign | Meaning | Example (true or false?) |
