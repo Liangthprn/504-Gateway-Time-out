@@ -40,7 +40,7 @@ Team project for **Foundations of CS & AI** (BIT).
 | Chapter | Owner (name + @GitHub username) | Status | Last updated |
 | --- | --- | --- | --- |
 | Chapter 1: What Is Software? | hi(@junhoong) | Not started | |
-| Chapter 2: Programs, Algorithms and Decisions | Liang(@Liangthprn) | Not started | |
+| Chapter 2: Programs, Algorithms and Decisions | Liang(@Liangthprn) | Needs review | 2026-10-30 |
 | Chapter 3: What Is Symbolic AI? | Odilbek(@Odil000) | Drafting | |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Reviewed | 2026-10-24 |
 | Chapter 5: Expert Systems and Search | Sultanmurat(@sabdrakhmanov)| Not started | |
