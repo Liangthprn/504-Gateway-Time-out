@@ -5,30 +5,27 @@
 | Module | Software & Symbolic AI |
 | Owner | Elvina (@bnelvina-ai) |
 | Version | V2.0 |
-| Status | Reviewed |
+| Status | Needs review |
 | Last reviewed by | Meiji (@MeijiKJ), 2026-11-05 |
 
 ## Who this chapter is for
 
-A complete beginner. You do not need to know how to program, and you do not need to have read anything else in this module first. Everything you need is explained here, starting with the basic ideas in Section 1.
+A complete beginner. You do not need to know how to program, and it helps to have read Chapters 3 and 4 first, but the main ideas are recalled briefly below.
 
 The programs in this chapter are optional to run. If you want to run them, you need Python 3.6 or newer (a terminal, or any free online Python 3 editor). Every line of code is explained in plain words.
 
 The question this chapter answers is: **where do rule-based systems actually get used in real life, and why do people choose them?**
 
-**Where to find each part.** Explanation: Sections 1, 2, 7 and 8. Worked examples: Sections 3 to 6. Activities: Section 9. Answers: Section 10. Check your understanding: Section 11. Common beginner questions: Section 12. Summary: Section 13. References: Section 14. Chapter 3 (what Symbolic AI is) and Chapter 4 (if-then rules and forward chaining) explain the basic ideas in more detail. It helps to read them first, but this chapter also explains what you need.
-
 ## Learning objectives
 
 After this chapter, a learner can:
 
-1. Explain what a fact, a rule and forward chaining are, and trace forward chaining on a small example.
-2. Name the main parts of a rule-based expert system.
-3. Describe, with examples, four real uses of symbolic AI: medical advice, business decisions, computer configuration, and rule-based chatbots.
-4. Use the explanation printed by a rule engine to say why it reached a decision.
-5. Find and fix common problems in a rule set: a gap, a conflict, and a keyword that matches too much.
-6. Explain how a rule engine differs from ordinary if / else code, and when each is a good choice.
-7. Decide whether a rule-based approach or a learning-based approach fits a problem, and justify the choice.
+1. Describe, with examples, four real uses of Symbolic AI: medical advice, business decisions, computer configuration, and rule-based chatbots.
+2. Apply forward chaining (Chapter 4) to new domains and trace it round by round.
+3. Use the explanation printed by a rule engine to say why it reached a decision.
+4. Find and fix common problems in a rule set: a gap, a conflict, and a keyword that matches too much.
+5. Say how adding a new policy differs in a rule engine and in ordinary if / else code, and when each is a good choice.
+6. Decide whether a rule-based approach or a learning-based approach fits a problem, and justify the choice.
 
 ## Key terms
 
@@ -43,7 +40,7 @@ After this chapter, a learner can:
 | Knowledge base | The collection of facts and rules the system holds. |
 | Inference | Working out new facts from known facts and rules. |
 | Forward chaining | Starting from known facts, applying rules to get new facts, and repeating until nothing new appears. |
-| To "fire" a rule | To apply a rule: all its conditions are known facts, so its conclusion is added. |
+| To "fire" a rule | To apply a rule: all its conditions are true, so its conclusion is added. |
 | Round | One pass in which we check every rule once, using the facts known at the start of that pass. |
 | Expert system | A program that uses a knowledge base of rules to give advice or make decisions in one narrow area, a bit like a human expert would. |
 | Domain expert | A person who knows an area very well (for example a doctor or a loan officer). The rules in an expert system usually come from people like this. |
@@ -57,76 +54,57 @@ After this chapter, a learner can:
 | Brittle | Works well on the cases its rules cover, but fails badly, or in surprising ways, outside them. |
 | Machine learning | AI that finds patterns in many examples instead of following rules written by people. Here we only compare it with rules. |
 
-## 1. The basic ideas you need
+The terms from Symbol to Round are the same as in Chapter 4. The terms after them are new in this chapter.
 
-### Facts and rules
+## Explanation
 
-Symbolic AI stores knowledge as symbols that people can read, such as "it is cloudy" or "rain is likely". There are two kinds of knowledge. A **fact** says something is true. A **rule** says how to get a new fact from known facts:
+### Recap from earlier chapters
+
+Chapter 3 introduced Symbolic AI: knowledge stored as symbols, facts and rules. Chapter 4 showed how forward chaining applies the rules round by round, and how a rule engine keeps its rules separate from the program. This chapter uses the same method. A **round** checks every rule against the facts known at the **start** of that round, and new facts are used from the next round. If any of this is unfamiliar, read Chapter 4 first.
+
+In real systems every rule has the same form, for example:
 
 ```
-IF it is cloudy AND it is humid THEN rain is likely
+IF income is stable AND no missed payments THEN low risk
 ```
 
-The part after IF holds the **conditions**. The part after THEN is the **conclusion**. When a rule has several conditions joined by AND, all of them must be known for the rule to apply. The facts and rules together are the system's **knowledge base**.
+### Parts of an expert system
 
-### Forward chaining
-
-To work out what follows from what it knows, a system can use **forward chaining**. "Forward" means we start from what we know and move forward to what follows:
-
-1. Look at every rule. Find each rule whose conditions are all in the known facts and whose conclusion is not yet known.
-2. **Fire** those rules: add their conclusions to the facts.
-3. Repeat from step 1. Each repeat is a new **round**.
-4. Stop when no rule can add a new fact.
-
-One rule of this chapter: in a round, every rule is checked against the facts known at the **start** of that round. New facts are used from the next round.
-
-### A tiny example
-
-Rules:
-
-| Rule | If | Then |
-| --- | --- | --- |
-| R1 | cloudy AND humid | rain is likely |
-| R2 | rain is likely | take an umbrella |
-
-Starting facts: **cloudy**, **humid**.
-
-| Round | Facts known at the start | Rules that fire | New facts |
-| --- | --- | --- | --- |
-| 1 | cloudy, humid | R1 | rain is likely |
-| 2 | cloudy, humid, rain is likely | R2 | take an umbrella |
-| 3 | all four facts | none | none, so we stop |
-
-R2 could not fire in round 1, because "rain is likely" was not known yet. It became known only when R1 fired. This is the "chain": one conclusion becomes the condition of the next rule.
-
-Two more things to notice. First, the system never guesses: if "humid" were not a known fact, R1 would not fire and the system would conclude nothing. Second, the system does not understand weather. It only matches symbols (text) against rules.
-
-**Warm-up (answer below).** Same rules. This time the only starting fact is "cloudy". What does the system conclude? _Answer: nothing new. R1 needs "humid" as well, and R2 needs "rain is likely", which is never added._
-
-### Rules as data, not as program code
-
-You may have seen ordinary program code that checks conditions in a fixed order (if / else). A rule-based system looks similar but is organised differently: the rules are stored as a separate list, and a general engine decides which rules to fire. This separation is the reason rule-based systems are popular in real life: the people who know the policy can read and change the rules without rewriting the program. Section 4 puts the two approaches side by side with code ("Rule engine vs ordinary if / else code").
-
-## 2. From rules to real systems
-
-Real rule-based programs are organised into recognisable parts. A system built this way is called an **expert system**.
+A real rule-based program is usually organised into parts. A system built this way is called an **expert system**. Chapter 5 explains each part in detail. Figure 7.1 shows the parts we meet in the cases below: the user gives facts, the inference engine applies the rules in the knowledge base, and an explanation shows which rules fired.
 
 ![Diagram of a rule-based expert system: the user gives facts to the inference engine and reads the answer; the inference engine reads the rules and facts in the knowledge base and produces an explanation of which rules fired and why.](../assets/ch07-expert-system-parts.png)
 
 _Figure 7.1. Parts of a rule-based expert system. The arrows show how information moves between the parts. The knowledge base holds the facts and rules. The inference engine does the forward chaining. The explanation shows which rules fired, and why._
 
-| Part of an expert system | What it does, using the ideas from Section 1 |
-| --- | --- |
-| Knowledge base | Holds the facts and the list of rules |
-| Inference engine | Runs the forward chaining loop (rounds, firing rules) |
-| User | Supplies the starting facts and reads the result |
-| Explanation | Shows which rule fired in which round, and from which facts |
-
 The explanation is what sets these systems apart from many modern AI tools: they can show which rules led to the answer.
 
-The next four sections look at real uses. Each has an example you can trace or run.
+### Other places you will find rules
 
-## 3. Case 1: Medical advice (MYCIN)
+| Where | What the rules look like | Why rules fit |
+| --- | --- | --- |
+| Tax and benefits calculators | "IF income is below this amount AND the person has two children THEN this allowance applies" | The rules come from a law or policy, so they must be followed exactly, and the same inputs must always give the same answer. |
+| Spam filters | Many filters give points for signs such as "subject is all capital letters" or "message contains a suspicious phrase" and mark a message as spam when the points add up. The open-source SpamAssassin works this way. Modern filters often combine this with machine learning. | Each rule is easy to read, test, and adjust when spammers change tricks. |
+| Form and compliance checks | "IF age is under 18 THEN a guardian's signature is required" | Policies are already written as if-then statements, and checking can be done automatically. |
+| Games | A non-player character might follow rules such as "IF health is low AND an enemy is near THEN retreat". Many games use rules, or closely related structures such as state machines, for this. | Designers can read and tune the behaviour directly. |
+| Customer service menus and FAQ bots | Keyword rules, as in Case 4 | Cheap to build, predictable, and can hand over to a person. |
+
+All of these have things in common: the knowledge can be written down as clear statements, the rules rarely surprise anyone, and a person can inspect them.
+
+### Why rules are still used, and where they are weak
+
+People sometimes assume that Symbolic AI is old and has been replaced. That is not accurate. Rule-based methods are still widely used, often quietly inside larger software, because they have real strengths. They also have real weaknesses. Chapter 3 compared rules with neural networks using a spam example, and Chapter 6 covers strengths and limits in depth. Here is the short version.
+
+**Practical rule of thumb.** Rules fit well when the knowledge is clear, stable, and written down, and when you must be able to explain or audit decisions. Learning fits better when the input is messy (images, sound, natural language) and nobody can write the rules by hand.
+
+**Many real systems use both.** For example, a fraud-checking system might use a learned model to give a suspicion score and then use clear rules to decide what to do with the score, such as "IF the score is high AND the amount is large THEN send to a human reviewer". Rules provide control and explanation; learning provides pattern recognition.
+
+**Remember.** The system can only conclude what its rules and facts allow. In real life that means: if the world changes and nobody updates the rules, the system keeps giving yesterday's answers.
+
+## Worked examples
+
+The next four cases look at real uses of rules. Each has an example you can trace or run. The rules in them are simplified and invented for teaching.
+
+### Case 1: Medical advice (MYCIN)
 
 **What it was.** MYCIN was a research program developed at Stanford University in the 1970s. Its job was to help doctors choose antibiotics for serious bacterial infections. A doctor answered questions about the patient, and the program applied several hundred rules written with the help of medical experts.
 
@@ -146,7 +124,7 @@ THEN do not recommend penicillin
 
 **Misunderstanding to avoid.** "Expert systems replaced doctors." They did not. They were designed as advisers that a trained person checks.
 
-## 4. Case 2: Business decisions (loan checking)
+### Case 2: Business decisions (loan checking)
 
 **The idea.** Many organisations have written policies: who qualifies for a loan, a discount, an insurance payment, a benefit. A policy is already a set of if-then statements, so it can be stored as rules in a **business rules engine**. Rule engines like this are common in banking, insurance, and government software. When the policy changes, the company changes the rules, not the whole program.
 
@@ -183,9 +161,9 @@ _Figure 7.2. Applicant A as a chain. Blue boxes are starting facts, yellow circl
 
 R1 does not fire for B because "no missed payments" is not a known fact. R3 does not fire because "low risk" is never added.
 
-### The program, with an explanation
+#### The program, with an explanation
 
-This is a small rule engine that follows the forward chaining steps from Section 1 and also **remembers** which rule produced each new fact, so that it can print an explanation at the end.
+This is a small rule engine that follows the forward chaining steps from Chapter 4 and also **remembers** which rule produced each new fact, so that it can print an explanation at the end.
 
 ```python
 # A rule engine that also explains its answer.
@@ -276,56 +254,13 @@ Explanation:
 
 **Where rule sets go wrong.** Rule sets for real policies can contain a **gap** (a case no rule covers) or a **conflict** (two rules that disagree). You will practise finding both in the activities.
 
-### Rule engine vs ordinary if / else code
+#### Adding a new policy: rule engine vs ordinary if / else code
 
-Could we have written the same loan policy as ordinary if / else code? Yes, and it would give the same decisions. Here is that version. The programmer decides the order of the checks inside the program:
-
-```python
-# Ordinary if / else code. The programmer decides the order of the checks.
-def decide(income_stable, missed_payments, amount_small):
-    if missed_payments:                        # check 1
-        return "send to human officer"
-    if income_stable and amount_small:         # check 2, only reached if check 1 is false
-        return "approve loan"
-    return "no decision"
-
-print(decide(True, False, True))     # applicant A: stable income, no missed payments, small amount
-print(decide(True, True, True))      # applicant B: has missed payments
-print(decide(True, False, False))    # applicant C: amount is not small (it is large)
-```
-
-Output:
-
-```
-approve loan
-send to human officer
-no decision
-```
-
-The decisions match the rule engine for applicants A, B and C (including C's gap: no decision). The differences show up when something changes or when you ask "why?":
-
-| | Ordinary if / else code | Rule engine |
-| --- | --- | --- |
-| Where is the knowledge? | Inside the program logic | In a separate list of rules |
-| Who decides the order of checks? | The programmer | The engine, by repeating rounds |
-| Adding new knowledge | Edit the program logic | Add a rule to the list |
-| Can one conclusion feed another rule? | Only if the programmer nests the checks | Yes, automatically (chaining) |
-| Can it explain its answer? | Only if the programmer writes extra code for it | Yes: the engine can record which rule fired and why, as in the program above |
-
-**Adding the "large amounts go to a person" policy.** In the rule engine you add one line to the `rules` list: `("R5", {"amount is large"}, "send to human officer")`. The engine does not change. In the if / else version you must edit the logic of the function and add a new input, for example:
-
-```python
-def decide(income_stable, missed_payments, amount_small, amount_large):
-    if missed_payments or amount_large:        # changed: new condition added here
-        return "send to human officer"
-    if income_stable and amount_small:
-        return "approve loan"
-    return "no decision"
-```
+Chapter 4 compared a rule engine with ordinary if / else code. Here is the same difference in a realistic change. The bank adds the policy "large loans must go to a person". In the rule engine you add one line to the `rules` list: `("R5", {"amount is large"}, "send to human officer")`. The engine does not change. In ordinary if / else code you must edit the logic of the function and add a new input, so the change reaches into the program itself.
 
 With two or three rules the difference is small. With hundreds of rules that experts need to read and update, keeping the knowledge as a list separate from the engine is much easier to manage. That is the main reason business rules engines exist. For a tiny policy that will never change, plain if / else code is perfectly fine.
 
-## 5. Case 3: Configuring a computer order (XCON)
+### Case 3: Configuring a computer order (XCON)
 
 **What it was.** In the early 1980s the computer company Digital Equipment Corporation (DEC) used a rule-based program called R1, later known as XCON, to check customers' orders for its VAX computers. A computer order contains many parts, and some parts only work with others. The program decided what was missing and how to arrange the parts. It was developed together with a researcher at Carnegie Mellon University and grew to thousands of rules. It is often described as one of the most successful early commercial expert systems, and was reported to save the company a large amount of money.
 
@@ -349,9 +284,9 @@ Facts: has GPU, has small power supply, has small case.
 
 R2 could not fire in round 1 because "needs strong power supply" was not yet known. It is a conclusion of R1. This is the chain again.
 
-**What went wrong in the long run.** XCON's rule set kept growing as new products appeared, and keeping thousands of rules correct and consistent took a lot of effort. This difficulty, often called the **knowledge acquisition** and maintenance problem, is one of the known weak points of rule-based systems (see Section 8).
+**What went wrong in the long run.** XCON's rule set kept growing as new products appeared, and keeping thousands of rules correct and consistent took a lot of effort. This difficulty, often called the **knowledge acquisition** and maintenance problem, is one of the known weak points of rule-based systems (Chapter 6 discusses this limit).
 
-## 6. Case 4: Rule-based chatbots (ELIZA and customer service)
+### Case 4: Rule-based chatbots (ELIZA and customer service)
 
 **ELIZA.** In 1966 Joseph Weizenbaum at MIT wrote ELIZA, a program that chatted with people by looking for keywords in their sentences and filling in ready-made replies. Its best-known script imitated a counsellor who mostly turns the user's words back into questions. Some users felt it understood them. Weizenbaum was surprised by this, and the tendency to credit a simple program with understanding is sometimes called the "ELIZA effect".
 
@@ -431,39 +366,7 @@ This is what **brittle** means: the bot works for messages its rules were design
 
 **Misunderstanding to avoid.** "A chatbot that answers sensibly understands me." A rule-based bot understands nothing. It only matches symbols (text) and returns prepared text. Its apparent intelligence comes from the people who wrote the rules.
 
-## 7. Other places you will find rules
-
-| Where | What the rules look like | Why rules fit |
-| --- | --- | --- |
-| Tax and benefits calculators | "IF income is below this amount AND the person has two children THEN this allowance applies" | The rules come from a law or policy, so they must be followed exactly, and the same inputs must always give the same answer. |
-| Spam filters | Many filters give points for signs such as "subject is all capital letters" or "message contains a suspicious phrase" and mark a message as spam when the points add up. The open-source SpamAssassin works this way. Modern filters often combine this with machine learning. | Each rule is easy to read, test, and adjust when spammers change tricks. |
-| Form and compliance checks | "IF age is under 18 THEN a guardian's signature is required" | Policies are already written as if-then statements, and checking can be done automatically. |
-| Games | A non-player character might follow rules such as "IF health is low AND an enemy is near THEN retreat". Many games use rules, or closely related structures such as state machines, for this. | Designers can read and tune the behaviour directly. |
-| Customer service menus and FAQ bots | Keyword rules, as in Section 6 | Cheap to build, predictable, and can hand over to a person. |
-
-All of these have things in common: the knowledge can be written down as clear statements, the rules rarely surprise anyone, and a person can inspect them.
-
-## 8. Why rules are still used, and where they are weak
-
-People sometimes assume that symbolic AI is old and has been replaced. That is not accurate. Rule-based methods are still widely used, often quietly inside larger software, because they have real strengths. They also have real weaknesses.
-
-| | Rule-based (symbolic) approach | Learning-based (machine learning) approach |
-| --- | --- | --- |
-| Where does the knowledge come from? | People write the rules | The system finds patterns in many examples |
-| Needs lots of example data? | No | Usually yes |
-| Can it explain a decision? | Yes: show the rules that fired | Often hard to explain simply |
-| Easy to change one behaviour? | Yes: edit one rule | Usually needs new examples and retraining |
-| Handles messy input such as photos, speech, free text? | Poorly | Often much better |
-| What happens on an unexpected case? | Gap, conflict, or a wrong answer from a rule that is too broad | Often a reasonable guess, but sometimes a confident mistake |
-| Main cost | Writing and maintaining many correct rules | Collecting data and checking what it learned |
-
-**Practical rule of thumb.** Rules fit well when the knowledge is clear, stable, and written down, and when you must be able to explain or audit decisions. Learning fits better when the input is messy (images, sound, natural language) and nobody can write the rules by hand.
-
-**Many real systems use both.** For example, a fraud-checking system might use a learned model to give a suspicion score and then use clear rules to decide what to do with the score, such as "IF the score is high AND the amount is large THEN send to a human reviewer". Rules provide control and explanation; learning provides pattern recognition.
-
-**Remember.** The system can only conclude what its rules and facts allow. In real life that means: if the world changes and nobody updates the rules, the system keeps giving yesterday's answers.
-
-## 9. Try it yourself (activities)
+## Try it yourself (activity)
 
 **Exercise 1 (compare approaches).** For each task, decide whether a rule-based approach, a learning-based approach, or a mixture fits best, and give one reason.
 
@@ -473,29 +376,41 @@ People sometimes assume that symbolic AI is old and has been replaced. That is n
 - (d) Suggesting songs a listener might like.
 - (e) Flagging possible card fraud and then deciding what action to take.
 
-**Exercise 2 (trace and find a gap).** Use the loan rules R1 to R4 from Section 4. Applicant C has these facts: income is stable, no missed payments, **amount is large**.
+*Hint:* Ask two questions: can the knowledge be written down as clear rules, and does someone need to explain the decision?
+
+**Exercise 2 (trace and find a gap).** Use the loan rules R1 to R4 from Case 2 (loan checking). Applicant C has these facts: income is stable, no missed payments, **amount is large**.
 
 - (a) Trace forward chaining. Write the facts known and the rules that fire in each round.
 - (b) What does the system conclude about the loan? Is that a problem?
 - (c) Write a new rule R5 so that large loans are sent to a human officer. Trace again.
 
+*Hint:* In round 2, check R3 and R4 one by one. Does each have all its conditions?
+
 **Exercise 3 (find the error: a conflict).** A colleague "simplifies" R1 to: `("R1", {"income is stable"}, "low risk")`. Applicant D has facts: income is stable, **has missed payments**, amount is small. Predict what the system concludes before you run or trace anything. What is wrong, and how would you fix it?
 
-**Exercise 4 (trace a new domain).** Use the computer order rules R1 to R3 from Section 5, but the facts are: has GPU, has small case. What is the result? Then add the fact "has small power supply". What changes, and in which round?
+*Hint:* Check whether R1 and R2 can both fire for applicant D.
 
-**Exercise 5 (run the code and predict).** Use the chatbot in Section 6.
+**Exercise 4 (trace a new domain).** Use the computer order rules R1 to R3 from Case 3 (computer order), but the facts are: has GPU, has small case. What is the result? Then add the fact "has small power supply". What changes, and in which round?
+
+*Hint:* Remember which facts are known at the start of each round.
+
+**Exercise 5 (run the code and predict).** Use the chatbot in Case 4.
 
 - (a) Predict the reply to "Are you open on Friday?" before you run it. Then run it with that message added to the `messages` list.
 - (b) Fix the problem found in "How do I open an account?" by changing the second rule so that it no longer uses the single keyword `open`. Which keywords will you use instead? Check that "How do I open an account?" now gets the fallback reply, and that "What are your opening hours?" still gets the hours reply.
 - (c) Is your fix perfect? Think of a message for which the hours rule still gives a wrong answer, or a message that should get the hours reply but does not.
 
+*Hint:* A keyword matches anywhere inside the text, so think of messages that contain it for another reason.
+
 **Exercise 6 (design your own).** Choose a small decision from everyday life (for example: whether a library book can be renewed, or what to wear for the weather). Write four if-then rules where at least one conclusion feeds another rule. Choose a set of starting facts and trace forward chaining in a table. Then name one case your rules do not cover (a gap).
+
+*Hint:* Make one rule's conclusion a condition of another rule, so the trace needs at least two rounds.
 
 **Exercise 7 (explain a decision).** A bank uses a rule-based system to decide which loan applications it will approve automatically. Give two reasons the bank might prefer rules to a system that cannot explain its decisions. Then give one reason the bank might also worry about relying on rules alone.
 
-## 10. Answers
+*Hint:* Think about who needs to check a decision, and what happens when the world changes.
 
-**Warm-up (Section 1).** See the answer next to the question.
+## Answers
 
 **Exercise 1.**
 
@@ -570,7 +485,7 @@ Round 3: no rule fires. Stop.
 Final facts: ['has GPU', 'has small case', 'has small power supply', 'needs extra cooling', 'needs strong power supply', 'replace power supply']
 ```
 
-To run this, use the program in Section 4 and replace `facts` and `rules` with the computer order facts and rules. The explanation lines will then read, for example, "replace power supply: rule R2 fired because has small power supply, needs strong power supply".
+To run this, use the program in Case 2 and replace `facts` and `rules` with the computer order facts and rules. The explanation lines will then read, for example, "replace power supply: rule R2 fired because has small power supply, needs strong power supply".
 
 **Exercise 5.**
 
@@ -595,9 +510,9 @@ Results with this change: "How do I open an account?" gives the fallback reply (
 
 Starting facts: book is overdue, fine is unpaid. Round 1: R1 fires (has a fine). Round 2: R2 fires (cannot renew). Round 3: nothing new. Gap example: the facts "book is overdue" and "fine is paid" produce only "has a fine", so no renewal decision is made.
 
-**Exercise 7.** Possible reasons to prefer rules: (1) the bank can show a customer or a regulator exactly which rule led to a decision; (2) when policy changes, the bank can find and edit the specific rule; (3) the same applicant always gets the same answer. A reason to worry: rules may contain gaps or conflicts, as in Exercises 2 and 3, and the system cannot handle situations no one thought of. It is also costly to keep many rules correct as policies change. Any two reasons for and one against, clearly explained, earn full credit.
+**Exercise 7.** Possible reasons to prefer rules: (1) the bank can show a customer or a regulator exactly which rule led to a decision; (2) when policy changes, the bank can find and edit the specific rule; (3) the same applicant always gets the same answer. A reason to worry: rules may contain gaps or conflicts, as in Exercises 2 and 3, and the system cannot handle situations no one thought of. It is also costly to keep many rules correct as policies change. Any two reasons for and one against, clearly explained, make a good answer.
 
-## 11. Check your understanding
+## Check your understanding
 
 1. True or false: in an expert system, the inference engine is the part that stores the rules. **False.** The knowledge base stores the rules. The inference engine applies them.
 2. Which of these is the main reason a bank might use rules for loan decisions? (a) Rules can learn from millions of photos. (b) Rules can show which policy led to a decision. (c) Rules never need updating. **(b).**
@@ -608,13 +523,13 @@ Starting facts: book is overdue, fine is unpaid. Round 1: R1 fires (has a fine).
 7. True or false: a rule fires when its conclusion is already known. **False.** A rule fires when all its conditions are known and its conclusion is new.
 8. A bank adds a new policy: "large loans must go to a person". In which approach is this change a one-line addition to a list, without touching the engine? (a) Ordinary if / else code (b) A rule engine (c) Both equally. **(b).**
 
-## 12. Common beginner questions
+## Common beginner questions
 
-**Is symbolic AI outdated?**
+**Is Symbolic AI outdated?**
 No. Parts of it are very much in use, often hidden inside business software, calculators, form checkers, and games. What has changed is that, for messy input like images and speech, learning-based methods are now usually preferred, and many systems combine both.
 
 **Is a rule engine the same as ordinary if / else code?**
-It is similar to look at, but the rules are stored as data and the engine decides the order (see the comparison in Section 4). That is why a domain expert can read or change the rules without rewriting the program.
+It looks similar, but the rules are stored as data and the engine decides the order. Chapter 4 explains the difference, and Case 2 shows it for a policy change.
 
 **Why did the loan engine need both "no missed payments" and "has missed payments"?**
 Because our simple engine can only ask "is this fact known?". It cannot ask "is this fact **not** known?". Real engines can handle this in several ways, but the idea of writing a clear positive fact for each situation is a good habit for beginners.
@@ -628,9 +543,9 @@ No. It only changes when a person edits its rules.
 **What if two rules want to fire at once?**
 In this simple engine both fire in the same round. That is fine when they give different facts, as R1 and R5 in Exercise 2. It becomes a problem when the conclusions conflict (Exercise 3). Real systems may have extra tools to choose between rules.
 
-## 13. Summary
+## Summary
 
-- A rule says: if all conditions are true, add the conclusion. Facts and rules together form a knowledge base. Forward chaining repeats rounds of firing rules until nothing new appears.
+- Rule-based systems store knowledge as facts and rules and reason by forward chaining, round by round (Chapter 4).
 - An expert system has a knowledge base, an inference engine, and often an explanation of why it answered as it did.
 - MYCIN showed that rules and explanations could support medical advice, but it stayed a research system.
 - Business rules engines apply written policies, such as loan rules, and can show which rule led to a decision.
@@ -639,7 +554,11 @@ In this simple engine both fire in the same round. That is fine when they give d
 - Typical problems in rule sets are gaps (no rule applies), conflicts (rules disagree), and rules that are too broad.
 - Rules fit clear, stable, written knowledge where decisions must be explained. Learning fits messy input. Many real systems use both.
 
-## 14. References
+## What next
+
+This is the last chapter of the module. To practise, change the rules or the starting facts in the loan and chatbot programs and predict the output before you run them. To see the ideas again from the beginning, go back to Chapter 3 (what Symbolic AI is) and Chapter 4 (rules and forward chaining).
+
+## References
 
 1. Russell, S. and Norvig, P. *Artificial Intelligence: A Modern Approach*, 4th edition, Pearson. Companion website: <https://aima.cs.berkeley.edu/>. Used for: the general idea of knowledge-based systems built from facts, rules and an inference procedure, forward chaining, and the contrast with learning-based methods. Look for "expert systems" and "forward chaining" in the index.
 2. "Forward chaining", Wikipedia. <https://en.wikipedia.org/wiki/Forward_chaining>. Used to cross-check the definition of forward chaining (starting from known data and applying rules to derive new information). Our wording and examples are our own.
