@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Module | Software & Symbolic AI |
-| Owner | _to be filled in_ |
+| Owner | _Loh Jun Hoong_ |
 | Status | Draft, needs review |
 | Last reviewed by | _not yet reviewed_ |
 
