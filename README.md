@@ -1,78 +1,143 @@
-# Prof-Zhao-demo
-BIT AI 
-Liang: Hi friends :)
-test
-Odilbek: Hi, lets hold a meeting tomorrow(20.10) at 4 p.m.\n
-i think we should choose "Software & sth about Ai", my friend from another grouo told nme that Hardware one chose a lot.\n
-i dont want to e a leader, but i can be Repistory Lead(CIO) or Quality Lead, Sultanmurat will be Video Lead. After deciding roles lets start a meeting as soon as possible, even if not everyone will be in it at least. we also should start to write our PERSONAL log, and our grade will be affected by it individualy. 
-Liang: I created 2 branches in GitHub."Demo" is for us to upload unfinalize files while "Final" is for us to upload finalized files and ready to submit to prof.
-Liang: I created a new markdown for all the link that will be needed for us to upload our file.PLS have a LOOK AT IT!
-Odilbek: Everyone dont forget to do peronal logs, we need at least 14 in total(2 logs per person) until the deadline 24th october
+# 504 Gateway Time-out: Software & Symbolic AI
 
+Team project for Foundations of CS & AI (BIT). Module: **Software & Symbolic AI**.
 
-(Meiji): Now who need to do what it left
+> **Stage 2 deadline: Saturday 7 November 2026, 23:59 (Beijing time).** The Lexue system closes at **23:54**, so we upload by **21:00** on Saturday.
+> *Last updated: 2026-11-05.*
+> **Need to change something or add information? Write it in "Notes and requests" (section 6) below.**
 
-- Odilbek (CEO): Project Log + Personal Log
-- Liang (CIO): Project Plan + Personal Log
-- Meiji (Content Lead): develop one topic fully on GitHub(chap 4) + Personal Log
-- Jun (Visual Design Lead): PPT plan + Personal Log
-- Sultanmurat (Video Lead): Video plan + Personal Log
-- Elvina (Quality Lead): check that everything is in order, that the information is consistent, and that nothing is wrong + Personal Log
-- Arna (Visual Design Lead / support): PPT plan + Personal Log
+## 1. What we are making
 
+Beginner-friendly learning materials about Software & Symbolic AI. The content is written once in Markdown (in this repository). It then becomes a Study Guide, PPT slides and video tutorials.
 
-
-(Meiji write)
-
-# 504 Gateway Time: Software & Symbolic AI
-
-Team project for **Foundations of CS & AI** (BIT).
-**Module:** Software & Symbolic AI
-
-> **Stage 1 deadline: 24 October 2026, 23:59 (Beijing time).** The submission system closes at 23:54, so we aim to finish early.
-
----
-
-# **PLEASE CHOOSE YOUR CHAPTER NOW**
-
-## **Write your name and GitHub username in the "Owner" column next to the chapter you want. One chapter per person. First come, first served.**
-
-| Chapter | Owner (name + @GitHub username) | Status | Last updated |
-| --- | --- | --- | --- |
-| Chapter 1: What Is Software? | hi(@junhoong) | Not started | |
-| Chapter 2: Programs, Algorithms and Decisions | Liang(@Liangthprn) | Reviewed | 2026-11-04 |
-| Chapter 3: What Is Symbolic AI? | Odilbek(@Odil000) | Needs review | 2026-11-03 |
-| Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Reviewed | 2026-10-24 |
-| Chapter 5: Expert Systems and Search | Sultanmurat(@sabdrakhmanov)| Not started | |
- Chapter 6: Strengths, Limits and What Comes Next | Arna(@arnabukenova) | Not started | |
-| Chapter 7: Symbolic AI in Real Life | Elvina(@bnelvina-ai) | Drafting | |
-
-### **How to update your status (please write it in the same style as the Chapter 4 row)**
-
-1. Edit **only your own row**. Do not change other people's rows.
-2. Use exactly one of these status words: `Not started`, `Drafting`, `Needs review`, `Reviewed`.
-3. Write the date in the "Last updated" column as `YYYY-MM-DD`, for example `2026-10-23`.
-4. Write the owner as `Name (@username)`, for example `Li Wei (@liwei123)`.
-5. Use a clear commit message, for example `Update README: Chapter 5 status to Drafting`.
-6. When you change a status, also change it in the header table at the top of your chapter file.
-
----
-
-## 1. About this project
-
-**Purpose.** We are making beginner-friendly learning materials about **Software & Symbolic AI**. The content is written once in Markdown (in this repository). It then becomes a Study Guide, PPT slides, and video tutorials. We also prepare a live mini lecture.
-
-**Who it is for.** A complete beginner with no programming or AI background.
+**Who it is for:** a complete beginner with no programming or AI background.
 
 **After using our materials, a learner can:**
+
 - explain in their own words what a program is, and how it differs from an algorithm;
 - explain how a rule-based AI reaches a conclusion from facts and if-then rules.
 
-The full plan for the module is in [`module_outline.md`](module_outline.md).
+The full plan for the module is in `module_outline.md`.
 
----
+## 2. Stage 2 deliverables
 
-## 2. Team
+| # | Deliverable | XP | What we submit | Lead |
+| --- | --- | --- | --- | --- |
+| 1 | Markdown Content V2.0 | 30 | One ZIP: Markdown snapshot + PDF of the content + Submission Report (Word/PDF) | Liang (Meiji and Elvina review) |
+| 2 | Study Guide + Test Bank V1.0 | 60 | One ZIP: Study Guide (Word/PDF) + Test Bank (editable Word) | Meiji (guide), Odilbek (test bank), Jun (design) |
+| 3 | PPT Slides V1.0 | 40 | Editable .pptx with presenter notes | Jun |
+| 4 | Video Tutorials V1.0 | 50 | 1 to 8 MP4 files (each at most 250 MB) + Tutorial Guide (Word/PDF) | Sultanmurat |
+| 5 | Project Log and Meeting Summaries V2 | 15 | One Word/PDF, 25 Oct to 7 Nov only | Odilbek |
+| 6 | Personal Logs V2 | 15 | One Word/PDF with every member's log, 25 Oct to 7 Nov only | Each member writes their own; Liang collects |
+
+Use one spelling in every file name: **504_Gateway_Time-out**. Liang is the submission lead and uploads everything after the team has checked it.
+
+## 3. Chapters: owner and status
+
+| Chapter | Owner (name + @GitHub username) | Status | Last updated | Reviewer (not the owner) |
+| --- | --- | --- | --- | --- |
+| Chapter 1: What Is Software? | Jun (@junhoong) | Needs review | 2026-11-05 | Elvina |
+| Chapter 2: Programs, Algorithms and Decisions | Liang (@Liangthprn) | Needs review | 2026-11-05 | Meiji |
+| Chapter 3: What Is Symbolic AI? | Odilbek (@Odil000) | Needs review | 2026-11-05 | Elvina |
+| Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Needs review | 2026-11-05 | Elvina |
+| Chapter 5: Expert Systems and Search | Sultanmurat (@sabdrakhmanov) | Not started | | Meiji |
+| Chapter 6: Strengths, Limits and What Comes Next | Arna (@arnabukenova) | Not started | | Meiji |
+| Chapter 7: Symbolic AI in Real Life | Elvina (@bnelvina-ai) | Needs review | 2026-11-05 | Meiji |
+
+**How to update a status**
+
+- Edit only your own row. Use exactly one of: `Not started`, `Drafting`, `Needs review`, `Reviewed`.
+- Write the date as YYYY-MM-DD and the owner as Name (@username).
+- When you change a status, also change it in the header table at the top of your chapter file.
+- Use a clear commit message, for example `Update README: Chapter 5 status to Drafting`.
+- Nobody reviews their own chapter. After a review, the reviewer writes their name and the date in "Last reviewed by" in the chapter header.
+
+**Every chapter must contain:** Who this chapter is for, Learning objectives, Key terms, Explanation, Worked example, Visual (diagram with alt text and caption), Try it yourself (activity), Answers, Check your understanding, Common beginner questions, Summary, What next, References. Never write anything you did not check or do.
+
+## 4. Who does what in Stage 2
+
+**Odilbek (Coordinator, CEO)**
+
+- Chapter 3: ask Elvina to review it, fix what she finds, update the status.
+- Project Log V2: dated entries and meeting summaries (including the Friday 22:00 check-in), contribution table. Collect each member's entries and evidence every day.
+- Test Bank: write 3 T/F + 3 MC for Chapter 3 and 2 open-ended questions. Compile all questions into one editable Word file (minimum 20 T/F, 20 MC, 6 open-ended).
+- Review and rehearse one PPT section using the presenter notes. Run the daily check on deadlines.
+
+**Liang (Repository Lead, CIO)**
+
+- Fix GitHub access for Arna and make sure everyone can commit to the Demo branch.
+- Keep this README, statuses, folder structure and commit messages in order.
+- Markdown V2 lead: check that all 7 chapters have every required part and consistent terms, with Meiji and Elvina. Keep a list of remaining gaps.
+- Submission Report: Revision Summary, resource mapping table, review results, repository URL, snapshot date and latest commit ID.
+- Build the Markdown ZIP and the content PDF. Check that image paths work after extraction.
+- Collect all Personal Logs (not in the public repository). Final packaging and upload to Lexue.
+- Test Bank: 3 T/F + 3 MC for Chapter 2 and 2 open-ended questions.
+
+**Meiji (Content Lead)**
+
+- Review Chapters 2, 5, 6 and 7 (accuracy, examples, code, answers, terms, references, image paths) and record what you found and changed.
+- Chapter 4: polish for V2 and ask a teammate to follow it as a beginner.
+- Give Liang the content input for the Revision Summary and mapping table.
+- Study Guide lead: structure, glossary, activity blocks (Goal, Preparation, Task, Observation, Reflection, Feedback). Agree the shared identity with Jun.
+- Check slide and video content against the Markdown.
+- Test Bank: 3 T/F + 3 MC for Chapter 4 and 2 open-ended questions.
+
+**Jun (Visual Design Lead)**
+
+- Chapter 1: send the first draft by Friday 12:00 (Elvina reviews it).
+- Shared identity with Meiji (name, theme, characters, colors, fonts) so the Study Guide, PPT and videos match.
+- PPT lead: full deck for all 7 chapters as one story. Text about 28 to 32 pt, presenter notes, one purpose per slide. Give final slides to Sultanmurat by Friday 22:00.
+- Study Guide layout and diagrams for the chapters. Test Bank: 3 T/F + 3 MC for Chapter 1.
+
+**Sultanmurat (Video Lead)**
+
+- Decide the video plan with the team: 1 to 3 videos (for example an overview, plus a forward chaining demo from Chapter 4).
+- Chapter 5: first draft by Friday 12:00 (Meiji reviews it). Test Bank: 3 T/F + 3 MC for Chapter 5.
+- Record, edit and export MP4 (at most 250 MB each, with a safe margin). Include a hook, a demo, a "pause and predict" moment and a conclusion. Write the Tutorial Guide.
+
+**Elvina (Quality Lead)**
+
+- Chapter 7: ask Meiji to check it. Review Chapters 1, 3 and 4 (not your own).
+- Verify every Test Bank answer. Follow one Study Guide section as a beginner and record the result.
+- Watch every final video in full. Do the ZIP extraction test with Liang.
+- Test Bank: 3 T/F + 3 MC for Chapter 7.
+
+**Arna (Visual Design Lead / Support)**
+
+- First: get GitHub access (Liang helps).
+- Chapter 6: first draft by Friday 12:00 (Meiji reviews it). Test Bank: 3 T/F + 3 MC for Chapter 6.
+- PPT presenter notes and audience activities, video script support, Study Guide activities.
+
+**Everyone**
+
+- Write your own **Personal Log V2** for 25 Oct to 7 Nov in your own words, with evidence next to each entry (light-theme screenshots) and your AI use recorded. Send it to Liang by Saturday 12:00. Personal logs are **not** stored in this repository.
+- Commit from your own GitHub account with a clear message, and only edit your own chapter.
+
+## 5. Timeline (Beijing time)
+
+| When | Milestone |
+| --- | --- |
+| Thu 5 Nov | Everyone reads this README and confirms their tasks in the group chat. Fix Arna's access. Choose the shared identity and the video plan. Start writing. |
+| Fri 6 Nov, 12:00 | First complete draft of all 7 chapters on the Demo branch (status Needs review). Test Bank questions and one activity per chapter sent. |
+| Fri 6 Nov, 18:00 | Cross-review finished and statuses updated to Reviewed. Study Guide, slides and video script drafted from the checked content. |
+| Fri 6 Nov, 22:00 | Team check-in meeting (write a meeting summary). Content freeze except fixes. |
+| Sat 7 Nov, 12:00 | Videos recorded, Study Guide and Test Bank complete, deck complete with notes. Everyone sends log entries, evidence and AI records. |
+| Sat 7 Nov, 15:00 | Videos exported and watched in full. Content PDF made. Contribution table agreed. |
+| Sat 7 Nov, 18:00 | All files assembled. ZIPs extracted and tested in another folder (Liang and Elvina). Everyone reads both logs. |
+| Sat 7 Nov, 21:00 | Liang uploads everything in Lexue. Buffer until 23:54. |
+
+Quality beats quantity: our minimum plan is 7 short but complete chapters, a Study Guide with real activities, a Test Bank (20 T/F + 20 MC + 6 open-ended), a deck that tells a full story, and 1 to 3 good videos.
+
+## 6. Notes and requests
+
+Write here if you need to change something, add information or ask for help. Add one row at the bottom with the date (YYYY-MM-DD), your name and your note. Do not edit other people's rows.
+
+| Date | Name | Note |
+| --- | --- | --- |
+| 2026-11-05 | Meiji | Chapters 1, 2, 3, 4 and 7 were edited for a consistent format and links between chapters (with AI assistance). Owners: please check your chapter and commit the updated version. |
+| | | |
+
+## 7. Team
 
 | Member | Role | GitHub username |
 | --- | --- | --- |
@@ -84,23 +149,7 @@ The full plan for the module is in [`module_outline.md`](module_outline.md).
 | Elvina | Quality Lead | @bnelvina-ai |
 | Arna | Visual Design Lead / support | @arnabukenova |
 
-### Who does what in Stage 1
-
-| Member | Main tasks (everyone also writes their own Personal Log) |
-| --- | --- |
-| Odilbek | Project Log |
-| Liang | Project Plan,Submission Report |
-| Meiji | Module Outline + Develop one topic fully on GitHub (Chapter 4) |
-| Jun | PPT plan |
-| Sultanmurat | Video plan |
-| Elvina | Check that everything is in order, consistent, and correct |
-| Arna | PPT plan |
-
-Everyone also writes a chapter (see the table at the top), commits from their **own** GitHub account, and reviews a teammate's work.
-
----
-
-## 3. Where to find things (folder structure)
+## 8. Where to find things
 
 ```
 .
@@ -118,37 +167,9 @@ Everyone also writes a chapter (see the table at the top), commits from their **
 └── <links file>.md            Links for uploading and sharing our files
 ```
 
-**Project plan and task list:
-
-### Branches
-
 | Branch | Use it for |
 | --- | --- |
-| `Demo` | Work that is **not finished yet** (drafts) |
-| `Final` | Work that is **finished and ready to submit** to the teacher |
+| Demo | Work that is not finished yet (drafts) |
+| Final | Work that is finished and ready to submit to the teacher |
 
----
-
-## 4. How we work
-
-- **One person, one chapter file.** Only edit your own chapter.
-- **Commit from your own account** with a clear message, for example `Add ch05 draft: key terms and expert system example`.
-- **Ask for a review** when your chapter is ready: set the status to `Needs review` and tell the team.
-- **Personal logs and private information are NOT stored in this repository.** Each member keeps their own log and gives it to the submission lead.
-
----
-
-## 5. Progress and remaining work (updated 2026-11-04)
-
-**Done so far**
-- Module chosen: Software & Symbolic AI.
-- Module outline written ([`module_outline.md`](module_outline.md)).
-- Chapter 4: full draft (explanation, key terms, worked example, diagrams, exercises with answers, tested code, references). Reviewed
-- Chapter 2: full content
-- Chapter 3: needs review
-
-**Remaining work**
-- Chapters 1, 5, 6 and 7: write the first draft (key terms, explanation, one example, one question with answer, references).
-- Project Plan, Project Log and Personal Logs.
-- Rendered PDF copy of the content, and the final ZIP package.
-- Stage 2 (7 November): first versions of the Study Guide, PPT slides and video tutorials.
+**Rules:** one person, one chapter file. Ask for a review by setting the status to Needs review and telling the team. Personal logs and private information are never stored in this repository.
