@@ -40,7 +40,7 @@ Team project for **Foundations of CS & AI** (BIT).
 | Chapter | Owner (name + @GitHub username) | Status | Last updated |
 | --- | --- | --- | --- |
 | Chapter 1: What Is Software? | hi(@junhoong) | Not started | |
-| Chapter 2: Programs, Algorithms and Decisions | Liang(@Liangthprn) | Needs review | 2026-10-30 |
+| Chapter 2: Programs, Algorithms and Decisions | Liang(@Liangthprn) | Reviewed | 2026-11-04 |
 | Chapter 3: What Is Symbolic AI? | Odilbek(@Odil000) | Needs review | 2026-11-03 |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Reviewed | 2026-10-24 |
 | Chapter 5: Expert Systems and Search | Sultanmurat(@sabdrakhmanov)| Not started | |
@@ -138,15 +138,16 @@ Everyone also writes a chapter (see the table at the top), commits from their **
 
 ---
 
-## 5. Progress and remaining work (updated 2026-10-23)
+## 5. Progress and remaining work (updated 2026-11-04)
 
 **Done so far**
 - Module chosen: Software & Symbolic AI.
 - Module outline written ([`module_outline.md`](module_outline.md)).
-- Chapter 4: full draft (explanation, key terms, worked example, diagrams, exercises with answers, tested code, references). Waiting for review.
+- Chapter 4: full draft (explanation, key terms, worked example, diagrams, exercises with answers, tested code, references). Reviewed
+- Chapter 2: full content 
 
 **Remaining work**
-- Chapters 1, 2, 3, 5, 6 and 7: write the first draft (key terms, explanation, one example, one question with answer, references).
+- Chapters 1, 3, 5, 6 and 7: write the first draft (key terms, explanation, one example, one question with answer, references).
 - Project Plan, Project Log and Personal Logs.
 - Rendered PDF copy of the content, and the final ZIP package.
 - Stage 2 (7 November): first versions of the Study Guide, PPT slides and video tutorials.
