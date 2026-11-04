@@ -25,15 +25,15 @@ After this chapter, a learner can:
 | Term | Plain-language definition |
 | --- | --- |
 | Algorithm | A list of clear steps for solving a problem. It can be written in ordinary words. It does not depend on any programming language. |
-| Program | An algorithm written in a programming language, so that a computer can run it. |
+| Program | A list of instructions, written in a particular order, to do one job. Here it is written in a programming language so that a computer can run it. It is an algorithm in a form a computer can follow. |
 | Programming language | A strict, formal language for writing programs. Python and C++ are two examples. This chapter shows both. |
 | Variable | A name that points to a value the program is keeping, like a labelled box. |
 | Value | The thing stored in a variable, such as the number `15` or the text `"tea"`. |
 | Assignment | Giving a variable a value. In Python we write `age = 15`. In C++ we write `int age = 15;`. The `=` sign here means "store this value in this name". It does not mean "is equal to". |
 | Type | The kind of value a variable holds, such as a whole number (`int`). C++ needs you to state the type when you create a variable. Python works it out for you. |
-| Input | Data that goes into the program, such as the age of a visitor. |
-| Output | What the program shows or returns, such as a ticket price. |
-| Condition | A question that is either true or false, such as `age < 18`. |
+| Input | Data that goes into a program, such as the age of a visitor. |
+| Output | Data that comes out of a program, such as a ticket price. |
+| Condition | A question that is either true or false, such as `age < 18`. (In Chapter 4, a condition is a fact that must be true for a rule to apply.) |
 | Decision | A point where the program picks one of two paths, depending on a condition. |
 | if / else | The way most programming languages write a decision: "if the condition is true, do this, otherwise do that". |
 | Trace | Following a program by hand, one line at a time, and writing down what each variable holds. |
@@ -98,7 +98,7 @@ if (age < 18) {
 
 Python uses a colon and indentation to mark the paths. C++ uses curly braces and ends each statement with a semicolon `;`. (C++ programmers also indent, to make the code readable, but the computer relies on the braces.)
 
-![Flowchart of the ticket price decision: start, store age = 15, ask whether age is less than 18, follow the true path to price = 5 or the false path to price = 10, then show the price.](assets/ch02-if-else.png)
+![Flowchart of the ticket price decision: start, store age = 15, ask whether age is less than 18, follow the true path to price = 5 or the false path to price = 10, then show the price.](../assets/ch02-if-else.png)
 
 _Figure 2.1. The ticket price decision as a flowchart. The diamond is the condition. Exactly one of the two paths runs, and the other is skipped._
 
@@ -189,6 +189,8 @@ Why the `price = 5` line did not run the second time: the condition was false, s
 
 **Exercise 1 (trace variables).** Trace this program by hand. Write a table showing `x` and `y` after each line, then say what is printed. Choose the Python or the C++ version. They do the same thing.
 
+*Hint:* Go line by line. After each line, write down what `x` and `y` hold. The right side of `=` is worked out first.
+
 ```python
 x = 3
 y = x + 2
@@ -225,7 +227,11 @@ if (mark >= 60) {
 
 What is printed? What would be printed if `mark` were 60?
 
+*Hint:* Work out whether `55 >= 60` is true or false first. Then decide which path runs.
+
 **Exercise 3 (write an algorithm).** Write an algorithm in plain words for deciding whether to take an umbrella. It needs one input (is it raining?) and one decision. Then write it as a program using `if` and `else`, in Python or C++ (or both).
+
+*Hint:* Copy the shape of the ticket price example: one input, one condition, two paths.
 
 **Exercise 4 (run the code).** Run the Python program below, or the C++ version (see "How to run it"). Then change `temperature = 28` to `temperature = 18` (in C++: `int temperature = 18;`). Predict the output before you run it.
 
@@ -428,6 +434,10 @@ It is related. An if / else decision is the starting idea for the if-then rules 
 - To trace a program, follow it line by line and write down what each variable holds.
 - `=` stores a value. `==` compares two values.
 - Python and C++ write the same ideas differently: Python uses a colon and indentation, C++ uses brackets, curly braces and semicolons, and it asks for the type of every variable.
+
+## What next
+
+Chapter 3 (What Is Symbolic AI?) explains how a computer can store knowledge as symbols, facts and rules. Chapter 4 then takes the "if this is true, then do that" idea from this chapter and turns it into rules that a general engine applies for you.
 
 ## References
 
