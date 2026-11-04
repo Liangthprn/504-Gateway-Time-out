@@ -3,8 +3,9 @@
 | Field | Value |
 | --- | --- |
 | Module | Software & Symbolic AI |
-| Owner | _Loh Jun Hoong_ |
-| Status | Draft, needs review |
+| Owner | Loh Jun Hoong (@junhoong) |
+| Version | V2.0 |
+| Status | Needs review |
 | Last reviewed by | _not yet reviewed_ |
 
 ## Who this chapter is for
