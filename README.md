@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | Chapter 1: What Is Software? | hi(@junhoong) | Not started | |
 | Chapter 2: Programs, Algorithms and Decisions | Liang(@Liangthprn) | Needs review | 2026-10-30 |
-| Chapter 3: What Is Symbolic AI? | Odilbek(@Odil000)  | Not started | 2026-10-23 |
+| Chapter 3: What Is Symbolic AI? | Odilbek(@Odil000)  | Need review | 2026-10-23 |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Reviewed | 2026-10-24 |
 | Chapter 5: Expert Systems and Search | Sultanmurat (@sabdrakhmanov) | Not started | |
 | Chapter 6: Strengths, Limits and What Comes Next | Arna (@arnabukenova) | Not started | |
@@ -30,6 +30,7 @@
 | Chapter | Owner | Status |
 | --- | --- | --- |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Reviewed |
+| Chapter 3: What is Symboling AI | Odilbek (Odil000) | Needs review |
 
 **Chapter 4 (`chapters/ch04-if-then-rules-and-reasoning.md`)** is a full draft of one topic. It contains:
 - learning objectives and key terms
