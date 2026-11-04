@@ -144,10 +144,11 @@ Everyone also writes a chapter (see the table at the top), commits from their **
 - Module chosen: Software & Symbolic AI.
 - Module outline written ([`module_outline.md`](module_outline.md)).
 - Chapter 4: full draft (explanation, key terms, worked example, diagrams, exercises with answers, tested code, references). Reviewed
-- Chapter 2: full content 
+- Chapter 2: full content
+- Chapter 3: needs review
 
 **Remaining work**
-- Chapters 1, 3, 5, 6 and 7: write the first draft (key terms, explanation, one example, one question with answer, references).
+- Chapters 1, 5, 6 and 7: write the first draft (key terms, explanation, one example, one question with answer, references).
 - Project Plan, Project Log and Personal Logs.
 - Rendered PDF copy of the content, and the final ZIP package.
 - Stage 2 (7 November): first versions of the Study Guide, PPT slides and video tutorials.
