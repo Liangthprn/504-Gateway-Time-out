@@ -23,7 +23,7 @@
 
 ## Current progress
 
-**Remaining work for the module:** Chapters 1, 2, 3, 5, 6 and 7 are not yet drafted.
+**Remaining work for the module:** Chapters 1, 3, 5, 6 and 7 are not yet drafted.
 
 
 
