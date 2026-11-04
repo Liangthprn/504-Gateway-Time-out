@@ -3,9 +3,10 @@
 | Field | Value |
 | --- | --- |
 | Module | Software & Symbolic AI |
-| Owner | Content lead |
-| Status | Needs review |
-| Last reviewed by | _not yet reviewed (see the review record in the team notes)_ |
+| Owner | Meiji (@MeijiKJ) |
+| Version | V2.0 (Stage 2) |
+| Status | Needs review (V2.0 edits are waiting for a new review) |
+| Last reviewed by | Elvina (@bnelvina-ai), 2026-10-24, on the Stage 1 version |
 
 ## Who this chapter is for
 
@@ -62,6 +63,8 @@ _Figure 4.1. The forward chaining loop. Read it from the top. The loop on the le
 
 In this chapter, one round checks every rule against the facts known at the **start** of that round. New facts are used from the next round.
 
+> **A simplification.** Counting in rounds makes a trace easy to follow, because there is only one right answer for each round. Many textbooks and real rule engines work differently: they add a new fact the moment a rule fires and use it straight away. The final facts are the same in our examples, but the round numbers can differ. Always check which method a book or tool uses before you compare traces.
+
 ## Worked example: identifying an animal
 
 Rules:
@@ -108,6 +111,8 @@ print(identify(True, False, False))       # prints: bird
 print(identify(False, False, False))      # prints: unknown
 ```
 
+Notice that this program can say "penguin", but it cannot also say "lays eggs" unless the programmer writes another check. In the rule engine below, we would just add one rule.
+
 **Rule engine.** The rules are stored as data (the `rules` list in the program below). A small, general engine decides which rules to fire. To add knowledge such as "birds lay eggs", you add one line to the list. You do not change the engine.
 
 | | Ordinary if / else code | Rule engine |
@@ -115,7 +120,7 @@ print(identify(False, False, False))      # prints: unknown
 | Where is the knowledge? | Inside the program logic | In a separate list of rules |
 | Who decides the order of checks? | The programmer | The engine, by repeating rounds |
 | Adding new knowledge | Edit the program logic | Add a rule to the list |
-| Can one conclusion feed another rule? | Only if the programmer nests the checks | Yes, automatically (chaining) |
+| Can one conclusion feed another rule? | Only if the programmer writes that link in | Yes, automatically (chaining) |
 
 ## Try it yourself (activity)
 
@@ -127,13 +132,36 @@ print(identify(False, False, False))      # prints: unknown
 
 Facts: cloudy, humid, windy. Use forward chaining. Write the facts known and the rules that fire in each round.
 
+*Hint:* In each round, go through the rules one by one. For each rule ask two questions: are ALL its conditions in the facts known at the start of the round, and is its conclusion new?
+
 **Exercise 2.** Use the same rules, but the facts are only: cloudy, windy. What does the system conclude? Why?
+
+*Hint:* Look at the conditions of R1. Is every one of them in the facts?
 
 **Exercise 3.** Write three if-then rules for choosing a drink (for example using "is hot", "is tired", "wants sugar"). Give a small set of facts and trace forward chaining on them.
 
+*Hint:* Make the conclusion of one rule a condition of another rule, so that the chain has at least two rounds.
+
 **Exercise 4 (run the code).** Run the Python program below (see "How to run it"). Then add a fourth rule: `({"is a bird", "can fly"}, "can migrate")`, and change the starting fact `"cannot fly"` to `"can fly"`. Predict the output before you run it.
 
+*Hint:* With "can fly" in the facts, check again whether R2 still has all its conditions. Then check R4.
+
 **Exercise 5 (think, then run).** In the program, put the three rules in the opposite order (R3 first, R1 last). Predict: will the final facts change? Will a fact appear in a different round? Then run it to check.
+
+*Hint:* Remember that each round uses only the facts known at the **start** of that round.
+
+**Exercise 6 (find the error).** A student traced the penguin example (rules R1, R2, R3 and the three starting facts from the worked example) and wrote this:
+
+```
+Round 1: R1 fires -> is a bird
+Round 1: R2 fires -> is a penguin
+Round 1: R3 fires -> lays eggs
+Round 2: no rule fires. Stop.
+```
+
+The final facts are correct, but the trace has a mistake. Find it, say which rule or rules are wrong, and explain why. Then write the correct trace.
+
+*Hint:* For each rule that fires in round 1, ask whether its conditions were known at the start of round 1.
 
 ### The program
 
@@ -238,6 +266,15 @@ Round 3: no rule fires. Stop.
 Final facts: ['cannot fly', 'has feathers', 'is a bird', 'is a penguin', 'lays eggs', 'swims']
 ```
 
+**Exercise 6.** The mistake is that R2 and R3 are shown firing in round 1. Both need "is a bird" as a condition, and "is a bird" is not known at the start of round 1. It only becomes known after R1 fires. So R2 and R3 can fire only in round 2. The final facts are right, but the rounds are wrong, and the rounds are what the trace is meant to show. Correct trace:
+
+```
+Round 1: R1 fires -> is a bird
+Round 2: R2 fires -> is a penguin
+Round 2: R3 fires -> lays eggs
+Round 3: no rule fires. Stop.
+```
+
 ## Check your understanding
 
 1. True or false: forward chaining starts from known facts and works toward conclusions. **True.**
@@ -268,6 +305,10 @@ No. It matches symbols (text) to rules. It knows nothing about birds beyond the 
 - One conclusion can become the condition of another rule.
 - The system can only conclude what its rules cover.
 - A rule engine keeps knowledge (the rules) separate from the program that uses it. Ordinary if / else code mixes them.
+
+## What next
+
+Chapter 5 (Expert Systems and Search) shows how a rule engine like this one sits inside a larger system, with a knowledge base and an inference engine. Chapter 6 explains what this approach cannot do well. If you want more practice first, change the rules or the starting facts in the program and predict the output before you run it.
 
 ## References
 
