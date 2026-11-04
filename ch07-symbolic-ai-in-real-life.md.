@@ -1,24 +1,26 @@
-# Symbolic AI in Real Life
+# Chapter 7: Symbolic AI in Real Life
 
 | Field | Value |
 | --- | --- |
 | Module | Software & Symbolic AI |
-| Subtopic | Symbolic AI in Real Life |
-| Owner | Elvina (bnelvina-ai) |
-| Status | Draft, needs review by a teammate |
-| Last reviewed by | _not yet reviewed (see the review record in the team notes)_ |
+| Owner | Elvina (@bnelvina-ai) |
+| Version | V2.0 |
+| Status | Reviewed |
+| Last reviewed by | Meiji (@MeijiKJ), 2026-11-05 |
 
-## Who this section is for
+## Who this chapter is for
 
 A complete beginner. You do not need to know how to program, and you do not need to have read anything else in this module first. Everything you need is explained here, starting with the basic ideas in Section 1.
 
-The programs in this section are optional to run. If you want to run them, you need Python 3.6 or newer (a terminal, or any free online Python 3 editor). Every line of code is explained in plain words.
+The programs in this chapter are optional to run. If you want to run them, you need Python 3.6 or newer (a terminal, or any free online Python 3 editor). Every line of code is explained in plain words.
 
-The question this section answers is: **where do rule-based systems actually get used in real life, and why do people choose them?**
+The question this chapter answers is: **where do rule-based systems actually get used in real life, and why do people choose them?**
+
+**Where to find each part.** Explanation: Sections 1, 2, 7 and 8. Worked examples: Sections 3 to 6. Activities: Section 9. Answers: Section 10. Check your understanding: Section 11. Common beginner questions: Section 12. Summary: Section 13. References: Section 14. Chapter 3 (what Symbolic AI is) and Chapter 4 (if-then rules and forward chaining) explain the basic ideas in more detail. It helps to read them first, but this chapter also explains what you need.
 
 ## Learning objectives
 
-After this section, a learner can:
+After this chapter, a learner can:
 
 1. Explain what a fact, a rule and forward chaining are, and trace forward chaining on a small example.
 2. Name the main parts of a rule-based expert system.
@@ -76,7 +78,7 @@ To work out what follows from what it knows, a system can use **forward chaining
 3. Repeat from step 1. Each repeat is a new **round**.
 4. Stop when no rule can add a new fact.
 
-One rule of this section: in a round, every rule is checked against the facts known at the **start** of that round. New facts are used from the next round.
+One rule of this chapter: in a round, every rule is checked against the facts known at the **start** of that round. New facts are used from the next round.
 
 ### A tiny example
 
@@ -109,22 +111,9 @@ You may have seen ordinary program code that checks conditions in a fixed order 
 
 Real rule-based programs are organised into recognisable parts. A system built this way is called an **expert system**.
 
-```mermaid
-flowchart LR
-    U["User<br/>gives facts, reads the answer"] <-->|"facts in / answer out"| E["Inference engine<br/>applies the rules<br/>(forward chaining)"]
-    E <-->|"reads rules"| K["Knowledge base<br/>rules + facts"]
-    E --> X["Explanation<br/>which rules fired, and why"]
-    classDef user fill:#E8F0FB,stroke:#3B6BC4,stroke-width:2px,color:#000
-    classDef engine fill:#FFF3D6,stroke:#B8912B,stroke-width:2px,color:#000
-    classDef kb fill:#E6F2E6,stroke:#3E8E41,stroke-width:2px,color:#000
-    classDef expl fill:#F3F3F3,stroke:#777777,stroke-width:2px,color:#000
-    class U user
-    class E engine
-    class K kb
-    class X expl
-```
+![Diagram of a rule-based expert system: the user gives facts to the inference engine and reads the answer; the inference engine reads the rules and facts in the knowledge base and produces an explanation of which rules fired and why.](../assets/ch07-expert-system-parts.png)
 
-_Figure 1. Parts of a rule-based expert system. The arrows show how information moves between the parts. The knowledge base holds the facts and rules. The inference engine does the forward chaining. The explanation shows which rules fired, and why._
+_Figure 7.1. Parts of a rule-based expert system. The arrows show how information moves between the parts. The knowledge base holds the facts and rules. The inference engine does the forward chaining. The explanation shows which rules fired, and why._
 
 | Part of an expert system | What it does, using the ideas from Section 1 |
 | --- | --- |
@@ -151,7 +140,7 @@ THEN do not recommend penicillin
 **Two ideas worth remembering.**
 
 1. **Explanation.** A doctor could ask the program why it asked a question or how it reached a recommendation, and it answered by showing the rules it had used. That mattered, because a doctor will not trust advice that cannot be checked.
-2. **Uncertainty.** Medicine is rarely "true or false". MYCIN attached a number to many of its conclusions to show how sure it was. The simple engine in this section has no numbers: a fact is either known or not.
+2. **Uncertainty.** Medicine is rarely "true or false". MYCIN attached a number to many of its conclusions to show how sure it was. The simple engine in this chapter has no numbers: a fact is either known or not.
 
 **What happened to it.** MYCIN was tested and performed well in studies, but it was a research system. It was not used routinely with patients. Reasons usually given include questions about who is responsible if the advice is wrong, and the difficulty of fitting such a program into a hospital's daily work. Its main legacy is the design: a knowledge base of rules, an inference engine, and an explanation facility, which later systems copied.
 
@@ -180,28 +169,9 @@ Notice two design choices. First, our engine can only check whether a fact is kn
 | 2 | the three starting facts and low risk | R3 | approve loan |
 | 3 | all five facts | none | none, so we stop |
 
-```mermaid
-flowchart LR
-    subgraph start["Facts at the start"]
-        F1["income is stable"]
-        F2["no missed payments"]
-        F3["amount is small"]
-    end
-    F1 --> R1(("R1"))
-    F2 --> R1
-    R1 --> N1["low risk<br/>(new in round 1)"]
-    N1 --> R3(("R3"))
-    F3 --> R3
-    R3 --> N2["approve loan<br/>(new in round 2)"]
-    classDef fact fill:#E8F0FB,stroke:#3B6BC4,stroke-width:2px,color:#000
-    classDef rule fill:#FFF3D6,stroke:#B8912B,stroke-width:2px,color:#000
-    classDef newfact fill:#E6F2E6,stroke:#3E8E41,stroke-width:2px,color:#000
-    class F1,F2,F3 fact
-    class R1,R3 rule
-    class N1,N2 newfact
-```
+![Diagram of applicant A as a chain: the starting facts income is stable and no missed payments feed rule R1, which adds low risk in round 1; low risk and amount is small feed rule R3, which adds approve loan in round 2.](../assets/ch07-loan-chain.png)
 
-_Figure 2. Applicant A as a chain. Blue boxes are starting facts, yellow circles are rules, green boxes are new facts. Only the rules that fire for applicant A are shown; R2 and R4 do not fire for A (they appear in the trace for applicant B). "Low risk" is a new fact first and then becomes a condition of R3._
+_Figure 7.2. Applicant A as a chain. Blue boxes are starting facts, yellow circles are rules, green boxes are new facts. Only the rules that fire for applicant A are shown; R2 and R4 do not fire for A (they appear in the trace for applicant B). "Low risk" is a new fact first and then becomes a condition of R3._
 
 **Applicant B** has: income is stable, has missed payments, amount is small.
 
@@ -684,4 +654,4 @@ In this simple engine both fire in the same round. That is fine when they give d
 11. Python Software Foundation. *The Python Tutorial*, sections "Sets", "Dictionaries" and "Defining Functions". <https://docs.python.org/3/tutorial/datastructures.html#sets>, <https://docs.python.org/3/tutorial/datastructures.html#dictionaries> and <https://docs.python.org/3/tutorial/controlflow.html#defining-functions>. Used for: sets keep no duplicates and `|` joins sets, dictionaries hold key-value pairs, and how `def` and `return` work.
 12. Python Software Foundation. *The Python Standard Library*, "Built-in Types", section "Set Types". <https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset>. Used for: the `<=` test (every element of one set is in the other).
 
-The weather, loan, computer order, library and chatbot examples, the exercises and the code were written for this section. The invented rules in Sections 3 to 5 are simplified and are not real medical, banking or configuration rules. Historical details about MYCIN, XCON and ELIZA are summarised from the sources above and are approximate. The code was run with Python 3 and the outputs above are the real outputs.
+The weather, loan, computer order, library and chatbot examples, the exercises and the code were written for this chapter. The invented rules in Sections 3 to 5 are simplified and are not real medical, banking or configuration rules. Historical details about MYCIN, XCON and ELIZA are summarised from the sources above and are approximate. The code was run with Python 3 and the outputs above are the real outputs.
