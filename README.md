@@ -4,12 +4,12 @@
 
 | Chapter | Owner (name + @GitHub username) | Status | Last updated |
 | --- | --- | --- | --- |
-| Chapter 1: What Is Software? | | Not started | |
-| Chapter 2: Programs, Algorithms and Decisions |Liang(@Liangthprn) | Needs review | 2026-10-30 |
-| Chapter 3: What Is Symbolic AI? | Sultanmurat (@sabdrakhmanov) | Not started | 2026-10-23 |
+| Chapter 1: What Is Software? | hi(@junhoong) | Not started | |
+| Chapter 2: Programs, Algorithms and Decisions | Liang(@Liangthprn) | Needs review | 2026-10-30 |
+| Chapter 3: What Is Symbolic AI? | Odilbek(@Odil000)  | Not started | 2026-10-23 |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Reviewed | 2026-10-24 |
-| Chapter 5: Expert Systems and Search | | Not started | |
-| Chapter 6: Strengths, Limits and What Comes Next | | Not started | |
+| Chapter 5: Expert Systems and Search | Sultanmurat (@sabdrakhmanov) | Not started | |
+| Chapter 6: Strengths, Limits and What Comes Next | Arna (@arnabukenova) | Not started | |
 | Chapter 7: Symbolic AI in Real Life | Elvina (@bnelvina-ai) | Not started | |
 
 ## **How to update your status (please write it in the same style as the Chapter 4 row)**
