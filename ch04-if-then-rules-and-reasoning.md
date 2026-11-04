@@ -4,13 +4,13 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Meiji (@MeijiKJ) |
-| Version | V2.0 (Stage 2) |
+| Version | V2.0 |
 | Status | Needs review (V2.0 edits are waiting for a new review) |
 | Last reviewed by | Elvina (@bnelvina-ai), 2026-10-24, on the Stage 1 version |
 
 ## Who this chapter is for
 
-A complete beginner. You do not need to know how to program. It helps if you have seen the idea of "if this is true, then do that" (Chapter 2), but everything you need is explained here. Chapter 3 explains what a symbol is in more detail. A short version is in the key terms below.
+A complete beginner. You do not need to know how to program. It helps if you have seen the idea of "if this is true, then do that" (Chapter 2), but everything you need is explained here. Chapter 3 introduces symbols, facts, rules and a first example of the rounds method. A short version of the main ideas is in the key terms below.
 
 ## Learning objectives
 
@@ -295,7 +295,7 @@ A fact is something known to be true. A rule tells the system how to get new fac
 In this simple engine, both fire in the same round. Real systems may have a conflict-resolution strategy to choose between them. That is beyond this chapter.
 
 **Does the system understand what a "bird" is?**
-No. It matches symbols (text) to rules. It knows nothing about birds beyond the rules we gave it. This is one reason symbolic AI is limited (see Chapter 6).
+No. It matches symbols (text) to rules. It knows nothing about birds beyond the rules we gave it. This is one reason Symbolic AI is limited (see Chapter 6).
 
 ## Summary
 
