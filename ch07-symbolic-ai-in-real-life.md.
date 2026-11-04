@@ -4,9 +4,9 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Subtopic | Symbolic AI in Real Life |
-| Owner | Elvina (bnelvina-ai)  |
+| Owner | Elvina (bnelvina-ai) |
 | Status | Draft, needs review by a teammate |
-| Last reviewed by | not yet reviewed |
+| Last reviewed by | _not yet reviewed (see the review record in the team notes)_ |
 
 ## Who this section is for
 
@@ -25,7 +25,8 @@ After this section, a learner can:
 3. Describe, with examples, four real uses of symbolic AI: medical advice, business decisions, computer configuration, and rule-based chatbots.
 4. Use the explanation printed by a rule engine to say why it reached a decision.
 5. Find and fix common problems in a rule set: a gap, a conflict, and a keyword that matches too much.
-6. Decide whether a rule-based approach or a learning-based approach fits a problem, and justify the choice.
+6. Explain how a rule engine differs from ordinary if / else code, and when each is a good choice.
+7. Decide whether a rule-based approach or a learning-based approach fits a problem, and justify the choice.
 
 ## Key terms
 
@@ -102,24 +103,28 @@ Two more things to notice. First, the system never guesses: if "humid" were not 
 
 ### Rules as data, not as program code
 
-You may have seen ordinary program code that checks conditions in a fixed order (if / else). A rule-based system looks similar but is organised differently:
-
-| | Ordinary if / else code | Rule-based system |
-| --- | --- | --- |
-| Where is the knowledge? | Inside the program logic | In a separate list of rules |
-| Who decides the order of checks? | The programmer | The inference engine, by repeating rounds |
-| Adding new knowledge | Edit the program logic | Add a rule to the list |
-| Can one conclusion feed another rule? | Only if the programmer nests the checks | Yes, automatically (chaining) |
-
-This separation is the reason rule-based systems are popular in real life: the people who know the policy can read and change the rules without rewriting the program. The next sections show where that matters.
+You may have seen ordinary program code that checks conditions in a fixed order (if / else). A rule-based system looks similar but is organised differently: the rules are stored as a separate list, and a general engine decides which rules to fire. This separation is the reason rule-based systems are popular in real life: the people who know the policy can read and change the rules without rewriting the program. Section 4 puts the two approaches side by side with code ("Rule engine vs ordinary if / else code").
 
 ## 2. From rules to real systems
 
 Real rule-based programs are organised into recognisable parts. A system built this way is called an **expert system**.
 
-![Diagram of an expert system: the user exchanges facts and answers with the inference engine, the inference engine reads the rules in the knowledge base, and an explanation of which rules fired is produced from the engine.](../assets/symbolic-ai-expert-system.png)
+```mermaid
+flowchart LR
+    U["User<br/>gives facts, reads the answer"] <-->|"facts in / answer out"| E["Inference engine<br/>applies the rules<br/>(forward chaining)"]
+    E <-->|"reads rules"| K["Knowledge base<br/>rules + facts"]
+    E --> X["Explanation<br/>which rules fired, and why"]
+    classDef user fill:#E8F0FB,stroke:#3B6BC4,stroke-width:2px,color:#000
+    classDef engine fill:#FFF3D6,stroke:#B8912B,stroke-width:2px,color:#000
+    classDef kb fill:#E6F2E6,stroke:#3E8E41,stroke-width:2px,color:#000
+    classDef expl fill:#F3F3F3,stroke:#777777,stroke-width:2px,color:#000
+    class U user
+    class E engine
+    class K kb
+    class X expl
+```
 
-_Figure 1. Parts of a rule-based expert system. The knowledge base holds the facts and rules. The inference engine does the forward chaining. The explanation shows which rules fired, and why._
+_Figure 1. Parts of a rule-based expert system. The arrows show how information moves between the parts. The knowledge base holds the facts and rules. The inference engine does the forward chaining. The explanation shows which rules fired, and why._
 
 | Part of an expert system | What it does, using the ideas from Section 1 |
 | --- | --- |
@@ -175,9 +180,28 @@ Notice two design choices. First, our engine can only check whether a fact is kn
 | 2 | the three starting facts and low risk | R3 | approve loan |
 | 3 | all five facts | none | none, so we stop |
 
-![Chain diagram for applicant A: the facts income is stable and no missed payments feed rule R1, which gives low risk in round 1. Low risk and amount is small feed rule R3, which gives approve loan in round 2.](../assets/symbolic-ai-loan-chain.png)
+```mermaid
+flowchart LR
+    subgraph start["Facts at the start"]
+        F1["income is stable"]
+        F2["no missed payments"]
+        F3["amount is small"]
+    end
+    F1 --> R1(("R1"))
+    F2 --> R1
+    R1 --> N1["low risk<br/>(new in round 1)"]
+    N1 --> R3(("R3"))
+    F3 --> R3
+    R3 --> N2["approve loan<br/>(new in round 2)"]
+    classDef fact fill:#E8F0FB,stroke:#3B6BC4,stroke-width:2px,color:#000
+    classDef rule fill:#FFF3D6,stroke:#B8912B,stroke-width:2px,color:#000
+    classDef newfact fill:#E6F2E6,stroke:#3E8E41,stroke-width:2px,color:#000
+    class F1,F2,F3 fact
+    class R1,R3 rule
+    class N1,N2 newfact
+```
 
-_Figure 2. Applicant A as a chain. Blue boxes are starting facts, yellow circles are rules, green boxes are new facts. "Low risk" is a new fact first and then becomes a condition of R3._
+_Figure 2. Applicant A as a chain. Blue boxes are starting facts, yellow circles are rules, green boxes are new facts. Only the rules that fire for applicant A are shown; R2 and R4 do not fire for A (they appear in the trace for applicant B). "Low risk" is a new fact first and then becomes a condition of R3._
 
 **Applicant B** has: income is stable, has missed payments, amount is small.
 
@@ -281,6 +305,55 @@ Explanation:
 **Why the explanation matters.** If a customer asks "why was my loan not approved automatically?", the system can answer: "because rule R2 fired, since you have missed payments". In many areas (banking, insurance, public services) organisations need to explain and check their decisions, which is one reason rules are still popular there.
 
 **Where rule sets go wrong.** Rule sets for real policies can contain a **gap** (a case no rule covers) or a **conflict** (two rules that disagree). You will practise finding both in the activities.
+
+### Rule engine vs ordinary if / else code
+
+Could we have written the same loan policy as ordinary if / else code? Yes, and it would give the same decisions. Here is that version. The programmer decides the order of the checks inside the program:
+
+```python
+# Ordinary if / else code. The programmer decides the order of the checks.
+def decide(income_stable, missed_payments, amount_small):
+    if missed_payments:                        # check 1
+        return "send to human officer"
+    if income_stable and amount_small:         # check 2, only reached if check 1 is false
+        return "approve loan"
+    return "no decision"
+
+print(decide(True, False, True))     # applicant A: stable income, no missed payments, small amount
+print(decide(True, True, True))      # applicant B: has missed payments
+print(decide(True, False, False))    # applicant C: amount is not small (it is large)
+```
+
+Output:
+
+```
+approve loan
+send to human officer
+no decision
+```
+
+The decisions match the rule engine for applicants A, B and C (including C's gap: no decision). The differences show up when something changes or when you ask "why?":
+
+| | Ordinary if / else code | Rule engine |
+| --- | --- | --- |
+| Where is the knowledge? | Inside the program logic | In a separate list of rules |
+| Who decides the order of checks? | The programmer | The engine, by repeating rounds |
+| Adding new knowledge | Edit the program logic | Add a rule to the list |
+| Can one conclusion feed another rule? | Only if the programmer nests the checks | Yes, automatically (chaining) |
+| Can it explain its answer? | Only if the programmer writes extra code for it | Yes: the engine can record which rule fired and why, as in the program above |
+
+**Adding the "large amounts go to a person" policy.** In the rule engine you add one line to the `rules` list: `("R5", {"amount is large"}, "send to human officer")`. The engine does not change. In the if / else version you must edit the logic of the function and add a new input, for example:
+
+```python
+def decide(income_stable, missed_payments, amount_small, amount_large):
+    if missed_payments or amount_large:        # changed: new condition added here
+        return "send to human officer"
+    if income_stable and amount_small:
+        return "approve loan"
+    return "no decision"
+```
+
+With two or three rules the difference is small. With hundreds of rules that experts need to read and update, keeping the knowledge as a list separate from the engine is much easier to manage. That is the main reason business rules engines exist. For a tiny policy that will never change, plain if / else code is perfectly fine.
 
 ## 5. Case 3: Configuring a computer order (XCON)
 
@@ -563,6 +636,7 @@ Starting facts: book is overdue, fine is unpaid. Round 1: R1 fires (has a fine).
 5. In your own words: what is the difference between a gap and a conflict in a rule set? _Sample answer: a gap is a case where no rule gives an answer; a conflict is a case where two rules give answers that cannot both be right._
 6. Explain in one or two sentences why a rule-based chatbot does not "understand" the message. _Sample answer: it only checks whether certain words appear in the text and returns a prepared reply; it has no idea what the words mean._
 7. True or false: a rule fires when its conclusion is already known. **False.** A rule fires when all its conditions are known and its conclusion is new.
+8. A bank adds a new policy: "large loans must go to a person". In which approach is this change a one-line addition to a list, without touching the engine? (a) Ordinary if / else code (b) A rule engine (c) Both equally. **(b).**
 
 ## 12. Common beginner questions
 
@@ -570,7 +644,7 @@ Starting facts: book is overdue, fine is unpaid. Round 1: R1 fires (has a fine).
 No. Parts of it are very much in use, often hidden inside business software, calculators, form checkers, and games. What has changed is that, for messy input like images and speech, learning-based methods are now usually preferred, and many systems combine both.
 
 **Is a rule engine the same as ordinary if / else code?**
-It is similar to look at, but the rules are stored as data and the engine decides the order (see the table in Section 1). That is why a domain expert can read or change the rules without rewriting the program.
+It is similar to look at, but the rules are stored as data and the engine decides the order (see the comparison in Section 4). That is why a domain expert can read or change the rules without rewriting the program.
 
 **Why did the loan engine need both "no missed payments" and "has missed payments"?**
 Because our simple engine can only ask "is this fact known?". It cannot ask "is this fact **not** known?". Real engines can handle this in several ways, but the idea of writing a clear positive fact for each situation is a good habit for beginners.
