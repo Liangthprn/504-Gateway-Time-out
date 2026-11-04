@@ -9,7 +9,7 @@
 
 ## Who this chapter is for
 
-A complete beginner. You do not need to know how to program or how a computer works inside. Everything you need is explained here. Chapter 2 goes deeper into programs and how they make decisions. A short version of the main ideas is in the key terms below.
+A complete beginner. You do not need to know how to program or how a computer works inside. Everything you need is explained here. Chapter 2 goes into if-else. A short version of the main ideas is in the key terms below.
 
 ## Learning objectives
 
