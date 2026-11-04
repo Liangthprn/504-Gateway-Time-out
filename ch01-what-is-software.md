@@ -10,7 +10,7 @@
 
 ## Who this chapter is for
 
-A complete beginner. You do not need to know how to program or how a computer works inside. Everything you need is explained here. Chapter 2 goes into if-else. A short version of the main ideas is in the key terms below.
+A complete beginner. You do not need to know how to program or how a computer works inside. Everything you need is explained here. Chapter 2 (Programs, Algorithms and Decisions) builds on this chapter. A short version of the main ideas is in the key terms below.
 
 ## Learning objectives
 
@@ -109,9 +109,15 @@ A useful test: if you can drop it on your foot, it is hardware.
 
 **Exercise 1.** Sort these into hardware or software: keyboard, web browser, battery, Android, spreadsheet app, Wi-Fi chip, touchscreen, photo editing app.
 
+*Hint:* Use the test from the table above: could you drop it on your foot?
+
 **Exercise 2.** Say whether each one is application software or system software: Windows, Google Chrome, Linux, a calculator app, iOS, a video game.
 
+*Hint:* Ask: does it help me do a task, or does it manage the hardware for other programs?
+
 **Exercise 3.** You tap **Play** on a song that is already saved on your phone, and sound comes out of the speaker. Make a table like the one in the worked example with three steps: the app, the operating system, and the hardware. Write what is ready at the start, who acts, and the result in each step.
+
+*Hint:* Copy the layout of the worked example table. The result of one step is what the next step needs.
 
 **Exercise 4 (run the code).** Run the Python program below (see "How to run it"). Then change the price to `50.00` and the tip to `20`. Predict the output before you run it.
 
@@ -219,7 +225,7 @@ In storage, as files. When you run it, the computer copies it into memory.
 Not in the way a person does. It carries them out exactly as written. It does not know what "tip" means. It only follows the steps. Chapter 3 returns to this idea when it explains symbols.
 
 **Is AI software?**
-Yes. AI systems are programs too. The rest of this module looks at one kind, symbolic AI, which stores knowledge as rules.
+Yes. AI systems are programs too. The rest of this module looks at one kind, Symbolic AI, which stores knowledge as rules.
 
 ## Summary
 
@@ -229,6 +235,10 @@ Yes. AI systems are programs too. The rest of this module looks at one kind, sym
 - Application software helps you do tasks. System software, mainly the operating system, manages the hardware.
 - When you run an app, the computer copies it from storage into memory and repeats: take the next instruction, carry it out.
 - Software usually works in layers. The app asks the operating system, and the operating system uses the hardware.
+
+## What next
+
+Chapter 2 (Programs, Algorithms and Decisions) shows how a program makes a choice with if / else, and how an algorithm differs from a program. Chapter 3 then explains Symbolic AI, which stores knowledge as rules instead of hiding it inside code.
 
 ## References
 
