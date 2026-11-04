@@ -31,9 +31,9 @@ After this chapter, a learner can:
 | Rule | A statement of the form IF conditions THEN conclusion. |
 | Knowledge base | The collection of facts and rules the system holds. |
 | Symbolic AI | AI that stores knowledge as symbols and rules, and reasons by following the rules. Also called "Good Old-Fashioned AI" (GOFAI). |
-| Reasoning | Drawing new conclusions from known facts by applying rules. |
+| Reasoning | Drawing new conclusions from known facts by applying rules. Also called inference. |
 | Connectionist AI | An approach to AI inspired by the human brain, using neural networks that learn patterns from data. Machine learning and deep learning belong to this family. |
-| Expert system | A Symbolic AI system that mimics the decision-making of a human expert (for example, medical diagnosis). Chapter 5 covers these in detail. |
+| Expert system | A program that uses a knowledge base of rules to give advice or make decisions in one narrow area, a bit like a human expert would. |
 | Transparency | The ability to see and explain how a system reached its conclusion. Symbolic AI is usually transparent; neural networks are often hard to explain. |
 
 ## Explanation
@@ -93,37 +93,7 @@ Chapter 4 explains rules and chaining in detail, with a small Python engine you 
 
 ### Where is Symbolic AI used?
 
-> The rules below are **simplified illustrations written for this chapter**. The numbers are made up. They are not real MYCIN rules, real tax rules or real game code.
-
-**Medical diagnosis systems.** Early expert systems such as MYCIN (1970s) helped doctors choose treatments for bacterial infections. A rule in this style might look like:
-
-```
-IF the infection is meningitis AND the patient is immunocompromised
-THEN suggest treatment X
-```
-
-**Tax preparation software.** Tax programs use rules based on tax laws:
-
-```
-IF income is below the limit AND age is over 65
-THEN use the higher standard deduction
-```
-
-**Configuration systems.** When you customize a car online (choose engine, colour, features), a rule-based system checks your choices:
-
-```
-IF engine = "electric" THEN battery = "required"
-IF colour = "metallic" THEN add a surcharge
-```
-
-**Game AI.** Classic video game characters often use simple rules:
-
-```
-IF player is visible AND health > 50% THEN attack
-IF health < 20% THEN retreat
-```
-
-Chapters 5 and 7 look at expert systems and real-life uses in more detail.
+Rule-based systems appear in medical advice programs, business policy checkers (such as loan or tax rules), computer order configuration, game characters and simple chatbots. Chapter 7 looks at four of these cases in detail, with rules you can trace and code you can run.
 
 ### Symbolic AI vs Connectionist AI: a concrete example
 
@@ -131,7 +101,7 @@ Figure 3.1 shows the two approaches side by side. Let's compare how they handle 
 
 ![Figure 3.1: Symbolic AI starts from rules that people write; Connectionist AI starts from many labelled examples and learns patterns.](../assets/ch03-symbolic-vs-connectionist.png)
 
-*Figure 3.1: Symbolic AI starts from facts and rules written by people, and can show the chain of rules behind its answer. Connectionist AI starts from many labelled examples and learns patterns, and its answer is often hard to explain.*
+_Figure 3.1. Symbolic AI starts from facts and rules written by people, and can show the chain of rules behind its answer. Connectionist AI starts from many labelled examples and learns patterns, and its answer is often hard to explain._
 
 **Symbolic AI approach.** You write explicit rules based on what you know about spam:
 
@@ -151,17 +121,11 @@ IF email has more than 5 exclamation marks THEN mark as spam
 
 ### Why study Symbolic AI in 2026?
 
-You might wonder: "Neural networks are everywhere now (chatbots, image generators). Why learn this older approach?"
-
-**Answer 1: Hybrid systems exist.** Some systems combine both approaches. For example, one part might use a neural network to recognise patterns in images, and another part might use rules to check a decision.
-
-**Answer 2: Some problems need clear rules.** For tasks such as tax calculation or safety-critical checks, people want to know why the system gave an answer. Rules make that possible. Chapter 6 discusses strengths and limits in more depth.
-
-**Answer 3: It teaches you to think clearly.** Writing rules forces you to be precise about your knowledge.
+Neural networks are everywhere now, but rules have not gone away. Some systems combine both approaches, and some tasks need decisions that can be explained. Writing rules also teaches you to be precise about knowledge. Chapter 6 discusses the strengths and limits of Symbolic AI, and Chapter 7 shows where it is still used.
 
 ## Worked example: A simple expert system
 
-Let's build a tiny system that recommends what to wear based on weather conditions. We use the same **rounds** method as Chapter 4: in each round we check every rule against the facts known at the **start** of that round. Any new facts are added at the end of the round.
+Let's build a tiny system that recommends what to wear based on weather conditions. We use a method called **rounds** (Chapter 4 explains it in full): in each round we check every rule against the facts known at the **start** of that round. Any new facts are added at the end of the round.
 
 **Rules:**
 
@@ -250,11 +214,7 @@ Basic Symbolic AI works with true or false facts. Real situations often involve 
 The term was introduced to separate the traditional Symbolic AI approach from newer approaches such as neural networks. Some people use it affectionately, others to suggest it is outdated. Both approaches are still used today.
 
 **What if my rules contradict each other?**
-For example:
-- R1: IF it is sunny THEN go to the park
-- R2: IF temperature is above 35°C THEN stay indoors
-
-If it is sunny AND 38°C, both rules apply but give opposite advice. Real systems need a way to choose, called **conflict resolution**. Chapter 6 mentions this as a limit of rule-based systems.
+Then the system can give two answers that cannot both be right. Chapter 4 mentions what happens when two rules want to fire at once, and Chapter 7 shows a conflict in a loan example.
 
 ## Summary
 
@@ -277,4 +237,4 @@ Chapter 4 (If-Then Rules and Reasoning) takes the rules and the rounds method us
 
 3. "Expert system", Wikipedia. <https://en.wikipedia.org/wiki/Expert_system>. Used to check the background on MYCIN and expert systems.
 
-The examples and explanations in this chapter were written for this module. The rule examples (medical, tax, configuration, game and spam) are simplified illustrations, not real rules from any system.
+The examples and explanations in this chapter were written for this module. The spam rules are a simplified illustration, not rules from any real filter.
