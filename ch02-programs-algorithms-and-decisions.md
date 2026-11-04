@@ -3,9 +3,10 @@
 | Field | Value |
 | --- | --- |
 | Module | Software & Symbolic AI |
-| Owner | Repository Lead (Liang) |
-| Status | Reviewed |
-| Last reviewed by | Elvina (bnelvina-ai) |
+| Owner | Liang (@Liangthprn) |
+| Version | V2.0 |
+| Status | Needs review (V2.0 edits are waiting for a new review) |
+| Last reviewed by | Elvina (@bnelvina-ai), 2026-11-04, on the previous version |
 
 ## Who this chapter is for
 
@@ -97,7 +98,9 @@ if (age < 18) {
 
 Python uses a colon and indentation to mark the paths. C++ uses curly braces and ends each statement with a semicolon `;`. (C++ programmers also indent, to make the code readable, but the computer relies on the braces.)
 
-![if-else](assets/ch02-if-else.png)
+![Flowchart of the ticket price decision: start, store age = 15, ask whether age is less than 18, follow the true path to price = 5 or the false path to price = 10, then show the price.](assets/ch02-if-else.png)
+
+_Figure 2.1. The ticket price decision as a flowchart. The diamond is the condition. Exactly one of the two paths runs, and the other is skipped._
 
 Python and C++ compare values with the same signs:
 
