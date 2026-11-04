@@ -4,8 +4,8 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Repository Lead (Liang) |
-| Status | Needs review |
-| Last reviewed by | _not yet reviewed (see the review record in the team notes)_ |
+| Status | Reviewed |
+| Last reviewed by | Elvina (bnelvina-ai) |
 
 ## Who this chapter is for
 
