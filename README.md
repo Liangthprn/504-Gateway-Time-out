@@ -40,7 +40,7 @@ Use one spelling in every file name: **504_Gateway_Time-out**. Liang is the subm
 | Chapter 2: Programs, Algorithms and Decisions | Liang (@Liangthprn) | Needs review | 2026-11-05 | Meiji |
 | Chapter 3: What Is Symbolic AI? | Odilbek (@Odil000) | Needs review | 2026-11-05 | Elvina |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Needs review | 2026-11-05 | Elvina |
-| Chapter 5: Expert Systems and Search | Sultanmurat (@sabdrakhmanov) | Not started | | Meiji |
+| Chapter 5: Expert Systems and Search | Sultanmurat (@sabdrakhmanov) | Needs review | 2026-11-05 | Meiji |
 | Chapter 6: Strengths, Limits and What Comes Next | Arna (@arnabukenova) | Not started | | Meiji |
 | Chapter 7: Symbolic AI in Real Life | Elvina (@bnelvina-ai) | Needs review | 2026-11-05 | Meiji |
 
