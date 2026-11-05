@@ -4,7 +4,7 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Sultanmurat (@sabdrakhmanov) |
-| Version | V2.0 (first draft of this chapter) |
+| Version | V2.0 |
 | Status | Needs review |
 | Last reviewed by | _not yet reviewed_ |
 
