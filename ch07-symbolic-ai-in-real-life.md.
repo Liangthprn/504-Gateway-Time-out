@@ -44,7 +44,7 @@ After this chapter, a learner can:
 | Round | One pass in which we check every rule once, using the facts known at the start of that pass. |
 | Expert system | A program that uses a knowledge base of rules to give advice or make decisions in one narrow area, a bit like a human expert would. |
 | Domain expert | A person who knows an area very well (for example a doctor or a loan officer). The rules in an expert system usually come from people like this. |
-| Inference engine | The part of an expert system that applies the rules to the facts (it does the forward chaining). Also called a rule engine. |
+| Inference engine | The part of an expert system that applies the rules to the facts. It can work forward (Chapter 4) or backward (Chapter 5). Also called a rule engine. |
 | Explanation | A record of which rules fired and which facts they used, so a person can see why the system gave its answer. |
 | Business rule | A rule that states a company or legal policy, for example "orders over 100 euros get free delivery". |
 | Rule-based chatbot | A chatbot that picks its reply by matching words in the message against rules written by people. |
@@ -70,13 +70,7 @@ IF income is stable AND no missed payments THEN low risk
 
 ### Parts of an expert system
 
-A real rule-based program is usually organised into parts. A system built this way is called an **expert system**. Chapter 5 explains each part in detail. Figure 7.1 shows the parts we meet in the cases below: the user gives facts, the inference engine applies the rules in the knowledge base, and an explanation shows which rules fired.
-
-![Diagram of a rule-based expert system: the user gives facts to the inference engine and reads the answer; the inference engine reads the rules and facts in the knowledge base and produces an explanation of which rules fired and why.](../assets/ch07-expert-system-parts.png)
-
-_Figure 7.1. Parts of a rule-based expert system. The arrows show how information moves between the parts. The knowledge base holds the facts and rules. The inference engine does the forward chaining. The explanation shows which rules fired, and why._
-
-The explanation is what sets these systems apart from many modern AI tools: they can show which rules led to the answer.
+A real rule-based program is usually organised into parts: a knowledge base, an inference engine, a user interface and an explanation. A system built this way is called an **expert system**. Chapter 5 explains each part (see its Figure 5.1) and shows how an inference engine can search backward from a goal. In the cases below, look for the explanation: it is what sets these systems apart from many modern AI tools, because they can show which rules led to the answer.
 
 ### Other places you will find rules
 
@@ -106,7 +100,7 @@ The next four cases look at real uses of rules. Each has an example you can trac
 
 ### Case 1: Medical advice (MYCIN)
 
-**What it was.** MYCIN was a research program developed at Stanford University in the 1970s. Its job was to help doctors choose antibiotics for serious bacterial infections. A doctor answered questions about the patient, and the program applied several hundred rules written with the help of medical experts.
+**What it was.** MYCIN was a research program developed at Stanford University in the 1970s. Its job was to help doctors choose antibiotics for serious bacterial infections. A doctor answered questions about the patient, and the program applied several hundred rules written with the help of medical experts. It searched backward from a goal, as explained in Chapter 5.
 
 **What a rule looked like.** MYCIN's rules were similar in spirit to this invented example written in plain English (this is **not real medical advice**, and not an actual MYCIN rule):
 
@@ -149,7 +143,7 @@ Notice two design choices. First, our engine can only check whether a fact is kn
 
 ![Diagram of applicant A as a chain: the starting facts income is stable and no missed payments feed rule R1, which adds low risk in round 1; low risk and amount is small feed rule R3, which adds approve loan in round 2.](../assets/ch07-loan-chain.png)
 
-_Figure 7.2. Applicant A as a chain. Blue boxes are starting facts, yellow circles are rules, green boxes are new facts. Only the rules that fire for applicant A are shown; R2 and R4 do not fire for A (they appear in the trace for applicant B). "Low risk" is a new fact first and then becomes a condition of R3._
+_Figure 7.1. Applicant A as a chain. Blue boxes are starting facts, yellow circles are rules, green boxes are new facts. Only the rules that fire for applicant A are shown; R2 and R4 do not fire for A (they appear in the trace for applicant B). "Low risk" is a new fact first and then becomes a condition of R3._
 
 **Applicant B** has: income is stable, has missed payments, amount is small.
 
