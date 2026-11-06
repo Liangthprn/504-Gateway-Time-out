@@ -120,7 +120,7 @@ Use one spelling in every file name: **504_Gateway_Time-out**. Liang is the subm
 | Thu 5 Nov | Everyone reads this README and confirms their tasks in the group chat. Fix Arna's access. Choose the shared identity and the video plan. Start writing. |
 | Fri 6 Nov, 12:00 | First complete draft of all 7 chapters on the Demo branch (status Needs review). Test Bank questions and one activity per chapter sent. |
 | Fri 6 Nov, 18:00 | Cross-review finished and statuses updated to Reviewed. Study Guide, slides and video script drafted from the checked content. |
-| Fri 6 Nov, 22:00 | Team check-in meeting (write a meeting summary). Content freeze except fixes. |
+| Fri 6 Nov, 21:00 | Team check-in meeting (write a meeting summary). Content freeze except fixes. |
 | Sat 7 Nov, 12:00 | Videos recorded, Study Guide and Test Bank complete, deck complete with notes. Everyone sends log entries, evidence and AI records. |
 | Sat 7 Nov, 15:00 | Videos exported and watched in full. Content PDF made. Contribution table agreed. |
 | Sat 7 Nov, 18:00 | All files assembled. ZIPs extracted and tested in another folder (Liang and Elvina). Everyone reads both logs. |
