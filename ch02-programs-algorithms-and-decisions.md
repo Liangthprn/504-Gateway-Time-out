@@ -33,7 +33,7 @@ After this chapter, a learner can:
 | Type | The kind of value a variable holds, such as a whole number (`int`). C++ needs you to state the type when you create a variable. Python works it out for you. |
 | Input | Data that goes into a program, such as the age of a visitor. |
 | Output | Data that comes out of a program, such as a ticket price. |
-| Condition | A question that is either true or false, such as `age < 18`. (In Chapter 4, a condition is a fact that must be true for a rule to apply.) |
+| Condition | A test that is either true or false, such as `age < 18`. (In Chapter 4, a condition is a fact that must be true for a rule to apply.) |
 | Decision | A point where the program picks one of two paths, depending on a condition. |
 | if / else | The way most programming languages write a decision: "if the condition is true, do this, otherwise do that". |
 | Trace | Following a program by hand, one line at a time, and writing down what each variable holds. |
@@ -42,7 +42,7 @@ After this chapter, a learner can:
 
 ### Algorithms and programs
 
-Suppose you want to decide what to wear. You might think: "If it is raining, take an umbrella. Otherwise, do not." That is an **algorithm**: a clear set of steps that leads from an input (the weather) to an output (take an umbrella or not). You can write it in English, draw it, or say it out loud.
+Imagine you are standing at the door, wondering whether to take an umbrella. You might think: "If it is raining, take an umbrella. Otherwise, do not." That is an **algorithm**: a clear set of steps that leads from an input (the weather) to an output (take an umbrella or not). You can write it in English, draw it, or say it out loud.
 
 A **program** is an algorithm written so that a computer can run it. A computer cannot read "take an umbrella if it is raining". It needs a strict language with exact spelling and layout. Python and C++ are two such languages. This chapter shows every program in both, so you can follow the one you are learning, or compare them.
 
