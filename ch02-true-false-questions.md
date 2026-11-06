@@ -9,11 +9,30 @@
 
 ## Question 1
 
-**True or false:** A variable can hold a different value later in a program than the one it held at the start.
+**True or false:** In both Python and C++, a single `=` sign stores a value in a variable, and a double `==` sign compares two values.
 
 **Answer: True.**
 
-**Explanation:** A variable is a name that points to a value, and assignment replaces the old value with a new one. For example, after `score = 40` and then `score = score + 10`, `score` holds 50. The 40 is gone. The name stays the same, but the value can change.
+**Explanation:** The two signs look alike but do different jobs, and this is the same in both languages. A single `=` is **assignment**: it stores the value on the right in the variable on the left. A double `==` is a **comparison**: it asks whether two values are equal, and the answer is true or false. The comparison is what you usually put in a condition.
+
+Python:
+
+```python
+age = 18           # stores 18 in age
+if age == 18:      # asks: is age equal to 18?
+    price = 10
+```
+
+C++:
+
+```cpp
+int age = 18;      // stores 18 in age
+if (age == 18) {   // asks: is age equal to 18?
+    price = 10;
+}
+```
+
+A common mistake is to write `=` where `==` is needed. In C++ this can compile (often with only a warning) but give the wrong result, so be careful. Python shows an error in an `if` condition.
 
 ## Question 2
 
@@ -21,7 +40,7 @@
 
 **Answer: False.**
 
-**Explanation:** Exactly one of the two paths runs each time. If the condition is true, the `if` path runs and the `else` path is skipped. If the condition is false, the `else` path runs and the `if` path is skipped. The program never runs both.
+**Explanation:** Exactly one of the two paths runs each time. If the condition is true, the `if` path runs and the `else` path is skipped. If the condition is false, the `else` path runs and the `if` path is skipped. The program never runs both. This is the same in Python and in C++. Only the way it is written is different (Python uses a colon and indentation, and C++ uses curly braces).
 
 ## Question 3
 
