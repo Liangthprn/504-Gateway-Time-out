@@ -5,8 +5,8 @@
 | Module | Software & Symbolic AI |
 | Owner | Liang (@Liangthprn) |
 | Version | V2.0 |
-| Status | Needs review (V2.0 edits are waiting for a new review) |
-| Last reviewed by | Elvina (@bnelvina-ai), 2026-11-04, on the previous version |
+| Status | Reviewed |
+| Last reviewed by | Elvina (@bnelvina-ai), 2026-11-07, on the V2.0 version |
 
 ## Who this chapter is for
 
