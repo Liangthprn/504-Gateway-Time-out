@@ -5,8 +5,8 @@
 | Module | Software & Symbolic AI |
 | Owner | Odilbek (@Odil000) |
 | Version | V2.0 |
-| Status | Needs review |
-| Last reviewed by | _not yet reviewed_ |
+| Status | Reviewed |
+| Last reviewed by | Elvina (bnelvina-ai), 2026-07-11 |
 
 ## Who this chapter is for
 
