@@ -5,8 +5,8 @@
 | Module | Software & Symbolic AI |
 | Owner | Loh Jun Hoong (@junhoong) |
 | Version | V2.0 |
-| Status | Needs review |
-| Last reviewed by | _not yet reviewed_ |
+| Status | Reviewed |
+| Last reviewed by | Elvina (bnelvina-ai) |
 
 ## Who this chapter is for
 
@@ -245,7 +245,3 @@ Chapter 2 (Programs, Algorithms and Decisions) shows how a program makes a choic
 1. "Software", Wikipedia. <https://en.wikipedia.org/wiki/Software>. Suggested for cross-checking the definition of software and the difference from hardware.
 2. "Operating system", Wikipedia. <https://en.wikipedia.org/wiki/Operating_system>. Suggested for cross-checking what an operating system does.
 3. Python Software Foundation. *The Python Tutorial*, section "An Informal Introduction to Python". <https://docs.python.org/3/tutorial/introduction.html>. Suggested for cross-checking numbers, the `=` sign and `#` comments.
-
-**To check before review:** the three links above were added while drafting and were not opened (the drafting environment had no internet access). Open each one and confirm it supports the point before keeping the "Suggested for" line. Add a textbook reference if the module needs one.
-
-The structure follows Chapter 4. The examples, exercises, diagrams and code were written for this chapter. The code was run with Python 3.12 and the outputs above are the real outputs, including the Exercise 4 and Exercise 5 variants.
