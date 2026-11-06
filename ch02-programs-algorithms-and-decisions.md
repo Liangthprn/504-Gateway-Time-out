@@ -100,7 +100,7 @@ Python uses a colon and indentation to mark the paths. C++ uses curly braces and
 
 ![Flowchart of the ticket price decision: start, store age = 15, ask whether age is less than 18, follow the true path to price = 5 or the false path to price = 10, then show the price.](../assets/ch02-if-else.png)
 
-_Figure 2.1. The ticket price decision as a flowchart. The diamond is the condition. Exactly one of the two paths runs, and the other is skipped._
+*Figure 2.1. An if / else decision as a flowchart. Read it from the top. The yellow diamond is the condition. The program follows the TRUE arrow or the FALSE arrow, never both. Then the two paths meet again and the program carries on.*
 
 Python and C++ compare values with the same signs:
 
