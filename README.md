@@ -135,7 +135,7 @@ Write here if you need to change something, add information or ask for help. Add
 | Date | Name | Note |
 | --- | --- | --- |
 | 2026-11-05 | Meiji | Chapters 1, 2, 3, 4 and 7 were edited for a consistent format and links between chapters (with AI assistance). Owners: please check your chapter and commit the updated version. |
-| | | |
+|2026-11-07 |Elvina |I reviewed both versions of chapter 2 (the old and new one), so I think Meiji you can add both of our names in the reviewer section |
 
 ## 7. Team
 
