@@ -9,12 +9,22 @@
 
 ## Question 1
 
-What are the values of `x` and `y` after these lines run?
+What are the values of `x` and `y` after these lines run? (The Python and the C++ code do the same thing. Answer for the one you use.)
+
+Python:
 
 ```python
 x = 4
 y = x * 3
 x = 1
+```
+
+C++:
+
+```cpp
+int x = 4;
+int y = x * 3;
+x = 1;
 ```
 
 - (a) `x` is 1 and `y` is 3
@@ -28,7 +38,9 @@ x = 1
 
 ## Question 2
 
-What does this program print?
+What does this program print? (The Python and the C++ programs do the same thing. Answer for the one you use.)
+
+Python:
 
 ```python
 age = 18
@@ -37,6 +49,24 @@ if age < 18:
 else:
     price = 10
 print("Ticket price:", price)
+```
+
+C++:
+
+```cpp
+#include <stdio.h>
+
+int main() {
+    int age = 18;
+    int price;
+    if (age < 18) {
+        price = 5;
+    } else {
+        price = 10;
+    }
+    printf("Ticket price: %d\n", price);
+    return 0;
+}
 ```
 
 - (a) `Ticket price: 5`
