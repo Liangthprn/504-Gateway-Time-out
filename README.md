@@ -59,7 +59,7 @@ Use one spelling in every file name: **504_Gateway_Time-out**. Liang is the subm
 **Odilbek (Coordinator, CEO)**
 
 - Chapter 3: ask Elvina to review it, fix what she finds, update the status.
-- Project Log V2: dated entries and meeting summaries (including the Friday 22:00 check-in), contribution table. Collect each member's entries and evidence every day.
+- Project Log V2: dated entries and meeting summaries (including the Friday 21:00 check-in), contribution table. Collect each member's entries and evidence every day.
 - Test Bank: write 3 T/F + 3 MC for Chapter 3 and 2 open-ended questions. Compile all questions into one editable Word file (minimum 20 T/F, 20 MC, 6 open-ended).
 - Review and rehearse one PPT section using the presenter notes. Run the daily check on deadlines.
 
