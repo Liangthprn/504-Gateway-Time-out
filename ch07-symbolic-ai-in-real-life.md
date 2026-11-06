@@ -52,7 +52,7 @@ After this chapter, a learner can:
 | Gap | A situation that no rule covers, so the system gives no answer. |
 | Conflict | Two rules that lead to answers that cannot both be right. |
 | Brittle | Works well on the cases its rules cover, but fails badly, or in surprising ways, outside them. |
-| Machine learning | AI that finds patterns in many examples instead of following rules written by people. Here we only compare it with rules. |
+| Machine learning | AI that finds patterns in many examples instead of following rules written by people. |
 
 The terms from Symbol to Round are the same as in Chapter 4. The terms after them are new in this chapter.
 
