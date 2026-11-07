@@ -31,8 +31,8 @@ After this chapter, a learner can:
 | Value | The thing stored in a variable, such as the number `15` or the text `"tea"`. |
 | Assignment | Giving a variable a value. In Python we write `age = 15`. In C++ we write `int age = 15;`. The `=` sign here means "store this value in this name". It does not mean "is equal to". |
 | Type | The kind of value a variable holds, such as a whole number (`int`). C++ needs you to state the type when you create a variable. Python works it out for you. |
-| Input | Data that goes into a program, such as the age of a visitor. |
-| Output | Data that comes out of a program, such as a ticket price. |
+| Input | Data that goes into a program, for example what you type or tap. |
+| Output | Data that comes out of a program, for example text on the screen or a sound. |
 | Condition | A test that is either true or false, such as `age < 18`. (In Chapter 4, a condition is a fact that must be true for a rule to apply.) |
 | Decision | A point where the program picks one of two paths, depending on a condition. |
 | if / else | The way most programming languages write a decision: "if the condition is true, do this, otherwise do that". |
