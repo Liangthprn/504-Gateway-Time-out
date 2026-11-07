@@ -3,14 +3,14 @@
 | Field | Value |
 | --- | --- |
 | **Project Module** | Software & Symbolic AI |
-| **Source Content** | `ch02-programs-algorithms-and-decisions(1).md` |
-| **Question Banks** | `ch02-true-false-questions.md`, `ch02-multiple-choice-questios.md`, `ch02-open-ended-questions.md` |
-| **Deck File** | `TeamName_Stage2_PPT_V1_Ch02.pptx` |
+| **Source Content** | `ch02-programs-algorithms-and-decisions.md` (V2.0) |
+| **Question Banks** | `504_Gateway_Time-out_TestBank_Chapter2_Liang.docx` (Ch2-TF1 to Ch2-OE2). The three Markdown files it was made from are `ch02-true-false-questions.md`, `ch02-multiple-choice-questions.md` (the old file name has a typo) and `ch02-open-ended-questions.md` |
+| **Deck File** | `504_Gateway_Time-out_Stage2_PPT_V1_Ch02.pptx` (all chapter decks go into one ZIP named `504_Gateway_Time-out_Stage2_PPT_V1.zip`, numbered in teaching order, as the teacher asks for several decks) |
 | **Owner** | Content Lead / Visual Design Lead |
 | **Target Audience** | Complete beginners; large classroom; no programming background assumed |
 | **Format** | 20 × 11.25 in widescreen, dark neon learning theme |
 | **Total Slides** | 18 |
-| **Estimated Run Time** | ~17 minutes |
+| **Estimated Run Time** | ~33 minutes in class (sum of the slide timings in the notes, including discussion). A 17-minute video needs a shorter cut: see "Video Plan" |
 | **Status** | Draft for team review |
 
 ## Purpose of this Document
@@ -19,7 +19,7 @@ This plan maps Chapter 2 into an 18-slide classroom deck. It is the shared refer
 
 The slides keep the main teaching points large and visual. The presenter notes carry the full explanation, answers, timing, misconceptions, and links to the Study Guide and question banks.
 
-**Readability rule:** headings 48–56 pt, main statements 24–28 pt, code 20–25 pt, and tables 18–22 pt.
+**Readability rule (changed to match the teacher's guide of about 28–32 pt or larger for main text):** headings 48–56 pt, main statements and card text at least 28 pt, code at least 24 pt, tables at least 24 pt, labels at least 20 pt. Only footers and page numbers may be smaller. If text does not fit, split the slide or move detail to the notes. Do not shrink it.
 
 ---
 
@@ -42,9 +42,9 @@ The slides keep the main teaching points large and visual. The presenter notes c
 **Content on Slide:**
 - Chapter 02: **Programs, Algorithms & Decisions**
 - Subtitle: “How a computer stores a value, chooses a path, and follows an algorithm.”
-- Three outcomes: **STORE** a value, **TRACE** an if / else path, **TELL** algorithm vs program.
+- Four outcomes: **TELL** algorithm from program, **STORE** a value, **DECIDE** with if / else, **TRACE** by hand (the same four steps as the route on slide 2).
 - Visual: ticket machine with condition `age < 18?` and two prices.
-- Team, stage and version information.
+- Team, stage and version information, written exactly as: **504 Gateway Time-out · Stage 2 · V1.0**.
 
 **Visuals / Layout:**
 - Large three-line title on the left.
@@ -66,7 +66,7 @@ The slides keep the main teaching points large and visual. The presenter notes c
 - **Age 15 → price 5**
 - **Age 30 → price 10**
 - Question: “What if age is exactly 18?”
-- Roadmap: **IDEA → STORE → DECIDE → TRACE**
+- Roadmap: **TELL → STORE → DECIDE → TRACE**
 
 **Visuals / Layout:**
 - Two large price cards, age 15 and age 30.
@@ -76,7 +76,7 @@ The slides keep the main teaching points large and visual. The presenter notes c
 **Presenter Notes:**
 > Start with the ticket machine. Ask the class to predict the price for age 15 and age 30, then ask what happens at exactly 18. Do not answer the boundary question yet.
 >
-> The contrast is the lesson: the same program produces different results because the input changes the path. Set the route: idea, store, decide, trace.
+> The contrast is the lesson: the same program produces different results because the input changes the path. Set the route: tell (algorithm vs program), store, decide, trace.
 >
 > Timing: about 2 minutes. Take two or three predictions before advancing.
 
@@ -190,7 +190,7 @@ The slides keep the main teaching points large and visual. The presenter notes c
 >
 > Python uses a colon and indentation to mark the paths. Keep the spaces exactly as shown.
 >
-> Study Guide link: `ch02-programs-algorithms-and-decisions(1).md`, “Worked example: a ticket price.”
+> Study Guide link: Study Guide Unit 2, Activity 2.1 (Trace the ticket machine at the boundary). Chapter 2: “Worked example: a ticket price.”
 >
 > Timing: about 2 minutes.
 
@@ -258,7 +258,7 @@ The slides keep the main teaching points large and visual. The presenter notes c
 >
 > Do not let punctuation hide the algorithm. The algorithm is language-independent; the program is language-specific.
 >
-> Study Guide link: “What every line does (Python)” and “What every line does (C++).”
+> Study Guide link: Chapter 2, “What every line does (Python)” and “What every line does (C++).” Study Guide Unit 2, Activity 2.2 (Hot or iced?).
 >
 > Timing: about 1.5 minutes.
 
@@ -292,7 +292,7 @@ print(x, y)
 >
 > Timing: about 2 minutes. Give 60 seconds, then ask for the value table.
 >
-> Study Guide link: “Try it yourself,” Exercise 1.
+> Study Guide link: Chapter 2, “Try it yourself,” Exercise 1. Test Bank: Ch2-MC1 asks the same idea in a new form.
 
 ---
 
@@ -323,7 +323,7 @@ print(result)
 >
 > Timing: about 2 minutes. Ask for a show of hands for each answer.
 >
-> Study Guide link: “Try it yourself,” Exercise 2.
+> Study Guide link: Chapter 2, “Try it yourself,” Exercise 2.
 
 ---
 
@@ -354,7 +354,7 @@ print("Drink:", drink)
 >
 > Timing: about 2 minutes. Take two votes, then explain both.
 >
-> Study Guide link: “Try it yourself,” Exercise 5.
+> Study Guide link: Chapter 2, “Try it yourself,” Exercise 5, and Study Guide Unit 2, Activity 2.2, step 3. Test Bank: Ch2-MC2 (age 18) is the same boundary idea.
 
 ---
 
@@ -381,7 +381,7 @@ print("Drink:", drink)
 >
 > Timing: 3 minutes — 2 minutes writing, 1 minute sharing.
 >
-> Study Guide link: “Try it yourself,” Exercise 3.
+> Study Guide link: Chapter 2, “Try it yourself,” Exercise 3. Test Bank: Ch2-OE2 asks learners to write an algorithm and a program.
 
 ---
 
@@ -459,7 +459,7 @@ print("Drink:", drink)
 >
 > Timing: 2–3 minutes.
 >
-> Test Bank links: `ch02-true-false-questions.md` Q1–Q3; `ch02-multiple-choice-questios.md` Q1–Q3; `ch02-open-ended-questions.md` Q1–Q2.
+> These five questions are the “Check your understanding” questions of Chapter 2. For new practice, point to the Test Bank: Ch2-TF1 to Ch2-TF3, Ch2-MC1 to Ch2-MC3, Ch2-OE1 and Ch2-OE2 (file 504_Gateway_Time-out_TestBank_Chapter2_Liang.docx).
 
 ---
 
@@ -473,7 +473,8 @@ print("Drink:", drink)
 - if / else runs exactly one path.
 - A trace follows one line at a time and records every value.
 - One-line version: **An algorithm is the idea. A program makes it run.**
-- Next: Chapter 4 — If-Then Rules & Reasoning.
+- Next: Chapter 3 — What Is Symbolic AI? (Chapter 4 then turns if / else into if-then rules.)
+- Footer line, exactly: **Study Guide: Unit 2 (Activities 2.1 and 2.2) · Test Bank: Ch2-TF1 to Ch2-OE2 · Video: Chapter 2 video [title to be confirmed]**
 
 **Visuals / Layout:**
 - Six summary cards.
@@ -485,9 +486,11 @@ print("Drink:", drink)
 >
 > One-line version: an algorithm is the idea; a program makes it run.
 >
-> Next, Chapter 4 turns if / else into if-then rules stored as data and applied by a rule engine.
+> Next, Chapter 3 explains what Symbolic AI is: knowledge stored as symbols, facts and rules. Chapter 4 then turns if / else into if-then rules stored as data and applied by a rule engine. The Study Guide Unit 2 has two activities (trace the ticket machine at the boundary, and hot or iced). The Test Bank has eight questions for practice.
 >
-> Media credits: Figure 2.1 is from the Chapter 2 asset pack; the wording follows `ch02-programs-algorithms-and-decisions(1).md` V2.0.
+> Timing: about 1 minute.
+>
+> Media credits: Figure 2.1 is from the Chapter 2 asset pack (assets/ch02-if-else.png); the wording follows `ch02-programs-algorithms-and-decisions.md` V2.0.
 
 ---
 
@@ -499,8 +502,8 @@ print("Drink:", drink)
 | **Based on** | This slide plan and the 18-slide deck |
 | **Format** | Slide recording with captions; optional voiceover from presenter notes |
 | **Language** | English |
-| **Target Duration** | ~17 minutes |
-| **Status** | Draft |
+| **Target Duration** | ~17 minutes (a cut of the deck: the slide timings in class add up to about 33 minutes) |
+| **Status** | Draft. Open point for Sultanmurat and Jun: the team plan is 1 to 3 videos for the whole module, and the teacher wants a hook, a demo, a "pause and predict" moment and a conclusion. A plain recording of these slides repeats the deck. Decide whether this is a real video or only a practice recording. |
 
 ### Structure and Timing
 
