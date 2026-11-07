@@ -48,7 +48,7 @@ After this chapter, a learner can:
 | Dead end | A path that cannot lead to the goal, because one of its conditions is false. |
 | Backtracking | Going back from a dead end and trying the next possible path. |
 
-The terms from Fact to To "fire" a rule are the same as in Chapter 4. Expert system, Domain expert and Explanation are the same as in Chapter 7. Inference engine is the same as in Chapter 7, except that here it can also work backward. The other terms are new in this chapter.
+The terms from Fact to To "fire" a rule are the same as in Chapter 4. Expert system, Domain expert and Explanation are the same as in Chapter 7. Inference engine is the same as in Chapter 7, except that it says "this chapter" where Chapter 7 says "Chapter 5". The other terms are new in this chapter.
 
 ## Explanation
 
