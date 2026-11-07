@@ -4,13 +4,15 @@
 | --- | --- |
 | **Project Module** | Software & Symbolic AI |
 | **Source Content** | `ch05-expert-systems-and-search.md` |
-| **Deck File** | `TeamName_Stage2_PPT_V1_Ch05.pptx` |
-| **Owner** | Content Lead / Visual Design Lead |
+| **Deck File** | `504_Gateway_Time-out_Stage2_PPT_V1_Ch05.pptx` (inside the ZIP `504_Gateway_Time-out_Stage2_PPT_V1.zip`) |
+| **Team** | 504 Gateway Time-out |
+| **Chapter Owner** | Sultanmurat (@sabdrakhmanov) |
+| **Study Guide / Test Bank** | Unit 5 (help-desk activity); Ch5-TF1 to Ch5-MC3 |
 | **Target Audience** | Complete beginners; large classroom; no programming background assumed |
 | **Format** | 20 × 11.25 in widescreen, dark neon learning theme |
 | **Total Slides** | 15 |
-| **Estimated Run Time** | ~16 minutes |
-| **Status** | Draft for team review |
+| **Estimated Run Time** | ~29 minutes live (sum of the slide timings in the notes, including discussion) |
+| **Status** | V1 for team review (final check before submission) |
 
 ## Purpose of This Document
 
@@ -18,7 +20,7 @@ This plan maps Chapter 5 into a 15-slide classroom deck. It is the shared refere
 
 The slides keep the main teaching points visual. Presenter notes carry the explanation, answers, timing, misconceptions, and resource links.
 
-**Readability rule:** headings 48–56 pt, main statements 24–28 pt, table text 18–22 pt.
+**Readability rule:** the slides are 20 × 11.25 in, about 1.5 times a standard 13.33 × 7.5 in slide, so type is sized for that canvas: headings 48–56 pt, main teaching text 24–28 pt, code and table text 24 pt, small labels, footers and slide numbers smaller. The Visual lead checks the real deck at projection size, slide by slide; if text does not fit, split the slide or move detail to the notes. Do not shrink it.
 
 ---
 
@@ -31,6 +33,8 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 | **Search** | 6–9 | Rules and goals, backward-chaining loop, search tree, trace |
 | **Explain and practise** | 10–13 | Explanation, penguin trace, cat prediction, forward/backward choice |
 | **Real system and close** | 14–15 | MYCIN, summary and next steps |
+
+**Timing check:** the slide timings in the presenter notes add up to about 29 minutes.
 
 ---
 
@@ -55,7 +59,7 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 >
 > The card on the right previews backward chaining: start from a goal, find a rule that concludes it, and prove its conditions. The system asks only the questions it needs.
 >
-> Timing: about 30 seconds. Replace the team placeholder before submission.
+> Timing: about 30 seconds.
 
 ---
 
@@ -124,7 +128,7 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 >
 > Timing: about 2 minutes. Ask which part would show “Has feathers?” on screen.
 >
-> Study Guide link: `ch05-expert-systems-and-search.md`, “Key terms.”
+> Study Guide link: Unit 5, “Words to know”; chapter “Key terms.”
 
 ---
 
@@ -179,7 +183,7 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 >
 > Timing: about 2 minutes. Ask which goal is tried first.
 >
-> Study Guide link: `ch05-expert-systems-and-search.md`, “The rules and goals.”
+> Study Guide link: chapter “Worked example: which bird is it?” (the rules and goals table).
 
 ---
 
@@ -301,7 +305,7 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 >
 > Timing: about 2 minutes. Give 60 seconds, then take the trace.
 >
-> Study Guide link: `ch05-expert-systems-and-search.md`, “Try it yourself,” Exercise 1.
+> Study Guide link: chapter “Try it yourself,” Exercise 1. The Unit 5 activity (phone does not charge) is the same skill and can be set as homework.
 
 ---
 
@@ -325,7 +329,7 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 >
 > Timing: about 2 minutes. Take predictions before revealing.
 >
-> Study Guide link: `ch05-expert-systems-and-search.md`, “Try it yourself,” Exercise 2.
+> Study Guide link: chapter “Try it yourself,” Exercise 2.
 
 ---
 
@@ -348,7 +352,7 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 >
 > Timing: about 2 minutes. Take one answer per scenario.
 >
-> Study Guide link: `ch05-expert-systems-and-search.md`, “Try it yourself,” Exercise 5.
+> Study Guide link: chapter “Try it yourself,” Exercise 5.
 
 ---
 
@@ -400,6 +404,10 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 >
 > Next, Chapter 6 looks at strengths and limits.
 >
+> Timing: about 1 minute.
+>
+> Resources: Study Guide Unit 5; Test Bank Ch5-TF1 to Ch5-MC3 (the two parts and the search are covered by Ch5-MC1, Ch5-MC2, Ch5-TF1 to Ch5-TF3; MYCIN by Ch5-MC3); video storyboard in this file.
+>
 > Media credits: Figures 5.1 and 5.2 are from the Chapter 5 asset pack; wording follows `ch05-expert-systems-and-search.md` V2.0.
 
 ---
@@ -412,21 +420,23 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 | **Based on** | This slide plan and the 15-slide deck |
 | **Format** | Slide recording with captions; optional voiceover from presenter notes |
 | **Language** | English |
-| **Target Duration** | ~16 minutes |
+| **Target Duration** | Not fixed (see open point). Live class time is ~29 minutes. |
 | **Status** | Draft |
 
 ### Structure and Timing
 
 | Section | Slides | Est. Duration | Purpose |
 | --- | --- | --- | --- |
-| **Open** | 1–2 | ~2 min | Title, twenty-questions hook, roadmap |
-| **Parts** | 3–5 | ~4 min | Architecture, four roles, forward vs backward |
-| **Search** | 6–9 | ~5 min | Rules/goals, loop, search tree, trace |
-| **Explain and practise** | 10–13 | ~3 min | Explanation, two traces, direction choice |
-| **Real system and close** | 14–15 | ~2 min | MYCIN, summary |
-| | **Total** | **~16 min** | |
+| **Open** | 1–2 | ~2.5 min | Title, twenty-questions hook, roadmap |
+| **Parts** | 3–5 | ~6 min | Architecture, four roles, forward vs backward |
+| **Search** | 6–9 | ~9 min | Rules/goals, loop, search tree, trace |
+| **Explain and practise** | 10–13 | ~8 min | Explanation, two traces, direction choice |
+| **Real system and close** | 14–15 | ~3 min | MYCIN, summary |
+| | **Total** | **~29 min live** | |
 
-> The target is 16 minutes. Trim the practice debriefs if needed; keep the search tree and trace.
+> To shorten the recording, trim the practice debriefs first; keep the search tree and the trace.
+> **Open point (video):** this video is a recording of the slides, so it repeats the deck. The team plan is 1–3 videos for the whole module. Sultanmurat and Jun decide whether to keep one recording per chapter, or to make one longer video from selected slides. Until then, the timings above are live class time; a recorded cut with shortened pauses will be shorter.
+
 ### Scene-by-Scene Breakdown
 
 | Scene | Slide | On-Screen Beat | Caption / Narration Cue |
@@ -468,19 +478,19 @@ The slides keep the main teaching points visual. Presenter notes carry the expla
 | **Font** | Arial for body, Consolas for rules and labels |
 | **Colour consistency** | Dark background; blue questions, yellow rules, green success, red dead ends |
 | **Export format** | MP4 |
-| **Length check** | If the cut passes 18 minutes, trim the practice debriefs, not the search tree |
+| **Length check** | Trim the practice debriefs, not the search tree |
 
 ### Review Checklist
 
 - [ ] Confirm all 15 slides open and the deck file is the submitted copy.
-- [ ] Replace `[ADD TEAM NAME]` on the title slide.
-- [ ] Check that body text and both diagrams are readable from the back.
+- [ ] Team name on the title slide is **504 Gateway Time-out**, and the file name matches.
+- [ ] Check the font sizes against the readability rule (main text 24–28 pt, tables and code 24 pt) and that both diagrams are readable from the back.
 - [ ] Verify slides 11–13 show no answers before the presenter reveals them.
 - [ ] Check the trace: penguin branch dead-ends at “cannot fly”; eagle branch succeeds.
 - [ ] Confirm “swims” is never asked in the eagle run.
 - [ ] Check that the explanation on slide 10 matches the search tree.
 - [ ] Rehearse the search-tree walk and the two-column trace.
-- [ ] Check the Study Guide and video references on slide 15.
+- [ ] Check the Study Guide (Unit 5) and Test Bank (Ch5-…) references on slides 10–15.
 - [ ] Record a 3-slide test and check caption readability.
 
 ### Next Steps
