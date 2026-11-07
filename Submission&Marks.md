@@ -11,7 +11,7 @@
 [] Project Log & Meeting Summaries | Mark: /15
 [] Personal log | Mark: /15
 [] Markdown Content V2.0 | Mark: /30
-[] Study Guide & Test Bank V 1.0 | Mark: /60
+[✔️] Study Guide & Test Bank V 1.0 | Mark: /60
 [] PPT Slides V1.0 | Mark: /40
 [] VIdeo Tutorials V1.0 | Mark: /50
 [] Peer Review (Due 15th Nov) | Mark: /40
