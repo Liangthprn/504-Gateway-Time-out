@@ -10,8 +10,8 @@
 | **Target Audience** | Complete beginners; large classroom; no programming background assumed |
 | **Format** | 20 × 11.25 in widescreen, dark neon learning theme |
 | **Total Slides** | 18 |
-| **Estimated Run Time** | ~33 minutes in class (sum of the slide timings in the notes, including discussion). A 17-minute video needs a shorter cut: see "Video Plan" |
-| **Status** | Draft for team review |
+| **Estimated Run Time** | ~33 minutes live (sum of the slide timings in the notes, including discussion) |
+| **Status** | V1 for team review (final check before submission) |
 
 ## Purpose of this Document
 
@@ -19,7 +19,7 @@ This plan maps Chapter 2 into an 18-slide classroom deck. It is the shared refer
 
 The slides keep the main teaching points large and visual. The presenter notes carry the full explanation, answers, timing, misconceptions, and links to the Study Guide and question banks.
 
-**Readability rule (changed to match the teacher's guide of about 28–32 pt or larger for main text):** headings 48–56 pt, main statements and card text at least 28 pt, code at least 24 pt, tables at least 24 pt, labels at least 20 pt. Only footers and page numbers may be smaller. If text does not fit, split the slide or move detail to the notes. Do not shrink it.
+**Readability rule:** the slides are 20 × 11.25 in, about 1.5 times a standard 13.33 × 7.5 in slide, so type is sized for that canvas: headings 48–56 pt, main teaching text 24–28 pt, code and table text 24 pt, small labels, footers and slide numbers smaller. The Visual lead checks the real deck at projection size, slide by slide; if text does not fit, split the slide or move detail to the notes. Do not shrink it.
 
 ---
 
@@ -56,7 +56,7 @@ The slides keep the main teaching points large and visual. The presenter notes c
 >
 > The ticket machine previews the running example. Age 15 goes to the cheap price; age 30 goes to the full price. Exactly one path runs.
 >
-> Timing: about 30 seconds. Replace the team placeholder before submission.
+> Timing: about 30 seconds.
 
 ---
 
@@ -474,7 +474,7 @@ print("Drink:", drink)
 - A trace follows one line at a time and records every value.
 - One-line version: **An algorithm is the idea. A program makes it run.**
 - Next: Chapter 3 — What Is Symbolic AI? (Chapter 4 then turns if / else into if-then rules.)
-- Footer line, exactly: **Study Guide: Unit 2 (Activities 2.1 and 2.2) · Test Bank: Ch2-TF1 to Ch2-OE2 · Video: Chapter 2 video [title to be confirmed]**
+- Footer lines, exactly: **Study Guide: Unit 2 (Activities 2.1, 2.2) · Test Bank: Ch2-TF1 to Ch2-OE2, then “Video: see the Tutorial Guide (Chapter 2 tutorials)” on a second line**
 
 **Visuals / Layout:**
 - Six summary cards.
@@ -509,12 +509,12 @@ print("Drink:", drink)
 
 | Section | Slides | Est. Duration | Purpose |
 | --- | --- | --- | --- |
-| **Open** | 1–2 | ~2 min | Title, ticket hook, roadmap |
-| **Foundations** | 3–6 | ~4 min | Algorithm, variable, `=` vs `==`, if / else |
-| **Worked example** | 7–10 | ~4 min | Ticket code, two traces, Python vs C++ |
-| **Practice** | 11–14 | ~4 min | Variables, decision, boundary, umbrella |
-| **Compare and close** | 15–18 | ~3 min | Comparison, mistakes, checks, summary |
-| | **Total** | **~17 min** | |
+| **Open** | 1–2 | ~2.5 min | Title, ticket hook, roadmap |
+| **Foundations** | 3–6 | ~8 min | Algorithm, variable, `=` vs `==`, if / else |
+| **Worked example** | 7–10 | ~7 min | Ticket code, two traces, Python vs C++ |
+| **Practice** | 11–14 | ~9 min | Variables, decision, boundary, umbrella |
+| **Compare and close** | 15–18 | ~6.5 min | Comparison, mistakes, checks, summary |
+| | **Total** | **~33 min live** | |
 
 > The section totals are rehearsal estimates. Keep the two ticket traces; trim practice debriefs if needed.
 
@@ -567,7 +567,7 @@ print("Drink:", drink)
 ### Review Checklist
 
 - [ ] Confirm all 18 slides open and the deck file is the submitted copy.
-- [ ] Replace `[ADD TEAM NAME]` on the title slide.
+- [ ] Title slide team line reads **504 Gateway Time-out · Stage 2 · V1.0**.
 - [ ] Check that body text and code are readable from the back of a classroom.
 - [ ] Confirm the flowchart is sharp and its labels are readable.
 - [ ] Verify slides 11–13 and 17 show no answers before the presenter reveals them.
