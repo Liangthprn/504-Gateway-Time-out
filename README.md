@@ -182,7 +182,6 @@ Write here if you need to change something, add information or ask for help. Add
 ├── Ch05/                                      Files for Chapter 5
 ├── Ch06/                                      Files for Chapter 6
 ├── Ch07/                                      Files for Chapter 7
-├── (OLD DRAFT)ch04-if-then-rules-and-reason…  Old draft of Chapter 4, kept for reference
 ├── (Old Stage1)504_Gateway_Time-out_Stage1…   Old Stage 1 project plan (PDF)
 ├── (Old Stage1)504_Gateway_Time-out_Stage1…   Old Stage 1 project log
 └── module-outline.md                          Plan for the whole module: chapters, goals, scope, status
