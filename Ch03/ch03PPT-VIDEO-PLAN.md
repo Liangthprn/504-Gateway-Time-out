@@ -4,13 +4,15 @@
 | --- | --- |
 | **Project Module** | Software & Symbolic AI |
 | **Source Content** | `ch03_symbolic_ai.md` |
-| **Deck File** | `TeamName_Stage2_PPT_V1_Ch03.pptx` |
-| **Owner** | Content Lead / Visual Design Lead |
+| **Deck File** | `504_Gateway_Time-out_Stage2_PPT_V1_Ch03.pptx` (inside the ZIP `504_Gateway_Time-out_Stage2_PPT_V1.zip`) |
+| **Team** | 504 Gateway Time-out |
+| **Chapter Owner** | Odilbek (@Odil000) |
+| **Study Guide / Test Bank** | Unit 3 (Activities 3.1, 3.2); Ch3-TF1 to Ch3-OE2 |
 | **Target Audience** | Complete beginners; large classroom; no AI or programming background assumed |
 | **Format** | 20 × 11.25 in widescreen, dark neon learning theme |
 | **Total Slides** | 14 |
-| **Estimated Run Time** | ~16 minutes |
-| **Status** | Draft for team review |
+| **Estimated Run Time** | ~27 minutes live (sum of the slide timings in the notes, including discussion) |
+| **Status** | V1 for team review (final check before submission) |
 
 ## Purpose of this Document
 
@@ -18,7 +20,7 @@ This plan maps Chapter 3 into a 14-slide classroom deck. It is the shared refere
 
 The slides keep the main teaching points large and visual. Presenter notes carry the explanation, answers, timing, misconceptions, and links to the Study Guide and video storyboard.
 
-**Readability rule:** headings 48–56 pt, main statements 24–28 pt, table text 18–22 pt.
+**Readability rule:** the slides are 20 × 11.25 in, about 1.5 times a standard 13.33 × 7.5 in slide, so type is sized for that canvas: headings 48–56 pt, main teaching text 24–28 pt, code and table text 24 pt, small labels, footers and slide numbers smaller. The Visual lead checks the real deck at projection size, slide by slide; if text does not fit, split the slide or move detail to the notes. Do not shrink it.
 
 ---
 
@@ -31,6 +33,8 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 | **Two approaches** | 6–7 | Symbolic vs connectionist diagram, spam trade-offs |
 | **Expert system** | 8–9 | Weather rules, round-by-round trace |
 | **Practice and close** | 10–14 | Sunny-day trace, approach comparison, book rules, checks, summary |
+
+**Timing check:** the slide timings in the presenter notes add up to about 27 minutes.
 
 ---
 
@@ -55,7 +59,7 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 >
 > The knowledge base on the right is the whole idea: facts we know, rules we can apply, and new facts produced by reasoning. The computer matches symbols; it does not understand what a bird is.
 >
-> Timing: about 30 seconds. Replace the team placeholder before submission.
+> Timing: about 30 seconds.
 
 ---
 
@@ -283,7 +287,7 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 >
 > Timing: about 2 minutes. Give 60 seconds, then take the trace.
 >
-> Study Guide link: `ch03_symbolic_ai.md`, “Try it yourself,” Exercise 3.
+> Study Guide link: Unit 3, Activity 3.1 (weather trace); chapter “Try it yourself,” Exercise 3.
 
 ---
 
@@ -306,7 +310,7 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 >
 > Timing: about 2 minutes. Take one answer per scenario.
 >
-> Study Guide link: `ch03_symbolic_ai.md`, “Try it yourself,” Exercise 2.
+> Study Guide link: Unit 3, Activity 3.2, step 4; chapter “Try it yourself,” Exercise 2.
 
 ---
 
@@ -331,7 +335,7 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 >
 > Timing: 3 minutes — 2 minutes writing, 1 minute sharing.
 >
-> Study Guide link: `ch03_symbolic_ai.md`, “Try it yourself,” Exercise 1.
+> Study Guide link: chapter “Try it yourself,” Exercise 1 (Unit 3, Activity 3.2 uses spam rules for the same skill).
 
 ---
 
@@ -354,7 +358,7 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 >
 > Timing: 2–3 minutes. Take answers by show of hands.
 >
-> Test Bank link: `ch03_symbolic_ai.md`, “Check your understanding,” Q1–Q5.
+> Test Bank link: checks 1–3 are Ch3-TF1, Ch3-TF3 and Ch3-MC1; checks 4–5 are covered by Ch3-OE1. More: Ch3-TF2, Ch3-MC2, Ch3-MC3, Ch3-OE2. Chapter “Check your understanding,” Q1–Q5.
 
 ---
 
@@ -382,6 +386,10 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 >
 > Next, Chapter 4 builds a small engine that applies if-then rules in detail.
 >
+> Timing: about 1 minute.
+>
+> Resources: Study Guide Unit 3; Test Bank Ch3-TF1 to Ch3-OE2; video storyboard in this file.
+>
 > Media credits: Figure 3.1 is from the Chapter 3 asset pack; wording follows `ch03_symbolic_ai.md` V2.0.
 
 ---
@@ -394,21 +402,23 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 | **Based on** | This slide plan and the 14-slide deck |
 | **Format** | Slide recording with captions; optional voiceover from presenter notes |
 | **Language** | English |
-| **Target Duration** | ~16 minutes |
+| **Target Duration** | Not fixed (see open point). Live class time is ~27 minutes. |
 | **Status** | Draft |
 
 ### Structure and Timing
 
 | Section | Slides | Est. Duration | Purpose |
 | --- | --- | --- | --- |
-| **Open** | 1–2 | ~2 min | Title, spam hook, roadmap |
-| **Core idea** | 3–5 | ~4 min | Symbols, facts, rules, KB, reasoning, transparency |
-| **Two approaches** | 6–7 | ~3 min | Symbolic vs connectionist, spam trade-offs |
-| **Expert system** | 8–9 | ~3 min | Weather rules and trace |
-| **Practice and close** | 10–14 | ~4 min | Sunny trace, approach choice, book rules, checks, summary |
-| | **Total** | **~16 min** | |
+| **Open** | 1–2 | ~2.5 min | Title, spam hook, roadmap |
+| **Core idea** | 3–5 | ~6 min | Symbols, facts, rules, KB, reasoning, transparency |
+| **Two approaches** | 6–7 | ~4 min | Symbolic vs connectionist, spam trade-offs |
+| **Expert system** | 8–9 | ~4 min | Weather rules and trace |
+| **Practice and close** | 10–14 | ~10.5 min | Sunny trace, approach choice, book rules, checks, summary |
+| | **Total** | **~27 min live** | |
 
-> The target is 16 minutes. Trim the book-rule sharing if needed; keep the two comparison slides.
+> To shorten the recording, trim the book-rule sharing first; keep the two comparison slides and the weather trace.
+> **Open point (video):** this video is a recording of the slides, so it repeats the deck. The team plan is 1–3 videos for the whole module. Sultanmurat and Jun decide whether to keep one recording per chapter, or to make one longer video from selected slides. Until then, the timings above are live class time; a recorded cut with shortened pauses will be shorter.
+
 
 ### Scene-by-Scene Breakdown
 
@@ -450,18 +460,18 @@ The slides keep the main teaching points large and visual. Presenter notes carry
 | **Font** | Arial for body, Consolas for symbols and rules |
 | **Colour consistency** | Dark background; blue facts, yellow rules, mint conclusions, coral limits |
 | **Export format** | MP4 |
-| **Length check** | If the cut passes 18 minutes, trim the book-rule sharing, not the reasoning trace |
+| **Length check** | Trim the book-rule sharing, not the reasoning trace |
 
 ### Review Checklist
 
 - [ ] Confirm all 14 slides open and the deck file is the submitted copy.
-- [ ] Replace `[ADD TEAM NAME]` on the title slide.
-- [ ] Check that body text and the comparison diagram are readable from the back.
+- [ ] Team name on the title slide is **504 Gateway Time-out**, and the file name matches.
+- [ ] Check the font sizes against the readability rule (main text 24–28 pt, tables and code 24 pt) and that the comparison diagram is readable from the back.
 - [ ] Verify slides 10–13 show no answers before the presenter reveals them.
 - [ ] Check the weather trace: R1, R2 → coats/umbrella; R4 → waterproof coat; stop.
 - [ ] Check the sunny-day answer: only R3 fires; final recommendation is sunglasses.
 - [ ] Rehearse the spam hook and the symbolic/connectionist comparison.
-- [ ] Check the Study Guide and video references on slide 14.
+- [ ] Check the Study Guide (Unit 3) and Test Bank (Ch3-…) references on slides 10–14.
 - [ ] Record a 3-slide test and check caption readability.
 
 ### Next Steps
