@@ -151,25 +151,49 @@ Write here if you need to change something, add information or ask for help. Add
 
 ## 8. Where to find things
 
-```
-.
-├── README.md                  This page
-├── module_outline.md          Plan for the whole module: chapters, goals, scope, status
-├── chapters/                  One Markdown file per chapter
-│   ├── ch01-what-is-software.md
-│   ├── ch02-programs-algorithms-and-decisions.md
-│   ├── ch03-what-is-symbolic-ai.md
-│   ├── ch04-if-then-rules-and-reasoning.md
-│   ├── ch05-expert-systems-and-search.md
-│   ├── ch06-strengths-limits-and-what-comes-next.md
-│   └── ch07-symbolic-ai-in-real-life.md
-├── assets/                    Images and diagrams (PNG), used by the chapters
-└── <links file>.md            Links for uploading and sharing our files
-```
+## Branches
 
 | Branch | Use it for |
 | --- | --- |
+| main | Team documents: meeting presentation, links, submission and marks, briefings and summaries |
 | Demo | Work that is not finished yet (drafts) |
 | Final | Work that is finished and ready to submit to the teacher |
 
+## main branch
+
+```
+.
+├── 504-Gateway-Time-outmeetingpresentation…   Team meeting presentation
+├── Link.md                                    Links for uploading and sharing our files
+├── README.md                                  This page
+├── Stage2 Team Briefing.pdf                   Briefing for Stage 2
+├── Submission&Marks.md                        Submission details and marks
+└── stage1-summary.pdf                         Summary of Stage 1
+```
+
+## Demo branch (drafts)
+
+```
+.
+├── Ch01/                                      Files for Chapter 1
+├── Ch02/                                      Files for Chapter 2
+├── Ch03/                                      Files for Chapter 3
+├── Ch04/                                      Files for Chapter 4
+├── Ch05/                                      Files for Chapter 5
+├── Ch06/                                      Files for Chapter 6
+├── Ch07/                                      Files for Chapter 7
+├── (OLD DRAFT)ch04-if-then-rules-and-reason…  Old draft of Chapter 4, kept for reference
+├── (Old Stage1)504_Gateway_Time-out_Stage1…   Old Stage 1 project plan (PDF)
+├── (Old Stage1)504_Gateway_Time-out_Stage1…   Old Stage 1 project log
+└── module-outline.md                          Plan for the whole module: chapters, goals, scope, status
+```
+
+Each `ChXX/` folder holds that chapter's own files: the chapter text, its images, the test bank, the study guide, and the PPT and video plan.
 **Rules:** one person, one chapter file. Ask for a review by setting the status to Needs review and telling the team. Personal logs and private information are never stored in this repository.
+
+## Final branch (ready to submit)
+
+```
+.
+└── (add the final files here)
+```
