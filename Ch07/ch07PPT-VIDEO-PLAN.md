@@ -4,15 +4,16 @@
 | --- | --- |
 | **Project Module** | Software & Symbolic AI |
 | **Source Content** | `ch07-symbolic-ai-in-real-life.md` |
-| **Deck File** | `504GatewayTimeout_Stage2_PPT_V1_Ch07.pptx` |
+| **Deck File** | `504_Gateway_Time-out_Stage2_PPT_V1_Ch07.pptx` (inside the ZIP `504_Gateway_Time-out_Stage2_PPT_V1.zip`) |
 | **Team** | 504 Gateway Time-out |
 | **Chapter Owner** | Elvina (@bnelvina-ai) |
 | **Reviewer** | Meiji (@MeijiKJ) |
 | **Target Audience** | Complete beginners; large classroom; no programming background assumed |
 | **Format** | 20 × 11.25 in widescreen, dark neon learning theme |
 | **Total Slides** | 14 |
-| **Estimated Run Time** | ~22 minutes |
-| **Status** | Draft for team review |
+| **Study Guide / Test Bank** | Unit 7 (Activities 7.1, 7.2); Ch7-TF1 to Ch7-OE2 |
+| **Estimated Run Time** | ~28 minutes live (sum of the slide timings in the notes, including discussion) |
+| **Status** | V1 for team review (final check before submission) |
 
 ## Purpose of This Document
 
@@ -20,7 +21,7 @@ This plan maps Chapter 7 into a 14-slide classroom deck. It is the shared refere
 
 The chapter answers: **where do rule-based systems actually get used, and why do people still choose them?** The deck tells that story through four cases: MYCIN, loan checking, XCON and chatbots.
 
-**Text rule:** all teaching text on screen is **24 pt or larger**. Only small kickers, footer labels and meta labels are allowed below that. The two supplied diagrams were sized for large projection.
+**Readability rule:** the slides are 20 × 11.25 in, about 1.5 times a standard 13.33 × 7.5 in slide, so type is sized for that canvas: headings 48–56 pt, main teaching text 24–28 pt, code and table text 24 pt, small labels, footers and slide numbers smaller. The Visual lead checks the real deck at projection size, slide by slide; if text does not fit, split the slide or move detail to the notes. Do not shrink it.
 
 ---
 
@@ -32,6 +33,8 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 | **Shape and cases** | 3–10 | Expert-system shape, loan trace, explanation, gaps/conflicts, MYCIN, XCON, chatbot |
 | **Choose** | 11–12 | Task-sorting activity, rule-of-thumb comparison |
 | **Close** | 13–14 | Quick checks, summary and next step |
+
+**Timing check:** the slide timings in the presenter notes add up to about 28 minutes.
 
 ---
 
@@ -88,13 +91,13 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 ### Slide 3: Four Parts, One Explainable Loop
 
 **Content on Slide:**
-- Expert-system diagram: user, inference engine, knowledge base, explanation.
+- Figure 7.1: user, inference engine, knowledge base, explanation.
 - Knowledge base · inference engine · user interface · explanation.
 - The engine applies rules; the interface asks; the explanation records.
 - Same shape, four different jobs: medicine, loans, computers, chat.
 
 **Visuals / Layout:**
-- Full-width Figure 7.2 on a white board.
+- Full-width Figure 7.1 (the parts of an expert system) on a white board.
 - Large labels below the diagram.
 - Bottom callout.
 
@@ -111,12 +114,12 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 
 **Content on Slide:**
 - Applicant A: stable income, no missed payments, small amount.
-- Figure 7.1 loan chain: starting facts → R1 → low risk → R3 → approve loan.
+- Figure 7.2 loan chain: starting facts → R1 → low risk → R3 → approve loan.
 - Round 1 adds low risk.
 - Round 2 adds approve loan.
 
 **Visuals / Layout:**
-- Full-width Figure 7.1 on a white board.
+- Full-width Figure 7.2 (applicant A as a chain) on a white board.
 - No extra paragraph; the diagram is the explanation.
 
 **Presenter Notes:**
@@ -143,7 +146,7 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 
 **Visuals / Layout:**
 - Two large trace cards, green and red.
-- Round labels at 18 pt; trace content at 24 pt.
+- Round labels at 24 pt; trace content at 28 pt.
 - Bottom callout.
 
 **Presenter Notes:**
@@ -152,6 +155,8 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 > This is the same policy, two different branches. The rule engine hands over what it cannot approve.
 >
 > Timing: about 2.5 minutes. Ask why “no missed payments” and “has missed payments” are separate facts.
+>
+> Study Guide link: Unit 7, Activity 7.1 starts from this loan policy.
 
 ---
 
@@ -200,6 +205,8 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 > Fix the gap with R5: IF amount is large THEN send to human. Fix the conflict by restoring “no missed payments” to R1.
 >
 > Timing: about 2.5 minutes. Ask which is worse: no answer or two answers.
+>
+> Study Guide link: Unit 7, Activity 7.1 (applicants E and F); chapter Exercises 2 and 3. Test Bank: Ch7-MC1, Ch7-OE1.
 
 ---
 
@@ -284,6 +291,8 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 > Fix example: use phrases such as “opening hours” and “are you open” instead of the bare word “open”. It is better, but still not perfect.
 >
 > Timing: about 2.5 minutes.
+>
+> Study Guide link: Unit 7, Activity 7.2 (fix the chatbot); chapter Exercise 5. Test Bank: Ch7-TF3, Ch7-MC2.
 
 ---
 
@@ -310,7 +319,7 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 >
 > Timing: about 2 minutes. Take one answer per task.
 >
-> Study Guide link: Chapter 7, Exercise 1.
+> Study Guide link: chapter “Try it yourself,” Exercise 1. Test Bank: Ch7-MC3.
 
 ---
 
@@ -359,7 +368,7 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 >
 > Timing: 2–3 minutes.
 >
-> Test Bank link: Chapter 7, “Check your understanding,” Q1–Q8.
+> Test Bank link: check 1 is Ch7-TF1; check 2 is Ch7-OE2; check 3 is Ch7-MC2; check 4 is Ch7-OE1; check 5 is chapter “Check your understanding” Q7.
 
 ---
 
@@ -371,7 +380,7 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 - Failure modes: gaps, conflicts, keywords that match too much.
 - The fit: rules for clear, stable, explainable knowledge; learning for messy input.
 - One-line version: **Rules fit clear, stable knowledge — and they can show their work.**
-- Last chapter: practise with the loan and chatbot programs.
+- Closing line: “Practise: Study Guide Unit 7 (Activities 7.1, 7.2) · Test Bank Ch7-TF1 to Ch7-OE2.”
 
 **Visuals / Layout:**
 - Four large summary cards in a 2 × 2 grid.
@@ -385,7 +394,9 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 >
 > This is the last chapter. Practise by changing the rules or starting facts in the loan and chatbot programs, and predict the output before running.
 >
-> Resources: Chapter 7 Study Guide, Exercises 1–7 and “Check your understanding” Q1–Q8; Test Bank Q1–Q8; video storyboard in `ch07PPT-VIDEO-PLAN.md`.
+> Timing: about 1 minute.
+>
+> Resources: Study Guide Unit 7 (Activities 7.1 and 7.2) and chapter Exercises 1–7; Test Bank Ch7-TF1 to Ch7-OE2; video storyboard in `ch07PPT-VIDEO-PLAN.md`.
 
 ---
 
@@ -397,7 +408,7 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 | **Based on** | This slide plan and the 14-slide deck |
 | **Format** | Slide recording with captions; optional voiceover from presenter notes |
 | **Language** | English |
-| **Target Duration** | ~22 minutes |
+| **Target Duration** | Not fixed (see open point). Live class time is ~28 minutes. |
 | **Status** | Draft |
 
 ### Structure and Timing
@@ -405,12 +416,14 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 | Section | Slides | Est. Duration | Purpose |
 | --- | --- | --- | --- |
 | **Open** | 1–2 | ~2.5 min | Title, hidden-in-plain-sight hook, four uses |
-| **Shape and cases** | 3–10 | ~12 min | Expert-system shape, loan trace, explanation, failures, three cases |
+| **Shape and cases** | 3–10 | ~18 min | Expert-system shape, loan trace, explanation, failures, three cases |
 | **Choose** | 11–12 | ~4 min | Task sorting, rule-of-thumb comparison |
 | **Close** | 13–14 | ~3.5 min | Quick checks, summary |
-| | **Total** | **~22 min** | |
+| | **Total** | **~28 min live** | |
 
-> The target is 22 minutes. If the cut runs long, shorten the XCON detail before cutting the loan trace or chatbot failure.
+> To shorten the recording, shorten the XCON detail before cutting the loan trace or the chatbot failure.
+> **Open point (video):** this video is a recording of the slides, so it repeats the deck. The team plan is 1–3 videos for the whole module. Sultanmurat and Jun decide whether to keep one recording per chapter, or to make one longer video from selected slides. Until then, the timings above are live class time; a recorded cut with shortened pauses will be shorter.
+
 
 ### Scene-by-Scene Breakdown
 
@@ -435,7 +448,7 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 
 | Item | Guidance |
 | --- | --- |
-| **Text size** | All teaching text is 24 pt or larger; do not downscale the slides in the video. |
+| **Text size** | Main text 24–28 pt, tables 24 pt; do not downscale the slides in the video. |
 | **Pace** | Pause 3–5 seconds on slides 4, 5, 10, and 11. |
 | **Answers** | Do not show answer boxes; reveal answers from presenter notes after the pause. |
 | **Loan diagram** | Hold slide 4; follow R1, then R3. |
@@ -452,13 +465,13 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 | **Font** | Arial for body, Consolas for rules and labels |
 | **Colour consistency** | Mint for rules/answers, blue for facts, red for failures, magenta for chat/learning |
 | **Export format** | MP4 |
-| **Length check** | If the cut passes 24 minutes, shorten XCON and the task debrief, not the loan trace |
+| **Length check** | Shorten XCON and the task debrief, not the loan trace |
 
 ### Review Checklist
 
 - [ ] Confirm all 14 slides open and the deck file is the submitted copy.
 - [ ] Confirm the team name is **504 Gateway Time-out** and the filename matches.
-- [ ] Check the **24 pt minimum** on every teaching slide.
+- [ ] Check the readability rule (main text 24–28 pt, tables 24 pt) on every teaching slide.
 - [ ] Check both diagrams remain readable at projection size.
 - [ ] Verify slides 5, 7, 10, 11, and 13 show no answers before the presenter reveals them.
 - [ ] Check the loan trace: A approves; B goes to a human officer.
@@ -470,6 +483,6 @@ The chapter answers: **where do rule-based systems actually get used, and why do
 ### Next Steps
 
 - **Content lead:** confirm the MYCIN, XCON and ELIZA details.
-- **Visual lead:** check both supplied diagrams at projection size and the 24 pt rule.
+- **Visual lead:** check both supplied diagrams at projection size and the readability rule.
 - **Video lead:** choose voiceover or caption mode and record slides 4–6 as a test.
 - **Reviewer:** rehearse the loan A/B branch and the chatbot keyword failure; flag any point where the large-text layout loses detail.
