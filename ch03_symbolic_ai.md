@@ -235,6 +235,6 @@ Chapter 4 (If-Then Rules and Reasoning) takes the rules and the rounds method us
 
 2. "Symbolic artificial intelligence", Wikipedia. <https://en.wikipedia.org/wiki/Symbolic_artificial_intelligence>. Used to check the definition of Symbolic AI and the term GOFAI.
 
-3. "Expert system", Wikipedia. <https://en.wikipedia.org/wiki/Expert_system>. Used to check the background on MYCIN and expert systems.
+3. "Expert system", Wikipedia. <https://en.wikipedia.org/wiki/Expert_system>. Used to check the definition of an expert system.
 
 The examples and explanations in this chapter were written for this module. The spam rules are a simplified illustration, not rules from any real filter.
