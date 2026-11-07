@@ -3,13 +3,13 @@
 | Field | Value |
 | --- | --- |
 | **Project Module** | Software & Symbolic AI |
-| **Source Content** | `ch01-what-is-software(1).md` |
-| **Deck File** | `TeamName_Stage2_PPT_V1.pptx` |
+| **Source Content** | `ch01-what-is-software.md` |
+| **Deck File** | `504_Gateway_Time-out_Stage2_PPT_V1_Ch01.pptx` (all chapter decks go into one ZIP named `504_Gateway_Time-out_Stage2_PPT_V1.zip`, numbered in teaching order, as the teacher asks for several decks) |
 | **Owner** | Content Lead / Visual Design Lead |
 | **Target Audience** | Complete beginners; large classroom; no programming background assumed |
 | **Format** | 20 × 11.25 in widescreen, dark neon learning theme |
 | **Total Slides** | 18 |
-| **Estimated Run Time** | ~15 minutes |
+| **Estimated Run Time** | ~33 minutes in class (sum of the slide timings in the notes, including discussion). A 15-minute video needs a shorter cut: see "Video Plan" |
 | **Status** | Draft for team review |
 
 ## Purpose of this Document
@@ -18,7 +18,7 @@ This document maps Chapter 1 into the final 18-slide classroom deck. It is the s
 
 The slides are designed for projection in a large room. They carry the main teaching points, diagrams, and activity prompts; the presenter notes carry the fuller explanation, timing, answers, misconceptions, and resource links.
 
-**Readability rule:** headings are 52–56 pt, main statements are 24–28 pt, and supporting labels are 14–20 pt. Tables and code use smaller type only where the structure keeps them readable.
+**Readability rule (changed to match the teacher's guide of about 28–32 pt or larger for main text):** headings are 52–56 pt, main statements and card text are at least 28 pt, supporting labels are at least 20 pt. Only footers and page numbers may be smaller. If text does not fit, split the slide or move the detail to the notes. Do not shrink it.
 
 ---
 
@@ -40,9 +40,9 @@ The slides are designed for projection in a large room. They carry the main teac
 **Content on Slide:**
 - Chapter 01: **What Is Software?**
 - Subtitle: “The instructions behind every tap.”
-- Three outcomes: **SPOT** hardware vs software, **TRACE** a tap through the layers, **READ** a small program.
+- Four outcomes: **SPOT** hardware vs software, **TRACE** a tap through the layers, **READ** a small program, **TEST** yourself with five quick checks (the same four steps as the route on slide 2).
 - Visual preview: app → operating system → hardware.
-- Team, stage, and version information.
+- Team, stage, and version information, written exactly as: **504 Gateway Time-out · Stage 2 · V1.0**.
 
 **Visuals / Layout:**
 - Large title on the left; “THE STACK” card on the right.
@@ -252,7 +252,7 @@ The slides are designed for projection in a large room. They carry the main teac
 >
 > The key sentence: the app only knows how to build a message. The layers have to cooperate.
 >
-> Video tutorial link: Tap Send chain — see `ch01PPT-VIDEO-PLAN.md`, Scenes 7–9.
+> Video link: Chapter 1 video, Tap Send chain scenes (video title and file name to be confirmed by Sultanmurat).
 >
 > Timing: about 2 minutes. This resolves the opening question; pause and let it land.
 
@@ -340,6 +340,7 @@ The slides are designed for projection in a large room. They carry the main teac
 ### Slide 13: A Program You Can Read
 
 **Content on Slide:**
+- Subtitle: “Input, process, output, in nine short lines.” (The code on the slide has nine lines, not eleven.)
 ```python
 # Input
 price = 20.00
@@ -368,7 +369,7 @@ print("Total:", total)
 >
 > Expected output: Tip: 2.0 and Total: 22.0. The program has no indentation; it runs top to bottom.
 >
-> Study Guide link: `ch01-what-is-software(1).md`, “What every line does.”
+> Study Guide link: Study Guide Unit 1, Activity 1.2 (Predict, then break the tip program). The line-by-line table is in Chapter 1, “What every line does.”
 >
 > Timing: about 2 minutes.
 
@@ -404,7 +405,7 @@ print("Total:", total)
 >
 > Order matters: the same instructions can work or fail depending on where they appear.
 >
-> Study Guide link: `ch01-what-is-software(1).md`, “Try it yourself,” Exercise 5.
+> Study Guide link: Study Guide Unit 1, Activity 1.2, step 3 (move the line and predict). Chapter 1: “Try it yourself,” Exercise 5.
 >
 > Timing: about 2 minutes.
 
@@ -432,7 +433,7 @@ print("Total:", total)
 >
 > Timing: about 2 minutes. Give 30 seconds of pair thinking, then take answers by show of hands.
 >
-> Study Guide link: `ch01-what-is-software(1).md`, “Try it yourself,” Exercise 1.
+> Study Guide link: Chapter 1, “Try it yourself,” Exercise 1. Test Bank: Ch1-MC2 asks the same idea in a new form.
 
 ---
 
@@ -456,7 +457,7 @@ print("Total:", total)
 >
 > Timing: about 2 minutes. Vote item by item, then explain the browser case.
 >
-> Study Guide link: `ch01-what-is-software(1).md`, “Try it yourself,” Exercise 2.
+> Study Guide link: Chapter 1, “Try it yourself,” Exercise 2. Test Bank: Ch1-MC1 asks the same idea in a new form.
 
 ---
 
@@ -483,7 +484,7 @@ print("Total:", total)
 >
 > Timing: 2–3 minutes. Take answers by show of hands, then explain before moving on.
 >
-> Test Bank link: Q1–Q5 of “Check your understanding.”
+> These five questions are the “Check your understanding” questions of Chapter 1. For new practice, point to the Test Bank: Ch1-TF1 to Ch1-TF3 and Ch1-MC1 to Ch1-MC3 (file 504_Gateway_Time-out_TestBank_Chapter1_Jun.docx).
 
 ---
 
@@ -497,7 +498,9 @@ print("Total:", total)
 - Runtime: storage → memory → repeat the next instruction.
 - Layers: apps ask the OS; the OS uses the hardware.
 - One-line version: **Hardware is the instrument. Software is the music.**
+- Back to the start: the tap on Send needed an app, an operating system and a chip, and each result fed the next layer. (This answers the four questions of slide 2.)
 - Next: Chapter 2 — Programs, Algorithms & Decisions.
+- Footer line, exactly: **Study Guide: Unit 1 (Activities 1.1 and 1.2) · Test Bank: Ch1-TF1 to Ch1-MC3 · Video: Chapter 1 video [title to be confirmed]**
 
 **Visuals / Layout:**
 - Six summary cards.
@@ -509,9 +512,11 @@ print("Total:", total)
 >
 > One-line version: hardware is the instrument, software is the music.
 >
-> Next, Chapter 2 looks at programs, algorithms and decisions. The Study Guide contains the full “Try it yourself” exercises and the “Check your understanding” questions used as the Test Bank.
+> First answer the opening question: tapping Send needed an app, an operating system and a chip, and each result fed the next layer. Next, Chapter 2 looks at programs, algorithms and decisions. The Study Guide Unit 1 has two activities (trace a tap on Play, and predict then break the tip program). The Test Bank has six new questions for practice.
 >
-> Media credits: Figures 1.1 and 1.2 are from the Chapter 1 asset pack; the wording follows `ch01-what-is-software(1).md` V2.0.
+> Timing: about 1 minute.
+>
+> Media credits: Figures 1.1 and 1.2 are from the Chapter 1 asset pack (assets/ch01-how-software-runs.png and assets/ch01-tap-send-chain.png); the wording follows `ch01-what-is-software.md` V2.0.
 
 ---
 
@@ -523,8 +528,8 @@ print("Total:", total)
 | **Based on** | This slide plan and the 18-slide deck |
 | **Format** | Slide recording with captions; optional voiceover from presenter notes |
 | **Language** | English |
-| **Target Duration** | ~15 minutes |
-| **Status** | Draft |
+| **Target Duration** | ~15 minutes (a cut of the deck: the slide timings in class add up to about 33 minutes) |
+| **Status** | Draft. Open point for Sultanmurat and Jun: the team plan is 1 to 3 videos for the whole module, and the teacher wants a hook, a demo, a "pause and predict" moment and a conclusion. A plain recording of these slides repeats the deck. Decide whether this is Video 01 (overview) or only a practice recording. |
 
 ### Structure and Timing
 
