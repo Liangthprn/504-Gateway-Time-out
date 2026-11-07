@@ -1,17 +1,25 @@
 # Submission&Marks
 
-## Stage1 Due 24th Oct
-[✔️] Project plan & Task List | Mark:18/20
-[✔️] GitHub Repository & Markdown Content V1.0 | Mark:24/30
-[✔️] Project Log & Meeting Summaries | Mark:15/15
-[✔️] Personal log | Mark:15/15
-[✔️] Live Status Report (Due 30th Oct) | Mark:10/10
+## Stage 1 (due 24th Oct)
 
-##Stage2 Due 7th Nov
-[] Project Log & Meeting Summaries | Mark: /15
-[] Personal log | Mark: /15
-[] Markdown Content V2.0 | Mark: /30
-[✔️] Study Guide & Test Bank V 1.0 | Mark: /60
-[] PPT Slides V1.0 | Mark: /40
-[] VIdeo Tutorials V1.0 | Mark: /50
-[] Peer Review (Due 15th Nov) | Mark: /40
+| Done | Item | Due | Mark |
+| :---: | --- | --- | ---: |
+| ✔️ | Project plan & Task List | 24th Oct | 18/20 |
+| ✔️ | GitHub Repository & Markdown Content V1.0 | 24th Oct | 24/30 |
+| ✔️ | Project Log & Meeting Summaries | 24th Oct | 15/15 |
+| ✔️ | Personal log | 24th Oct | 15/15 |
+| ✔️ | Live Status Report | 30th Oct | 10/10 |
+| | **Total** | | **82/90** |
+
+## Stage 2 (due 7th Nov)
+
+| Done | Item | Due | Mark |
+| :---: | --- | --- | ---: |
+| | Project Log & Meeting Summaries | 7th Nov | /15 |
+| | Personal log | 7th Nov | /15 |
+| | Markdown Content V2.0 | 7th Nov | /30 |
+| ✔️ | Study Guide & Test Bank V1.0 | 7th Nov | /60 |
+| | PPT Slides V1.0 | 7th Nov | /40 |
+| | Video Tutorials V1.0 | 7th Nov | /50 |
+| | Peer Review | 15th Nov | /40 |
+| | **Total** | | **/250** |
