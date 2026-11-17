@@ -21,7 +21,7 @@
 | ✔️ | Study Guide & Test Bank V1.0 | 7th Nov | /60 |
 | ✔️ | PPT Slides V1.0 | 7th Nov | /40 |
 | ✔️ | Video Tutorials V1.0 | 7th Nov | /50 |
-| | Peer Review | 15th Nov | /40 |
+| ✔️ | Peer Review | 15th Nov | /40 |
 | | **Total** | | **/250** |
 
 ## Stage 3 (due 28th Nov)
