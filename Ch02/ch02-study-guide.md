@@ -35,10 +35,10 @@ After this unit you can:
 An algorithm is a list of clear steps that solves a problem, for example: "Get the age. If the age is under 18, the price is 5. Otherwise the price is 10. Show the price." You can write it in ordinary words. A **program** is the same steps written in a programming language (Python or C++ in this module) with exact spelling and layout, so that a computer can run it. One algorithm can become many programs.
 
 **2. A variable is a named box that keeps a value.**
-In Python, `age = 15` puts the value 15 in a box named `age`. In C++ you also write the type of the value: `int age = 15;` (`int` means a whole number). If you store a new value, the old one is replaced. The line `score = score + 10` works out the right side first (using the current value of `score`) and then stores the answer back in `score`.
+In Python, `age = 15` puts the value 15 in a box named `age`. In C++ you also write the type of the value: `int age = 15;` (`int` means a whole number). If you store a new value, the old one is replaced. The line `score = score + 10` works out the right side first (using the current value of `score`) and then stores the answer back in `score`. A variable must have a value before you use it. In Python, using a name that has no value yet stops the program with an error (a `NameError`), so the order of the lines matters. In C++ a variable created without a value holds an unpredictable leftover value, so always store a value first.
 
 **3. A decision tests a condition and picks one path.**
-A condition is a test that is either true or false, such as `age < 18`. In an if / else, exactly one of the two paths runs, never both. The path that does not run is skipped, and its lines change nothing.
+A condition is a test that is either true or false, such as `age < 18`. In an if / else, exactly one of the two paths runs, never both. The path that does not run is skipped, and its lines change nothing. Do not mix up the two equals signs: a single `=` **stores** a value, and a double `==` **compares** two values. Writing `=` where a comparison is needed is a common mistake. Python stops with a `SyntaxError`. In C++, `if (age = 18)` is allowed: it stores 18 in `age` and the condition counts as true, so the `if` path runs for every age. Write `if (age == 18)` to compare.
 
 **4. The boundary is where mistakes hide.**
 The boundary value is the exact number where the condition changes from true to false. For "under 18" it is 18. The signs `<` and `<=` give different results only at that number. To choose the sign, say the rule in words first: "under 18" means `< 18`; "18 or under" means `<= 18`; "over 18" means `> 18`; "18 or over" means `>= 18`.
@@ -366,11 +366,14 @@ Try these Test Bank questions after the activity that matches them. Look at the 
 
 | After | Test Bank questions |
 | --- | --- |
-| Key ideas 1 and 7 | Ch2-TF3, Ch2-MC3, Ch2-OE2 |
+| Key ideas 1 and 7 | Ch2-TF3, Ch2-MC3 |
+| Key idea 2 | Ch2-TF6 |
+| Key idea 3 | Ch2-TF4 |
 | Activity 2.2 | Ch2-MC1, Ch2-OE1, Ch2-TF1 |
 | Activity 2.1 | Ch2-MC2, Ch2-TF2, Ch2-TF5, Ch2-MC5 |
 | Activity 2.3 | Ch2-MC4, Ch2-MC6 |
-| Activity 2.4 | Ch2-TF4, Ch2-OE3 |
+| Activity 2.4 | Ch2-OE3 |
+| Activity 2.5 | Ch2-OE2 |
 
 ## Resources for this unit
 
