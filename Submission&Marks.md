@@ -15,10 +15,10 @@
 
 | Done | Item | Due | Mark |
 | :---: | --- | --- | ---: |
-| ✔️ | Project Log & Meeting Summaries | 7th Nov | /15 |
+| ✔️ | Project Log & Meeting Summaries | 7th Nov | 15/15 |
 | ✔️ | Personal log | 7th Nov | 15/15 |
-| ✔️ | Markdown Content V2.0 | 7th Nov | /30 |
-| ✔️ | Study Guide & Test Bank V1.0 | 7th Nov | /60 |
+| ✔️ | Markdown Content V2.0 | 7th Nov | 22/30 |
+| ✔️ | Study Guide & Test Bank V1.0 | 7th Nov | 42/60 |
 | ✔️ | PPT Slides V1.0 | 7th Nov | /40 |
 | ✔️ | Video Tutorials V1.0 | 7th Nov | /50 |
 | ✔️ | Peer Review | 15th Nov | /40 |
