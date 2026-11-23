@@ -50,7 +50,7 @@ Statuses are copied from the Stage 2 README. **Each owner must update their own 
 | Chapter | Owner (name + @GitHub username) | Status | Last updated | Reviewer (not the owner) |
 | --- | --- | --- | --- | --- |
 | Chapter 1: What Is Software? | Jun (@junhoong) | Needs review | 2026-11-05 | Elvina |
-| Chapter 2: Programs, Algorithms and Decisions | Liang (@Liangthprn) | Reviewed | 2026-11-05 | Meiji (and Elvina) |
+| Chapter 2: Programs, Algorithms and Decisions | Liang (@Liangthprn) | Needs review | 2026-11-23 | Meiji (and Elvina) |
 | Chapter 3: What Is Symbolic AI? | Odilbek (@Odil000) | Needs review | 2026-11-05 | Elvina |
 | Chapter 4: If-Then Rules and Reasoning | Meiji (@MeijiKJ) | Needs review | 2026-11-05 | Elvina |
 | Chapter 5: Expert Systems and Search | Sultanmurat (@sabdrakhmanov) | Reviewed | 2026-11-05 | Meiji |
