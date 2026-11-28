@@ -4,9 +4,9 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Sultanmurat (@sabdrakhmanov) |
-| Version | V2.0 |
-| Status | Needs review |
-| Last reviewed by | _not yet reviewed_ |
+| Version | V3.0 |
+| Status | Reviewed |
+| Last reviewed by | Meiji (@MeijiKJ), 2026-11-28, on the V3.0 version |
 
 ## Who this chapter is for
 
@@ -159,6 +159,77 @@ It is an eagle, because of R4:
 
 And if the user had asked **"Why?"** at step 3, when the system asked "has feathers?", the answer would be: *"I am trying to prove 'is a bird' (R1), because I need it to prove 'is a penguin' (R2)."*
 
+## Level-up: search and planning (the river-crossing puzzle)
+
+Backward chaining searches for a fix. A computer can also search for a **plan**. The idea: describe every possible **state** (a snapshot of the problem), list the **moves** that change one state into another, and try paths until you reach the goal state. All the states and the moves between them are called the **state space**.
+
+**The puzzle.** A farmer must take a wolf, a goat and a cabbage across a river. The boat carries the farmer and one item. Never leave the wolf with the goat, or the goat with the cabbage, when the farmer is on the other bank. A state can be written as four numbers (farmer, wolf, goat, cabbage), with 0 for the left bank and 1 for the right bank. The start is (0, 0, 0, 0) and the goal is (1, 1, 1, 1).
+
+```
+START (all on the left)
+  take wolf    -> goat eats cabbage  X  (dead end: a rule of the puzzle is broken)
+  take cabbage -> wolf eats goat     X  (dead end)
+  take goat    -> safe -> farmer returns alone -> ... 7 crossings in all
+```
+
+The computer drops the moves that break a rule and keeps the safe ones. **Breadth-first search (BFS)** tries all one-move paths, then all two-move paths, and so on, so the first solution it finds is a shortest one. **Depth-first search** follows one path as far as it goes, then backtracks. BFS is simple and finds shortest answers but may keep many paths in memory; depth-first search saves memory but may find a longer answer first.
+
+Search is not only for puzzles. In 1997 IBM's chess computer Deep Blue beat the world chess champion by searching through huge numbers of possible chess moves, far more than a person could ever look at. Try everything, then pick the best path: the same idea as the river puzzle, only much bigger.
+
+```python
+# search.py - solve the river-crossing puzzle by trying paths (breadth-first search).
+# A STATE is (farmer, wolf, goat, cabbage). 0 = left bank, 1 = right bank.
+
+NAMES = ["farmer", "wolf", "goat", "cabbage"]
+
+def safe(state):
+    farmer, wolf, goat, cabbage = state
+    if wolf == goat and farmer != goat:       # wolf eats goat
+        return False
+    if goat == cabbage and farmer != goat:    # goat eats cabbage
+        return False
+    return True
+
+def next_states(state):
+    farmer = state[0]
+    result = []
+    for item in [0, 1, 2, 3]:                 # 0 = cross alone, 1 = wolf, 2 = goat, 3 = cabbage
+        if item != 0 and state[item] != farmer:
+            continue                          # that item is on the other bank
+        new = list(state)
+        new[0] = 1 - farmer                   # the farmer crosses
+        if item != 0:
+            new[item] = 1 - farmer            # the item crosses with him
+        new = tuple(new)
+        if safe(new):
+            result.append((item, new))
+    return result
+```
+
+The rest of the program keeps a list of paths (`queue`), always extends the shortest path first, and keeps a list `seen` of visited states so that the search never goes round in circles. The full file is `search.py` in the Supporting Files of the Study Guide. Its output:
+
+```
+Solved in 7 crossings after trying 10 paths:
+  1 : farmer crosses to the right bank with goat
+  2 : farmer crosses to the left bank with nothing
+  3 : farmer crosses to the right bank with wolf
+  4 : farmer crosses to the left bank with goat
+  5 : farmer crosses to the right bank with cabbage
+  6 : farmer crosses to the left bank with nothing
+  7 : farmer crosses to the right bank with goat
+```
+
+### Activity 5.4: River crossing, let the computer search (level-up)
+
+| Part | What to do |
+| --- | --- |
+| Goal | Describe a puzzle as states and moves, and see that a search finds a plan and drops dead ends. |
+| Preparation | Read this section. Python is optional: follow the printed output. |
+| Task | 1. Without running anything: why can the farmer not start by taking the wolf or the cabbage? 2. Is it possible to solve the puzzle in fewer than 7 crossings? Say yes or no and why. 3. Trace the printed solution on paper: after each crossing write what is on the left bank and what is on the right bank, and check that no step breaks a rule. |
+| Observation | Your two predictions and your left/right table for the 7 crossings. |
+| Reflection | Which move is the "surprising" one that most people miss? (Look at crossing 4.) |
+| Feedback | Taking the wolf leaves goat and cabbage alone: the goat eats the cabbage. Taking the cabbage leaves wolf and goat: the wolf eats the goat. No: 7 crossings is the shortest, which is what breadth-first search reports. Bringing the goat back on crossing 4 is the surprising move. After crossing 1: left wolf, cabbage; right farmer, goat. After 2: left farmer, wolf, cabbage; right goat. After 3: left cabbage; right farmer, wolf, goat. After 4: left farmer, goat, cabbage; right wolf. After 5: left goat; right farmer, wolf, cabbage. After 6: left farmer, goat; right wolf, cabbage. After 7: left nothing; right everyone. |
+
 ## Try it yourself (activity)
 
 Use rules R1 to R4 and the goals in the order **is a penguin, is an eagle**, as in the worked example.
@@ -276,6 +347,15 @@ No. Like the engine in Chapter 4, it matches symbols (text) to rules. It does no
 **Where do the rules come from?**
 From domain experts, written down by knowledge engineers. This takes a long time, and experts often find it hard to put what they know into exact rules. Chapter 6 looks at this limit.
 
+## Where this chapter is used
+
+| Resource | Where |
+| --- | --- |
+| Study Guide | Unit 5 (Missions 5.1 and 5.2 trace backward chaining with the help desk; Mission 5.3 is the river-crossing search, Activity 5.4 here) |
+| Test Bank | Ch5-TF1 to Ch5-TF7, Ch5-MC1 to Ch5-MC6 and Ch5-OE1 to Ch5-OE2 (Test Bank Final V2.0) |
+| Slides | The Chapter 5 deck |
+| Video | No video of its own yet |
+
 ## Summary
 
 - An expert system puts a rule engine inside a larger program. Its parts are the knowledge base, the inference engine, the user interface and the explanation.
@@ -286,6 +366,7 @@ From domain experts, written down by knowledge engineers. This takes a long time
 - The system remembers what it already knows, so it never asks the same question twice.
 - MYCIN was a real expert system that searched backward and could explain why it asked a question and how it reached a conclusion.
 - The system can only find answers its rules cover.
+- A search describes a problem as states and moves. Breadth-first search finds a shortest plan; depth-first search follows one path and backtracks. Dead ends are dropped, and a list of visited states stops endless loops.
 
 ## What next
 
