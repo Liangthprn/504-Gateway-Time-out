@@ -4,9 +4,9 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Loh Jun Hoong (@junhoong) |
-| Version | V2.0 |
+| Version | V3.0 |
 | Status | Reviewed |
-| Last reviewed by | Elvina (bnelvina-ai) |
+| Last reviewed by | Meiji (@MeijiKJ), 2026-11-28, on the V3.0 version |
 
 ## Who this chapter is for
 
@@ -105,6 +105,79 @@ Both are needed. The difference is what each one is, and how you change it.
 
 A useful test: if you can drop it on your foot, it is hardware.
 
+## Level-up: languages, translators and machine code
+
+A computer's processor (CPU) understands only **machine code**: long lists of numbers. Nobody enjoys writing those, so people invented programming languages that look more like human words, and **translators** that turn them into machine code. The ideas of this chapter still hold at this lower level: a program is an ordered list of instructions, and the data is kept separate from the instructions.
+
+Instructions on cards are older than computers. In the 1800s a loom read holes punched in cards to decide which threads to lift: the same idea as a program, a list of simple instructions that a machine follows without thinking. Early computers were programmed the same way, with one punched card for every program line, so one typing mistake meant punching a new card.
+
+### Compiler and interpreter
+
+| | Compiler (for example C) | Interpreter (for example Python) |
+| --- | --- | --- |
+| What it does | Translates the whole program into machine code first, then you run the result | Reads and runs the program step by step |
+| Good for | Programs that must run fast | Trying things out and fixing them quickly |
+| Usual cost | You must compile again after every change | Usually slower to run |
+
+(Real Python mixes both ideas inside, but this picture is enough for a beginner.)
+
+```
+You write                 A TRANSLATOR                 MACHINE CODE
+Python / C / JavaScript -> interpreter or compiler  -> numbers the CPU can run
+```
+
+### Why are there so many languages?
+
+No language is best at everything. Each one is a trade-off between easy to read, fast to run and good at one kind of job.
+
+| Language | Typical use | Why people choose it |
+| --- | --- | --- |
+| Python | Learning, data, AI, quick scripts | Short, readable lines. Great for beginners. |
+| C / C++ | Operating systems, games, devices | Very fast and close to the hardware, but easier to make serious mistakes. |
+| JavaScript | Web pages in your browser | It is the language every browser can run. |
+| SQL | Asking questions of databases | Made for one job: finding and changing stored data. |
+| Prolog | Facts and rules (Symbolic AI) | You state what is true, the system finds the answers (Chapter 4). |
+
+Three words to keep apart: **source code** is what a person writes, **machine code** is what the CPU runs, and **assembly language** is machine code written with short names such as `ADD` instead of raw numbers.
+
+### The Little Man Computer
+
+The Little Man Computer (LMC) is a pretend computer with a tiny CPU, 100 memory boxes and a handful of instructions. It is a safe way to see what a program looks like one level below Python. This program reads two numbers and prints their sum:
+
+```
+INP
+STA FIRST
+INP
+ADD FIRST
+OUT
+HLT
+FIRST DAT
+```
+
+| Instruction | What it does | Accumulator after it (typing 7, then 5) |
+| --- | --- | --- |
+| `INP` | Waits for a number you type and puts it in the accumulator (the CPU's one working box) | 7 |
+| `STA FIRST` | Copies the accumulator into the memory box named FIRST | 7 |
+| `INP` | Waits for the second number; it replaces what was in the accumulator | 5 |
+| `ADD FIRST` | Adds the box FIRST to the accumulator | 12 |
+| `OUT` | Shows the accumulator | 12 (shown) |
+| `HLT` | Stops | |
+
+`FIRST DAT` reserves a memory box named FIRST for data. The first number must be saved before the second `INP`, because the second `INP` overwrites the accumulator. This is the same rule as in the tip program: order matters, and data lives in named places.
+
+### Activity 1.6: Run the Little Man Computer (level-up)
+
+| Part | What to do |
+| --- | --- |
+| Goal | See that every program ends up as simple fetch-and-calculate steps. |
+| Preparation | Read this section. Open the free simulator by Peter Higginson at `peterhigginson.co.uk/lmc` (no install). Without internet, use the table above and the answer below. |
+| Task | 1. Predict the output if you type 7 and then 5. Which instruction waits for a number? Which one shows the result? 2. Paste the program into the code area, press ASSEMBLE INTO RAM, then RUN, and type 7 and 5. 3. Change `ADD FIRST` to `SUB FIRST`. Predict, then run with 7 and 5. 4. Say in one sentence what `FIRST DAT` does. |
+| Observation | A small table: instruction, what it did, accumulator after it. Mark where your prediction was wrong. |
+| Reflection | Which two ideas from this chapter appear here again? Why must the first number be stored before the second is read? |
+| Feedback | The output is 12. With `SUB FIRST` the accumulator holds 5 when SUB runs, so the result is 5 − 7 = −2. `FIRST DAT` reserves a named memory box for data. |
+
+**Check yourself.** (1) Which runs on the CPU: Python source code or machine code? (Machine code. Python must first be translated.) (2) Which translator turns the whole program into machine code before it runs? (A compiler.) (3) Why does almost nobody write assembly for everyday work? (It is slow to write and easy to get wrong, but seeing it once shows what every language is turned into.)
+
 ## Try it yourself (activity)
 
 **Exercise 1.** Sort these into hardware or software: keyboard, web browser, battery, Android, spreadsheet app, Wi-Fi chip, touchscreen, photo editing app.
@@ -119,7 +192,7 @@ A useful test: if you can drop it on your foot, it is hardware.
 
 *Hint:* Copy the layout of the worked example table. The result of one step is what the next step needs.
 
-**Exercise 4 (run the code).** Run the Python program below (see "How to run it"). Then change the price to `50.00` and the tip to `20`. Predict the output before you run it.
+**Exercise 4 (run the code).** Run the Python program below (see "How to run it"). Then change the data only: set `price` to `50.00` and `tip_percent` to `20`, and do not touch any other line. Predict the output before you run it.
 
 **Exercise 5 (think, then run).** In the program, move the line `total = price + tip` so that it comes **before** the line `tip = price * tip_percent / 100`. Predict what will happen. Then run it to check.
 
@@ -227,6 +300,15 @@ Not in the way a person does. It carries them out exactly as written. It does no
 **Is AI software?**
 Yes. AI systems are programs too. The rest of this module looks at one kind, Symbolic AI, which stores knowledge as rules.
 
+## Where this chapter is used
+
+| Resource | Where |
+| --- | --- |
+| Study Guide | Unit 1 of the Study Guide (Final V2.0): Mission 1.1 (layers), Mission 1.2 (tip.py and tip_broken.py), and Mission 1.3, which is the Little Man Computer level-up (Activity 1.6 here) |
+| Test Bank | Ch1-TF1 to Ch1-TF7, Ch1-MC1 to Ch1-MC6 and Ch1-OE1 (Test Bank Final V2.0) |
+| Slides | The Chapter 1 deck |
+| Video | Video 1 |
+
 ## Summary
 
 - Hardware is the physical parts. Software is the instructions and files that tell the hardware what to do.
@@ -235,6 +317,8 @@ Yes. AI systems are programs too. The rest of this module looks at one kind, Sym
 - Application software helps you do tasks. System software, mainly the operating system, manages the hardware.
 - When you run an app, the computer copies it from storage into memory and repeats: take the next instruction, carry it out.
 - Software usually works in layers. The app asks the operating system, and the operating system uses the hardware.
+- Every language needs a translator to machine code, the only thing the CPU runs. A compiler translates the whole program first; an interpreter reads and runs it step by step.
+- Assembly language is machine code written with short names. The Little Man Computer shows that the same two ideas hold at that level: instructions run in order and data lives in named places.
 
 ## What next
 
