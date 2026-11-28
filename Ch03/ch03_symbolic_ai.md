@@ -4,9 +4,9 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Odilbek (@Odil000) |
-| Version | V2.0 |
+| Version | V3.0 |
 | Status | Reviewed |
-| Last reviewed by | Elvina (bnelvina-ai), 2026-07-11 |
+| Last reviewed by | Meiji (@MeijiKJ), 2026-11-28, on the V3.0 version |
 
 ## Who this chapter is for
 
@@ -150,6 +150,64 @@ Let's build a tiny system that recommends what to wear based on weather conditio
 
 Notice that R4 could not fire in Round 1, because "wear a coat" was not yet a fact. It fired in Round 2, after R1 added that fact. This is called **chaining**: one rule's conclusion becomes another rule's condition. You will practise it more in Chapter 4.
 
+## Level-up: knowledge webs and logic (AND, OR, NOT)
+
+Symbolic AI needs two things: a way to store knowledge and a way to reason with it. So far you used facts and if-then rules. Two more tools are very common.
+
+### A. Semantic network: knowledge as a web
+
+A **semantic network** draws things as dots and the links between them as labelled arrows. Arrows such as *is a* let a fact be **inherited**: if a robin is a bird and birds have wings, then a robin has wings, without writing it again.
+
+```
+                 animal
+          is a /        \ is a
+   (has wings) bird      fish (has gills)
+        is a /   \ is a     \ is a
+         robin   penguin     salmon
+```
+
+"Robin has wings" is inherited from *bird*. Be careful: the penguin also inherits "has wings" and the web does not know the real-world exceptions. This is the same limit as in Chapter 6: the web knows only what was written into it.
+
+### B. Logic: AND, OR, NOT
+
+Rule conditions are combined with three small words. **AND** is true only if both sides are true. **OR** is true if at least one side is true. **NOT** flips true and false. A **truth table** lists every possible situation, so you can check that a rule has no surprises. The rule below gives the student price to a visitor with a card who is a student or a senior:
+
+```python
+# truth_table.py - list EVERY possible situation for one rule.
+# Rule: a visitor gets the student price IF has_card AND (is_student OR is_senior)
+
+print("has_card is_student is_senior | student price?")
+for has_card in [False, True]:              # try both values of has_card
+    for is_student in [False, True]:        # for each, try both values of is_student
+        for is_senior in [False, True]:     # and both values of is_senior
+            price_ok = has_card and (is_student or is_senior)
+            print(str(has_card).ljust(9), str(is_student).ljust(11), str(is_senior).ljust(9), "|", price_ok)
+```
+
+| has_card | is_student | is_senior | student price? |
+| --- | --- | --- | --- |
+| False | False | False | False |
+| False | False | True | False |
+| False | True | False | False |
+| False | True | True | False |
+| True | False | False | False |
+| True | False | True | True |
+| True | True | False | True |
+| True | True | True | True |
+
+In everyday English "or" often means one or the other, not both. In logic, OR is true when both are true as well (last row). Notice the size of the table: 3 yes/no facts give 2 × 2 × 2 = 8 rows. Every new fact doubles it. Chapter 6 comes back to this as combinatorial explosion.
+
+### Activity 3.4: Webs and truth tables (level-up)
+
+| Part | What to do |
+| --- | --- |
+| Goal | Use a semantic network to infer facts, and a truth table to test a rule against every situation. |
+| Preparation | Read this section. Python is optional: use the table above to check. |
+| Task | Part A. Using the web above, write the facts you can infer about a salmon and about a robin that are not drawn next to them. Part B. Predict the last column for the rows (has_card = True, student = True, senior = False) and (has_card = False, student = True, senior = True), then run `truth_table.py`. Part C. Change the rule to `has_card and not is_student`. Predict how many rows print True, then run it. |
+| Observation | The inferred facts, your two predictions, and your count of True rows after the change. |
+| Reflection | Which situation did you not think of before the table forced you to list it? |
+| Feedback | Salmon: it is a fish, so it has gills; it is an animal. Robin: it is a bird, so it has wings; it is an animal. Row (True, True, False): True and (True or False) = True. Row (False, True, True): False, because AND needs both sides. With `has_card and not is_student` exactly 2 of the 8 rows are True (has_card True, is_student False, senior either). |
+
 ## Try it yourself (activity)
 
 **Exercise 1 (think first).** You are building a Symbolic AI system to recommend books. Write three if-then rules using these facts: "likes mystery", "likes short books", "has read author before", "prefers happy endings".
@@ -216,6 +274,15 @@ The term was introduced to separate the traditional Symbolic AI approach from ne
 **What if my rules contradict each other?**
 Then the system can give two answers that cannot both be right. Chapter 4 mentions what happens when two rules want to fire at once, and Chapter 7 shows a conflict in a loan example.
 
+## Where this chapter is used
+
+| Resource | Where |
+| --- | --- |
+| Study Guide | Unit 3 (Missions 3.1 and 3.2 use the Rule Lab; Mission 3.3 is the knowledge-web and truth-table level-up, Activity 3.4 here) |
+| Test Bank | Ch3-TF1 to Ch3-TF7, Ch3-MC1 to Ch3-MC6 and Ch3-OE1 (Test Bank Final V2.0) |
+| Slides | The Chapter 3 deck |
+| Video | No video of its own (the ideas are recapped in Video 3) |
+
 ## Summary
 
 - Symbolic AI stores knowledge as **symbols** (readable text) in a **knowledge base** of **facts** and **rules**.
@@ -224,6 +291,8 @@ Then the system can give two answers that cannot both be right. Chapter 4 mentio
 - Main strengths: **transparency** and **explainability**.
 - Main limitation: people must write the rules, and the system does not learn from data by itself.
 - Connectionist AI is the other main approach: it learns patterns from data but is often hard to explain.
+- A semantic network stores knowledge as dots and labelled arrows, and facts are inherited along "is a" links.
+- AND needs both sides, OR needs at least one, NOT flips. A truth table lists every situation: n yes/no facts give 2ⁿ rows.
 
 ## What next
 
