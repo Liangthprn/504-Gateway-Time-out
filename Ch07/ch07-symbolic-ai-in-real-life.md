@@ -4,9 +4,9 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Elvina (@bnelvina-ai) |
-| Version | V2.0 |
-| Status | Needs review |
-| Last reviewed by | Meiji (@MeijiKJ), 2026-11-05 |
+| Version | V3.0 |
+| Status | Reviewed |
+| Last reviewed by | Meiji (@MeijiKJ), 2026-11-28, on the V3.0 version |
 
 ## Who this chapter is for
 
@@ -360,6 +360,45 @@ This is what **brittle** means: the bot works for messages its rules were design
 
 **Misunderstanding to avoid.** "A chatbot that answers sensibly understands me." A rule-based bot understands nothing. It only matches symbols (text) and returns prepared text. Its apparent intelligence comes from the people who wrote the rules.
 
+## Level-up: the ELIZA effect
+
+The chatbot case above showed that a keyword bot matches text and does not understand. **ELIZA** (Joseph Weizenbaum, MIT, 1966) is one of the earliest chatbots and the clearest example. It acted like a therapist by finding keyword patterns in what you typed and turning your own words back into a question. It understands nothing, yet many users felt it did. People call this the **ELIZA effect**: we tend to read understanding into a program that only matches and rearranges text.
+
+| ELIZA idea | In the small program `eliza_mini.py` |
+| --- | --- |
+| Find a keyword pattern | `(r"i am (.*)", ...)` |
+| Reuse the user's words | `{0}` is filled in with what followed "I am" |
+| Swap I ↔ you, my ↔ your | the `REFLECT` dictionary |
+| Nothing matches → safe reply | `FALLBACK = "Please go on."` |
+
+A run of the small program shows both the trick and the limit:
+
+```
+You:  I need a holiday
+Bot:  Why do you need a holiday?
+You:  I am worried about my exam
+Bot:  How long have you been worried about your exam?
+You:  My robot keeps freezing
+Bot:  Tell me more about your robot keeps freezing.
+You:  The weather is nice
+Bot:  Please go on.
+You:  I feel the same as my friend
+Bot:  Why do you feel the same as your friend?
+```
+
+The third reply copies the words without understanding them ("your robot keeps freezing" is not a thing). The fourth is the stock fallback because no pattern matched. Both are the brittleness and the missing understanding that Chapter 6 describes. This is also why a bank or a hospital that uses a chatbot must hand over to a person when no rule fits (the safe default).
+
+### Activity 7.5: Talk to ELIZA and break it (level-up)
+
+| Part | What to do |
+| --- | --- |
+| Goal | See a historic rule-based chatbot work, and find where keyword matching stops understanding. |
+| Preparation | Open `masswerk.at/elizabot` and follow the link to the ELIZA-Terminal (no account). Do not type private or sensitive information: it is a public web page. Without internet, run `eliza_mini.py` and change its rules. |
+| Task | 1. Predict what a keyword bot says to "I am tired of exams" and to "The weather is nice". 2. Type five sentences: one starting with "I am", one with "I feel", one mentioning your mother, one about the weather, one nonsense sentence. 3. For each reply decide: a rearranged copy of your words, a stock phrase such as "Please go on", or something else. 4. Write one message that ELIZA answers in a way that makes no sense, and say which limit from Chapter 6 you found. |
+| Observation | A table with five rows: what you typed, ELIZA's reply, type of reply, and your "break it" message. |
+| Reflection | Did you ever feel for a moment that ELIZA understood you? What does that say about how easily we read meaning into text? |
+| Feedback | An ELIZA-style rule turns "I am tired of exams" into a question such as "How long have you been tired of exams?". For "The weather is nice" no pattern matches, so you get a stock reply like "Please go on." Good "break it" messages use the word of a rule in another meaning, or are a very long unusual sentence that only matches the fallback. They show brittleness and the lack of understanding. Online versions differ, so judge by type of reply. |
+
 ## Try it yourself (activity)
 
 **Exercise 1 (compare approaches).** For each task, decide whether a rule-based approach, a learning-based approach, or a mixture fits best, and give one reason.
@@ -537,6 +576,15 @@ No. It only changes when a person edits its rules.
 **What if two rules want to fire at once?**
 In this simple engine both fire in the same round. That is fine when they give different facts, as R1 and R5 in Exercise 2. It becomes a problem when the conclusions conflict (Exercise 3). Real systems may have extra tools to choose between rules.
 
+## Where this chapter is used
+
+| Resource | Where |
+| --- | --- |
+| Study Guide | Unit 7 (Mission 7.1 loan gap and conflict, Mission 7.2 chatbot fix; Mission 7.3 is the ELIZA level-up, Activity 7.5 here) |
+| Test Bank | Ch7-TF1 to Ch7-TF7, Ch7-MC1 to Ch7-MC6 and Ch7-OE1 to Ch7-OE2 (Test Bank Final V2.0) |
+| Slides | The Chapter 7 deck |
+| Video | No video of its own yet |
+
 ## Summary
 
 - Rule-based systems store knowledge as facts and rules and reason by forward chaining, round by round (Chapter 4).
@@ -547,6 +595,7 @@ In this simple engine both fire in the same round. That is fine when they give d
 - Rule-based chatbots match keywords and return prepared answers. They do not understand the message, and keywords that are too broad cause wrong answers.
 - Typical problems in rule sets are gaps (no rule applies), conflicts (rules disagree), and rules that are too broad.
 - Rules fit clear, stable, written knowledge where decisions must be explained. Learning fits messy input. Many real systems use both.
+- ELIZA only matches and rearranges text, yet people feel it understands: the ELIZA effect. Safe systems hand over to a person when no rule fits.
 
 ## What next
 
