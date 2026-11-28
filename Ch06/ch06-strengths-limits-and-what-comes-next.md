@@ -4,9 +4,9 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Arna (@arnabukenova) |
-| Version | V2.0 |
-| Status | Needs review |
-| Last reviewed by | Not yet reviewed (reviewer: Meiji (@MeijiKJ)) |
+| Version | V3.0 |
+| Status | Reviewed |
+| Last reviewed by | Meiji (@MeijiKJ), 2026-11-28, on the V3.0 version |
 
 ## Who this chapter is for
 
@@ -302,6 +302,40 @@ The split of jobs is the point. The learning part is good at the thing rules can
 
 **Try it yourself.** Exercise 5.
 
+## Level-up: hand-made rules versus learning from data
+
+The other big family of AI does not use hand-written rules. A **neural network** (a kind of machine learning) learns patterns from many examples. The section "Symbolic AI and machine learning, side by side" compared the two. Here is the same comparison as one table, followed by an experiment you can run yourself.
+
+| Question | Symbolic AI (rules) | Machine learning (networks) |
+| --- | --- | --- |
+| Where does the knowledge come from? | A person writes it as facts and rules | The system finds patterns in lots of example data |
+| Can it explain a decision? | Yes: it can show which rules fired | Usually hard to explain |
+| What if there is no data? | Still works: experts can write rules | Struggles: needs many examples |
+| What if the input is messy (photos, speech)? | Brittle: exact symbols needed | Often much better |
+| Typical weakness | Gaps and the knowledge-acquisition bottleneck | Mistakes with no clear reason; needs data and computing power |
+
+**Hybrid (neurosymbolic) AI** joins them: a network perceives (reads the scan, hears the words) and rules reason and explain. The plant-care example above shows this pattern.
+
+### The experiment: a circle inside a ring
+
+The TensorFlow Playground (`playground.tensorflow.org`, free, runs in the browser, from Google) lets you train a tiny neural network and watch it learn. Use the dataset with a circle of one colour inside a ring of the other. A straight line cannot separate the two colours, because a circle needs a curved boundary. Two ways to solve the problem:
+
+1. **A person adds a helpful feature (like a hand-written rule).** Switch on the extra features X₁² and X₂². Their sum is the squared distance from the middle, which is exactly what "inside the circle" depends on. The loss falls close to 0 quickly because a person supplied the key idea.
+2. **The network learns it by itself.** Switch the squares off and add one hidden layer with 4 neurons. The network usually finds the circle, but it needs some training steps, and the result can differ from run to run because training starts with random numbers.
+
+The first way is easy to explain but needs the right idea. The second needs less human effort but needs training and is harder to explain. A hybrid keeps the best of both.
+
+### Activity 6.4: Hand-made rules versus learning (level-up)
+
+| Part | What to do |
+| --- | --- |
+| Goal | See one problem solved two ways: by a human adding a helpful feature, and by a network learning on its own. |
+| Preparation | Read this section. Open the Playground (no account). Without internet, read the Feedback and compare the two approaches. |
+| Task | 1. Choose the circle dataset with features X₁ and X₂ only and no hidden layers. Predict: can one straight line separate the two colours? 2. Press Play for about a minute and watch the test loss. 3. Switch on X₁² and X₂² and press Play again. 4. Switch them off, add one hidden layer with 4 neurons and press Play. 5. Compare in two sentences which approach needed a person's idea and which needed training time. |
+| Observation | A table: setting (features / hidden layers), test loss after about a minute, did it separate the circle? |
+| Reflection | Which setting is closest to Symbolic AI? Which is closest to machine learning? What did each cost (human effort, or training time)? |
+| Feedback | No: a straight line cannot enclose a circle. With only X₁ and X₂ and no hidden layer the loss stays high. With X₁² and X₂² added it falls close to 0 quickly. With a hidden layer of 4 neurons the network usually learns the circle but needs training steps. Exact loss numbers vary, so compare trends, not numbers. |
+
 ## Try it yourself (activity)
 
 **Exercise 1 (trace the explanation).** Use the two ticket rules from Worked example 1. Goal: practise reading a rule chain and writing the explanation a system would give. Preparation: pen and paper.
@@ -428,6 +462,15 @@ Yes. AlphaGeometry (Trinh et al., 2024) is a published example. Our plant-care p
 **Can a rule-based system learn from its mistakes?**
 No. It changes only when a person edits its rules.
 
+## Where this chapter is used
+
+| Resource | Where |
+| --- | --- |
+| Study Guide | Unit 6 (Missions 6.1 and 6.2 find gaps and closed-world errors; Mission 6.3 is the TensorFlow Playground level-up, Activity 6.4 here) |
+| Test Bank | Ch6-TF1 to Ch6-TF7, Ch6-MC1 to Ch6-MC6 and Ch6-OE1 to Ch6-OE2 (Test Bank Final V2.0) |
+| Slides | The Chapter 6 deck |
+| Video | No video of its own yet |
+
 ## Summary
 
 - Strengths of Symbolic AI: it can explain itself, it needs no training data, and it is easy to correct and to check.
@@ -435,6 +478,7 @@ No. It changes only when a person edits its rules.
 - A rule base treats what it has not been told as not the case (closed-world assumption), so `False` can mean "not in my facts".
 - Machine learning and Symbolic AI have different strengths: learning is good at perception, rules are good at checkable reasoning.
 - Hybrid (neurosymbolic) AI combines a learned perception part with a symbolic reasoning part.
+- Rules are written by people and can explain; networks learn from data and are hard to explain. A person can add a helpful feature by hand (X₁², X₂²) or a network can learn it, at the cost of training time.
 
 ## What next
 
