@@ -5,8 +5,8 @@
 | Module | Software & Symbolic AI |
 | Owner | Liang (@Liangthprn) |
 | Version | V3.0 |
-| Status | Needs review (the V3.0 edits are waiting for a new review) |
-| Last reviewed by | Elvina (@bnelvina-ai), 2026-11-07, on the V2.0 version |
+| Status | Reviewed |
+| Last reviewed by | Meiji (@MeijiKJ), 2026-11-28, on the V3.0 version |
 
 ## Who this chapter is for
 
@@ -132,7 +132,7 @@ if (age < 18) {
 
 Python uses a colon and indentation to mark the paths. C++ uses curly braces and ends each statement with a semicolon `;`. (C++ programmers also indent, to make the code readable, but the computer relies on the braces.)
 
-![Flowchart of the ticket price decision: start, store age = 15, ask whether age is less than 18, follow the true path to price = 5 or the false path to price = 10, then show the price.](ch02-if-else.png)
+![Flowchart of the ticket price decision: start, store age = 15, ask whether age is less than 18, follow the true path to price = 5 or the false path to price = 10, then show the price.](../assets/ch02-if-else.png)
 
 *Figure 2.1. An if / else decision as a flowchart. Read it from the top. The yellow diamond is the condition. The program follows the TRUE arrow or the FALSE arrow, never both. Then the two paths meet again and the program carries on.*
 
@@ -342,9 +342,54 @@ The bug is the sign. "Under 18" does not include 18, so the condition must be `a
 
 (The exact wording of an error message depends on your Python or compiler version.)
 
+## Level-up: planning with flowcharts and pseudocode
+
+Before writing code, programmers often plan. Two popular plans are the **flowchart** (a picture of the steps and decisions) and **pseudocode** (steps written in plain English with code-like layout). Both describe an **algorithm**, a step-by-step way to solve a problem. The same algorithm can then be written as a program in any language, such as Python or C++.
+
+In a flowchart a rectangle is a step, a diamond is a yes/no decision, and an arrow shows the order. The flowchart of the drink program:
+
+```
+START: read temperature
+        |
+        v
+  temperature >= 25 ?
+   NO /          \ YES
+     v            v
+drink = hot tea   drink = iced tea
+        \          /
+         v        v
+        PRINT the drink
+              |
+             END
+```
+
+The same algorithm as pseudocode and as a program, line by line:
+
+| Plan (pseudocode) | Program (Python) |
+| --- | --- |
+| `READ temperature` | `temperature = 28` |
+| `IF temperature is 25 or more` / `drink is iced tea` | `if temperature >= 25:` / `drink = "iced tea"` |
+| `OTHERWISE drink is hot tea` | `else:` / `drink = "hot tea"` |
+| `SHOW the drink` | `print("Drink:", drink)` |
+
+**Common mix-up.** A flowchart is not a program: a computer cannot run it. It is a plan for people. The program is what the computer runs. Both describe the same algorithm.
+
+**Why plan first?** A chart lets you test the boundary before any code exists. Follow the arrows with the values on either side of the edge (for 25: 24 and 25). If a value reaches the wrong box, the plan has a bug, and a plan is cheaper to fix than a program.
+
+### Activity 2.6: Plan before you code (level-up)
+
+| Part | What to do |
+| --- | --- |
+| Goal | Show the same algorithm as a flowchart, as pseudocode and as a program, and use the chart to test boundary values. |
+| Preparation | Paper and pencil. Read this section and "More than two paths". No computer needed. |
+| Task | The ticket machine charges 5 for visitors under 18 and 10 for everyone else. 1. Draw the flowchart: a START, one diamond, two result boxes, an END. 2. Write the pseudocode in five lines and match each line with a line of the ticket program. 3. Follow the arrows with the ages 17, 18 and 5. Which result box does each age reach? 4. Add a second diamond so that visitors aged 65 or more pay 3. Where do you put it so that a 70-year-old reaches it? |
+| Observation | Your flowchart (photo or sketch) and a table: age, route you followed, price for 17, 18 and 5. |
+| Reflection | Which age was the easiest to get wrong, and why? What does that tell you about testing at the boundary? |
+| Feedback | 17 → `age < 18` is YES → 5. 18 → NO → 10 (18 is not smaller than 18). 5 → YES → 5. One correct design: first diamond `age < 18` (YES → 5); on the NO branch a second diamond `age >= 65` (YES → 3, NO → 10). A 70-year-old fails the first diamond and reaches the second, so pays 3. Putting the 65+ test first also works, as long as every age reaches exactly one price. |
+
 ## Try it yourself (activities)
 
-Each activity has the same parts: **Goal** (what you will be able to do), **Preparation** (what to read and bring), **Task** (what to do), **Observation** (what to write down), **Reflection** (what to think about) and **Feedback** (how to check yourself). Unit 2 of the Study Guide has the same five activities with the same numbers. Do them with paper first. Running the code is optional.
+Each activity has the same parts: **Goal** (what you will be able to do), **Preparation** (what to read and bring), **Task** (what to do), **Observation** (what to write down), **Reflection** (what to think about) and **Feedback** (how to check yourself). Unit 2 of the Study Guide (Final V2.0) has three missions. Mission 2.1 traces the ticket machine and Mission 2.2 is the hot-or-iced drink program; they match Activities 2.1 and 2.3 here. Mission 2.3 plans the ticket program as a flowchart (guide Section 2.6, Level-up: flowcharts and pseudocode). Activities 2.2, 2.4 and 2.5 are extra practice that appear only in this chapter. Do them with paper first. Running the code is optional.
 
 ### Activity 2.1: Trace the ticket machine at the boundary
 
@@ -673,8 +718,8 @@ It is related. An if / else decision is the starting idea for the if-then rules 
 
 | Resource | Where |
 | --- | --- |
-| Study Guide | Unit 2 (it has the same Activities 2.1 to 2.5) |
-| Test Bank | Ch2-TF1 to Ch2-TF3, Ch2-MC1 to Ch2-MC3, Ch2-OE1 and Ch2-OE2 |
+| Study Guide | Unit 2, Final V2.0 (Missions 2.1 and 2.2 match Activities 2.1 and 2.3 here; Mission 2.3 is the flowchart level-up, Activity 2.6 here) |
+| Test Bank | Ch2-TF1 to Ch2-TF7, Ch2-MC1 to Ch2-MC6 and Ch2-OE1 (Test Bank Final V2.0) |
 | Slides | The Chapter 2 deck |
 | Video | The Chapters 1 and 2 video |
 
@@ -689,6 +734,7 @@ It is related. An if / else decision is the starting idea for the if-then rules 
 - To trace a program, follow it line by line and write down what each variable holds.
 - `=` stores a value. `==` compares two values.
 - Python and C++ write the same ideas differently: Python uses a colon and indentation, C++ uses brackets, curly braces and semicolons, and it asks for the type of every variable.
+- A flowchart and pseudocode are plans for people. They describe the same algorithm as the program, and a chart lets you test boundary values before any code exists.
 
 ## What next
 
