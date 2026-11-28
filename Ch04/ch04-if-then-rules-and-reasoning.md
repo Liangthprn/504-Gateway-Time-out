@@ -4,9 +4,9 @@
 | --- | --- |
 | Module | Software & Symbolic AI |
 | Owner | Meiji (@MeijiKJ) |
-| Version | V2.0 |
-| Status | Needs review (V2.0 edits are waiting for a new review) |
-| Last reviewed by | Elvina (@bnelvina-ai), 2026-10-24, on the Stage 1 version |
+| Version | V3.0 |
+| Status | Reviewed |
+| Last reviewed by | Elvina (bnelvina-ai) , 2026-11-28, on the V3.0 version |
 
 ## Who this chapter is for
 
@@ -121,6 +121,53 @@ Notice that this program can say "penguin", but it cannot also say "lays eggs" u
 | Who decides the order of checks? | The programmer | The engine, by repeating rounds |
 | Adding new knowledge | Edit the program logic | Add a rule to the list |
 | Can one conclusion feed another rule? | Only if the programmer writes that link in | Yes, automatically (chaining) |
+
+## Level-up (optional): the same rules in Prolog
+
+This section is an optional challenge. You can skip it and still understand the rest of the chapter.
+
+**Prolog** is a programming language built for Symbolic AI. You write facts and rules; you do not write the steps. Then you ask a question and Prolog finds the answer by itself. It is the rule engine you read above, already included.
+
+| In this chapter | In Prolog |
+| --- | --- |
+| Fact: tweety has feathers | `has_feathers(tweety).` |
+| Rule: IF has feathers AND lays eggs THEN bird | `bird(X) :- has_feathers(X), lays_eggs(X).` |
+| "AND" | a comma `,` |
+| "IF" (read right to left) | `:-` |
+| Question: can tweety fly? | `?- can_fly(tweety).` |
+
+```prolog
+% birds.pl - the same kind of rules as this chapter, written in Prolog.
+% A fact ends with a full stop. A rule is conclusion :- condition1, condition2.
+% (read ":-" as "IF" and "," as "AND").
+
+has_feathers(tweety).
+has_feathers(pingu).
+
+lays_eggs(tweety).
+lays_eggs(pingu).
+lays_eggs(rex).        % rex lays eggs but has no feathers and no wings
+
+has_wings(tweety).
+has_wings(pingu).
+has_wings(batty).      % batty has wings but has no feathers
+
+bird(X) :- has_feathers(X), lays_eggs(X).
+can_fly(X) :- bird(X), has_wings(X).
+```
+
+A word starting with a capital letter, like `X`, is a **variable**: a blank that Prolog fills in with every thing that makes the rule true. So `can_fly(X)` means "who can fly?". When you ask about something that is not in the facts, Prolog answers `false`, which really means "I cannot prove it": the closed-world assumption of Chapter 6.
+
+### Activity 4.7: Ask Prolog the same rules (optional challenge)
+
+| Part | What to do |
+| --- | --- |
+| Goal | Write facts and rules in Prolog, ask questions, and connect each Prolog line to the if-then rules you already know. |
+| Preparation | Open `swish.swi-prolog.org` in a browser (no account for short programs). Without internet, trace the Prolog rules by hand with the table of Exercise 1. |
+| Task | 1. Paste the program above into a new file in SWISH. 2. Predict, then ask: `can_fly(tweety).` `can_fly(rex).` `can_fly(batty).` `can_fly(X).` 3. Explain why `can_fly(batty)` fails although batty has wings. 4. Add the fact `has_feathers(rex).` and ask `bird(rex).` and `can_fly(rex).` again. |
+| Observation | A four-row table: question, your prediction, the real answer. |
+| Reflection | Which answer surprised you? Which lines are the "engine" and which are the "knowledge"? |
+| Feedback | `can_fly(tweety)` is true. `can_fly(rex)` is false (rex has no feathers, so `bird(rex)` cannot be proved). `can_fly(batty)` is false (batty has wings but no feathers, so it is not a bird). `can_fly(X)` gives X = tweety, then (press Next) X = pingu. After adding `has_feathers(rex).`, `bird(rex)` is true but `can_fly(rex)` is still false, because no fact says rex has wings. Prolog never guesses missing facts. The answer X = pingu is a penguin that "can fly": the rule is too simple and the writer forgot an exception, which Chapter 6 discusses. |
 
 ## Try it yourself (activity)
 
@@ -297,6 +344,15 @@ In this simple engine, both fire in the same round. Real systems may have a conf
 **Does the system understand what a "bird" is?**
 No. It matches symbols (text) to rules. It knows nothing about birds beyond the rules we gave it. This is one reason Symbolic AI is limited (see Chapter 6).
 
+## Where this chapter is used
+
+| Resource | Where |
+| --- | --- |
+| Study Guide | Unit 4 (Missions 4.1 to 4.3 trace rules and the engine; Mission 4.4 is the optional Prolog challenge, Activity 4.7 here) |
+| Test Bank | Ch4-TF1 to Ch4-TF7, Ch4-MC1 to Ch4-MC6 and Ch4-OE1 to Ch4-OE2 (Ch4-TF6, TF7 and MC6 go with the Prolog section) (Test Bank Final V2.0) |
+| Slides | The Chapter 4 deck |
+| Video | Video 3 |
+
 ## Summary
 
 - An if-then rule says: if all conditions are true, add the conclusion.
@@ -305,6 +361,7 @@ No. It matches symbols (text) to rules. It knows nothing about birds beyond the 
 - One conclusion can become the condition of another rule.
 - The system can only conclude what its rules cover.
 - A rule engine keeps knowledge (the rules) separate from the program that uses it. Ordinary if / else code mixes them.
+- Prolog writes the same facts and rules directly (`:-` means IF, a comma means AND) and finds the answers itself. It never guesses missing facts.
 
 ## What next
 
